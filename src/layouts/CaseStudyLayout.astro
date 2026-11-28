@@ -15,12 +15,13 @@ const upNext = [
 ];
 
 const tocItems = [
-  { id: 'overview', en: '01 · Overview', zh: '01 · 项目概览' },
-  ...(project.videoUrl ? [{ id: 'walkthrough', en: '02 · Promo Video', zh: '02 · 宣传视频' }] : []),
-  ...(project.liveDemoUrl ? [{ id: 'live-demo', en: '02 · Live Web Demo', zh: '02 · 在线交互演示' }] : []),
-  { id: 'insights', en: '03 · Key Insights', zh: '03 · 核心洞察' },
-  { id: 'iterations', en: '04 · Key Decisions', zh: '04 · 关键迭代' },
-  { id: 'artifacts', en: '05 · Showcase', zh: '05 · 视觉展示' },
+  { id: 'problem', en: '01 · The Problem', zh: '01 · 背景与痛点' },
+  { id: 'insights', en: '02 · Key Insights', zh: '02 · 核心洞察' },
+  { id: 'made', en: '03 · What We Made', zh: '03 · 核心方案与界面' },
+  ...(project.videoUrl || project.liveDemoUrl || project.figmaUrl || project.exhibition
+    ? [{ id: 'prototype', en: '04 · Interactive Demo', zh: '04 · 原型与演示' }]
+    : []),
+  { id: 'process-link', en: 'Process Archive ↗', zh: '设计与迭代过程 ↗' },
 ];
 ---
 
@@ -45,14 +46,14 @@ const tocItems = [
 
     <!-- Header -->
     <header>
-      <h1 class="max-w-4xl font-serif text-3xl leading-[1.14] font-medium text-[#0F172A] sm:text-5xl">
+      <h1 class="max-w-4xl font-display text-3xl leading-[1.12] font-bold text-[#0F172A] sm:text-5xl">
         <Bi en={project.title.en} zh={project.title.zh} />
       </h1>
       <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[#334155]">
         <Bi en={project.tagline.en} zh={project.tagline.zh} />
       </p>
 
-      <!-- Action Buttons (strictly scoped to this project's interactive artifacts) -->
+      <!-- Action Buttons -->
       {(project.liveDemoUrl || project.figmaUrl || project.exhibition || project.videoUrl) && (
         <div class="mt-6 flex flex-wrap gap-3">
           {project.liveDemoUrl && (
@@ -60,7 +61,7 @@ const tocItems = [
               href={project.liveDemoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1E40AF]"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
             >
               <Bi en="Launch Manager Landing ↗" zh="打开交互展示首页 ↗" />
             </a>
@@ -80,7 +81,7 @@ const tocItems = [
               href={project.exhibition.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1E40AF]"
+              class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
             >
               <Bi en="ADP Grad Show 2025 ↗" zh="2025 毕业展官网 ↗" />
             </a>
@@ -93,14 +94,14 @@ const tocItems = [
               class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-white px-5 py-2.5 text-sm font-semibold text-[#1D4ED8] transition-all hover:border-[#1D4ED8] hover:bg-[#EDF3F9]"
             >
               <Bi
-                en={`${project.figmaLabel?.en || 'Open Figma Prototype'} ↗`}
-                zh={`${project.figmaLabel?.zh || '打开 Figma 原型'} ↗`}
+                en={`${project.figmaLabel?.en || 'Play Figma Prototype'} ↗`}
+                zh={`${project.figmaLabel?.zh || '体验 Figma 原型'} ↗`}
               />
             </a>
           )}
           {project.videoUrl && (
             <a
-              href="#walkthrough"
+              href="#prototype"
               class="inline-flex items-center gap-2 rounded-full border border-[#DCE5F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#334155] transition-all hover:border-[#0284C7] hover:text-[#0284C7]"
             >
               <Bi en="▶ Watch Promo Video" zh="▶ 观看宣传视频" />
@@ -165,9 +166,14 @@ const tocItems = [
           <nav class="mt-3 flex flex-col gap-1" aria-label="Section navigation">
             {tocItems.map((item) => (
               <a
-                href={`#${item.id}`}
-                data-toc-link={item.id}
-                class="rounded-lg px-2.5 py-1.5 font-mono text-xs text-[#334155] transition-colors hover:bg-[#EDF3F9] hover:text-[#1D4ED8]"
+                href={item.id === 'process-link' ? `/projects/${project.slug}/process` : `#${item.id}`}
+                data-toc-link={item.id === 'process-link' ? undefined : item.id}
+                class:list={[
+                  'rounded-lg px-2.5 py-1.5 font-mono text-xs transition-colors',
+                  item.id === 'process-link'
+                    ? 'mt-2 border border-[#BFD4F2] bg-[#EDF3F9]/70 font-semibold text-[#1D4ED8] hover:bg-[#E8F1FC]'
+                    : 'text-[#334155] hover:bg-[#EDF3F9] hover:text-[#1D4ED8]',
+                ]}
               >
                 <Bi en={item.en} zh={item.zh} />
               </a>
@@ -177,129 +183,71 @@ const tocItems = [
       </aside>
 
       <div class="space-y-14">
-        <!-- 01 Overview -->
-        <section id="overview" class="scroll-mt-24">
+        <!-- 01 The Problem -->
+        <section id="problem" class="scroll-mt-24">
           <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-            <Bi en="01 · Overview" zh="01 · 项目概览" />
+            <Bi en="01 · The Problem" zh="01 · 背景与痛点" />
           </p>
           <p class="mt-3 text-base leading-relaxed text-[#334155] sm:text-lg">
-            <Bi en={project.overview.en} zh={project.overview.zh} />
+            <Bi en={project.problem.en} zh={project.problem.zh} />
           </p>
 
           <div class="mt-6 grid gap-4 sm:grid-cols-3">
             {project.metrics.map((m) => (
               <div class="rounded-2xl border border-[#DCE5F0] bg-white p-4">
-                <p class="font-serif text-2xl font-medium text-[#1D4ED8]">{m.value}</p>
+                <p class="font-display text-2xl font-bold text-[#1D4ED8]">{m.value}</p>
                 <p class="mt-1 text-xs leading-snug text-[#64748B]">
                   <Bi en={m.label.en} zh={m.label.zh} />
                 </p>
               </div>
             ))}
           </div>
-
-          {project.exhibition && (
-            <div class="mt-6 rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9] p-6">
-              <div class="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                    <Bi en={project.exhibition.subtitle.en} zh={project.exhibition.subtitle.zh} />
-                  </p>
-                  <h2 class="mt-1.5 font-serif text-xl font-medium text-[#0F172A] sm:text-2xl">
-                    <Bi en={project.exhibition.title.en} zh={project.exhibition.title.zh} />
-                  </h2>
-                </div>
-                <a
-                  href={project.exhibition.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="shrink-0 rounded-full border border-[#1D4ED8] bg-white px-4 py-1.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8] hover:text-white"
-                >
-                  <Bi en="View Exhibition Page ↗" zh="访问毕业展原页 ↗" />
-                </a>
-              </div>
-              <p class="mt-3 text-sm leading-relaxed text-[#334155]">
-                <Bi en={project.exhibition.description.en} zh={project.exhibition.description.zh} />
-              </p>
-              <p class="mt-3 font-mono text-xs text-[#64748B]">
-                <Bi en="Exhibition Team: " zh="参展团队：" />{project.exhibition.team}
-              </p>
-            </div>
-          )}
         </section>
 
-        <!-- Optional 02 Promo Video -->
-        {project.videoUrl && (
-          <section id="walkthrough" class="scroll-mt-24">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-              <Bi en="02 · Promo Video" zh="02 · 概念宣传片" />
-            </p>
-            <div class="mt-3 overflow-hidden rounded-2xl border border-[#DCE5F0] bg-slate-950 shadow-sm">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                poster={project.videoPoster}
-                class="aspect-video w-full"
-              >
-                <source src={project.videoUrl} type="video/mp4" />
-                Your browser does not support embedded MP4 playback.
-              </video>
-            </div>
-          </section>
-        )}
-
-        <!-- Optional 02 Live Web Demo (CleanZone Insight only) -->
-        {project.liveDemoUrl && (
-          <section id="live-demo" class="scroll-mt-24">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-                  <Bi en="02 · Interactive Live Demo" zh="02 · 在线交互演示" />
-                </p>
-                <h2 class="mt-1.5 font-serif text-2xl font-medium text-[#0F172A]">
-                  <Bi en="Playable D3.js + Chart.js App" zh="可交互传感器排班网页应用" />
-                </h2>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <a
-                  href={project.liveDemoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-                >
-                  <Bi en="Landing Page ↗" zh="展示首页 ↗" />
-                </a>
-                {project.liveDemoDashboardUrl && (
-                  <a
-                    href={project.liveDemoDashboardUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-full bg-[#1D4ED8] px-3.5 py-1.5 font-mono text-xs font-medium text-white hover:bg-[#1E40AF]"
-                  >
-                    <Bi en="Full Screen ↗" zh="全屏操作 ↗" />
-                  </a>
-                )}
-              </div>
-            </div>
-            <div class="mt-4 overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white shadow-sm">
-              <iframe
-                src={project.liveDemoDashboardUrl || project.liveDemoUrl}
-                title="CleanZone Insight Interactive Sensor Dashboard"
-                class="h-[620px] w-full border-0"
-              ></iframe>
-            </div>
-          </section>
-        )}
-
-        <!-- 03 Key Insights -->
+        <!-- 02 Key Insights -->
         <section id="insights" class="scroll-mt-24">
           <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-            <Bi en="03 · Key Insights" zh="03 · 核心调研洞察" />
+            <Bi en="02 · Key Insights" zh="02 · 核心洞察" />
           </p>
+
+          {project.artisticVoices && (
+            <div class="mt-4 rounded-3xl border border-[#C7D2FE]/80 bg-gradient-to-br from-[#F5F7FF] via-[#EEF2FF]/70 to-[#F6F9FC] p-6 sm:p-8">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4338CA]">
+                <Bi en="Lived Metaphors · Workshop Voices" zh="情绪共创 · 参与者手绘与真实心声" />
+              </p>
+              <div class="mt-5 grid gap-6 md:grid-cols-3">
+                {project.artisticVoices.map((v) => (
+                  <figure
+                    data-zoom
+                    data-caption-en={v.quote.en}
+                    data-caption-zh={v.quote.zh}
+                    class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white/95 p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div>
+                      <div class="overflow-hidden rounded-xl bg-[#F8FAFC]">
+                        <img
+                          src={v.img}
+                          alt={v.context.en}
+                          class="h-44 w-full object-contain"
+                        />
+                      </div>
+                      <blockquote class="mt-4 font-art text-xl leading-snug text-[#1E1B4B]">
+                        <Bi en={v.quote.en} zh={v.quote.zh} />
+                      </blockquote>
+                    </div>
+                    <figcaption class="mt-3 border-t border-[#EDF3F9] pt-2.5 text-[11px] leading-relaxed text-[#64748B]">
+                      <Bi en={v.context.en} zh={v.context.zh} />
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div class="mt-4 grid gap-4 sm:grid-cols-3">
             {project.insights.map((ins) => (
               <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
-                <h3 class="font-sans text-sm font-bold text-[#0F172A]">
+                <h3 class="font-display text-sm font-bold text-[#0F172A]">
                   <Bi en={ins.title.en} zh={ins.title.zh} />
                 </h3>
                 <p class="mt-2 text-sm leading-relaxed text-[#334155]">
@@ -310,61 +258,27 @@ const tocItems = [
           </div>
         </section>
 
-        <!-- 04 Key Decisions / Iterations -->
-        <section id="iterations" class="scroll-mt-24">
+        <!-- 03 What We Made (Features + Final Showcase Screens) -->
+        <section id="made" class="scroll-mt-24">
           <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-            <Bi en="04 · Key Design Decisions" zh="04 · 关键迭代与决策" />
+            <Bi en="03 · What We Made" zh="03 · 核心方案与系统展示" />
           </p>
-          <div class="mt-4 space-y-5">
-            {project.iterations.map((it) => (
-              <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6">
-                <span class="inline-block rounded-full bg-[#EDF3F9] px-3 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
-                  <Bi en={it.label.en} zh={it.label.zh} />
-                </span>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                  <div class="rounded-xl border border-rose-200/70 bg-rose-50/40 p-4">
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-rose-700">
-                      <Bi en="Finding" zh="实测问题" />
-                    </p>
-                    <p class="mt-1.5 text-sm leading-relaxed text-[#334155]">
-                      <Bi en={it.problem.en} zh={it.problem.zh} />
-                    </p>
-                  </div>
-                  <div class="rounded-xl border border-sky-200/80 bg-[#EDF3F9]/80 p-4">
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                      <Bi en="Resolution" zh="设计解法" />
-                    </p>
-                    <p class="mt-1.5 text-sm leading-relaxed text-[#0F172A]">
-                      <Bi en={it.solution.en} zh={it.solution.zh} />
-                    </p>
-                  </div>
-                </div>
-                {(it.beforeImg || it.afterImg) && (
-                  <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                    {it.beforeImg && (
-                      <figure data-zoom data-caption={it.label.en} class="overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#F6F9FC] p-2">
-                        <img src={it.beforeImg} alt={it.label.en} class="h-56 w-full object-contain" />
-                      </figure>
-                    )}
-                    {it.afterImg && (
-                      <figure data-zoom data-caption={it.label.en} class="overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#F6F9FC] p-2">
-                        <img src={it.afterImg} alt={it.label.en} class="h-56 w-full object-contain" />
-                      </figure>
-                    )}
-                  </div>
-                )}
+
+          <div class="mt-4 grid gap-4 sm:grid-cols-3">
+            {project.features.map((feat) => (
+              <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
+                <h3 class="font-display text-sm font-bold text-[#1D4ED8]">
+                  <Bi en={feat.title.en} zh={feat.title.zh} />
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+                  <Bi en={feat.detail.en} zh={feat.detail.zh} />
+                </p>
               </div>
             ))}
           </div>
-        </section>
 
-        <!-- 05 Visual Showcase -->
-        <section id="artifacts" class="scroll-mt-24">
-          <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-            <Bi en="05 · Visual Showcase (Click Any Image to Zoom)" zh="05 · 视觉界面展示（点击查看大图）" />
-          </p>
-          <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {project.gallery.map((g) => (
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {project.showcase.map((g) => (
               <figure
                 data-zoom
                 data-caption-en={g.caption.en}
@@ -392,6 +306,152 @@ const tocItems = [
           </div>
         </section>
 
+        <!-- 04 Try the Prototype / Demo / Grad Show -->
+        {(project.videoUrl || project.liveDemoUrl || project.figmaUrl || project.exhibition) && (
+          <section id="prototype" class="scroll-mt-24 space-y-6">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
+              <Bi en="04 · Try the Prototype & Exhibition" zh="04 · 交互原型、演示与展览" />
+            </p>
+
+            {project.exhibition && (
+              <div class="rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9] p-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                      <Bi en={project.exhibition.subtitle.en} zh={project.exhibition.subtitle.zh} />
+                    </p>
+                    <h2 class="mt-1.5 font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
+                      <Bi en={project.exhibition.title.en} zh={project.exhibition.title.zh} />
+                    </h2>
+                  </div>
+                  <a
+                    href={project.exhibition.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="shrink-0 rounded-full border border-[#1D4ED8] bg-white px-4 py-1.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8] hover:text-white"
+                  >
+                    <Bi en="View Exhibition Page ↗" zh="访问毕业展原页 ↗" />
+                  </a>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-[#334155]">
+                  <Bi en={project.exhibition.description.en} zh={project.exhibition.description.zh} />
+                </p>
+                <p class="mt-3 font-mono text-xs text-[#64748B]">
+                  <Bi en="Exhibition Team: " zh="参展团队：" />{project.exhibition.team}
+                </p>
+              </div>
+            )}
+
+            {project.videoUrl && (
+              <div class="overflow-hidden rounded-2xl border border-[#DCE5F0] bg-slate-950 shadow-sm">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster={project.videoPoster}
+                  class="aspect-video w-full"
+                >
+                  <source src={project.videoUrl} type="video/mp4" />
+                  Your browser does not support embedded MP4 playback.
+                </video>
+              </div>
+            )}
+
+            {project.liveDemoUrl && (
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <p class="text-sm text-[#334155]">
+                    <Bi
+                      en="Interactive client-side D3.js & Chart.js dashboard running directly inside this page:"
+                      zh="以下为直接运行于本页面中的可交互 D3.js 与 Chart.js 传感器看板："
+                    />
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                    >
+                      <Bi en="Landing Page ↗" zh="展示首页 ↗" />
+                    </a>
+                    {project.liveDemoDashboardUrl && (
+                      <a
+                        href={project.liveDemoDashboardUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rounded-full bg-[#1D4ED8] px-3.5 py-1.5 font-mono text-xs font-medium text-white hover:bg-[#1E40AF]"
+                      >
+                        <Bi en="Full Screen ↗" zh="全屏操作 ↗" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <div class="mt-3 overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white shadow-sm">
+                  <iframe
+                    src={project.liveDemoDashboardUrl || project.liveDemoUrl}
+                    title="CleanZone Insight Interactive Sensor Dashboard"
+                    class="h-[620px] w-full border-0"
+                  ></iframe>
+                </div>
+              </div>
+            )}
+
+            {project.figmaUrl && (
+              <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#DCE5F0] bg-white p-5">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-[#0284C7]">
+                    <Bi en="Figma Interactive Prototype" zh="Figma 可交互原型链接" />
+                  </p>
+                  <p class="mt-1 text-sm text-[#334155]">
+                    <Bi
+                      en="Launch the clickable prototype directly in Figma presentation view."
+                      zh="点击右侧按钮直接进入 Figma 全屏演示模式体验交互流程。"
+                    />
+                  </p>
+                </div>
+                <a
+                  href={project.figmaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
+                >
+                  <Bi
+                    en={`${project.figmaLabel?.en || 'Play Figma Prototype'} ↗`}
+                    zh={`${project.figmaLabel?.zh || '打开交互原型'} ↗`}
+                  />
+                </a>
+              </div>
+            )}
+          </section>
+        )}
+
+        <!-- Subtle Process Deep-Dive Card (for Academic Applications) -->
+        <section class="pt-2">
+          <a
+            href={`/projects/${project.slug}/process`}
+            class="group flex flex-col gap-4 rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9]/75 p-6 transition-all hover:border-[#1D4ED8] hover:bg-[#EDF3F9] sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                <Bi en="Academic Deep Dive" zh="申研扩展档案" />
+              </p>
+              <h2 class="mt-1 font-display text-xl font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">
+                <Bi en="Design Process & Iterations" zh="查看早期草图、可用性测试与版本迭代细节" />
+              </h2>
+              <p class="mt-1 text-sm text-[#334155]">
+                <Bi
+                  en="Explore hand-drawn sketches, usability testing metrics, and before/after trade-offs."
+                  zh="集中记录初期线框图、问题定位实验以及版本演进对比。"
+                />
+              </p>
+            </div>
+            <span class="inline-flex w-fit shrink-0 items-center rounded-full bg-white px-5 py-2.5 font-mono text-xs font-semibold text-[#1D4ED8] shadow-2xs transition-colors group-hover:bg-[#1D4ED8] group-hover:text-white">
+              <Bi en="View Process →" zh="查看迭代过程 →" />
+            </span>
+          </a>
+        </section>
+
         <!-- Up Next 2-Card Grid -->
         <nav class="border-t border-[#DCE5F0] pt-10" aria-label="Up next projects">
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#64748B]">
@@ -407,7 +467,7 @@ const tocItems = [
                   <p class="font-mono text-[11px] uppercase tracking-wider text-[#0284C7]">
                     {p.year} · <Bi en={p.category.en} zh={p.category.zh} />
                   </p>
-                  <p class="mt-1.5 font-serif text-xl font-medium text-[#0F172A] group-hover:text-[#1D4ED8]">
+                  <p class="mt-1.5 font-display text-xl font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
                     <Bi en={p.title.en} zh={p.title.zh} />
                   </p>
                 </div>

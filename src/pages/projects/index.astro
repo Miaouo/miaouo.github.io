@@ -16,13 +16,13 @@ import { PROJECTS } from '../../data/projects';
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
           <Bi en="All Case Studies · 2023 – 2026" zh="全部作品档案 · 2023 – 2026" />
         </p>
-        <h1 class="mt-2 font-serif text-4xl font-medium text-[#0F172A] sm:text-5xl">
+        <h1 class="mt-2 font-display text-4xl font-bold text-[#0F172A] sm:text-5xl">
           <Bi en="Projects" zh="作品集" />
         </h1>
         <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[#334155] sm:text-base">
           <Bi
-            en="Six product, data visualization, co-design, and spatial interface projects shaped by iterative testing."
-            zh="涵盖移动应用、跨端系统、Web 数据可视化、共创设计与 VR 交互在内的六个实证迭代项目。"
+            en="Six product, data visualization, co-design, and VR experiences shaped by user testing."
+            zh="涵盖移动应用、跨端系统、Web 数据可视化、共创设计与 VR 交互在内的六个实证项目。"
           />
         </p>
       </div>
@@ -61,8 +61,8 @@ import { PROJECTS } from '../../data/projects';
     </div>
 
     <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2" id="project-grid">
-      {PROJECTS.map((project) => (
-        <ProjectCard project={project} />
+      {PROJECTS.map((project, idx) => (
+        <ProjectCard project={project} index={idx} />
       ))}
     </div>
   </section>
@@ -88,6 +88,7 @@ import { PROJECTS } from '../../data/projects';
           const group = card.getAttribute('data-filter-group') || '';
           const show = filter === 'all' || group === filter;
           (card as HTMLElement).style.display = show ? 'flex' : 'none';
+          if (show) card.classList.add('is-visible');
         });
       });
     });

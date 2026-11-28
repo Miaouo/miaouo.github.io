@@ -4,14 +4,17 @@ import type { CaseStudy } from '../data/projects';
 
 interface Props {
   project: CaseStudy;
+  index?: number;
 }
 
-const { project } = Astro.props;
+const { project, index = 0 } = Astro.props;
+const delayMs = (index % 4) * 70;
 ---
 
 <article
   data-filter-group={project.filterGroup}
-  class="project-card group flex flex-col overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93B4E8] hover:shadow-lg hover:shadow-slate-200/60"
+  style={`transition-delay: ${delayMs}ms;`}
+  class="project-card reveal-up group flex flex-col overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#93B4E8] hover:shadow-xl hover:shadow-slate-200/70"
 >
   <a href={`/projects/${project.slug}`} class="block overflow-hidden bg-[#EDF3F9]">
     <div class="aspect-[16/10] w-full overflow-hidden">
@@ -31,7 +34,7 @@ const { project } = Astro.props;
       </div>
 
       <a href={`/projects/${project.slug}`} class="mt-2 block">
-        <h3 class="font-serif text-xl font-medium leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-2xl">
+        <h3 class="font-display text-xl font-semibold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-2xl">
           <Bi en={project.title.en} zh={project.title.zh} />
         </h3>
       </a>

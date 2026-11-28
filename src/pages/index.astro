@@ -8,85 +8,104 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
 ---
 
 <BaseLayout activeNav="home">
-  <!-- Clean Hero -->
-  <section class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20">
-    <div class="max-w-3xl">
-      <div class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-[#E8F1FC] px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#1D4ED8]">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#0284C7]"></span>
-        <Bi en="Sydney · Interaction & Product Designer" zh="悉尼 · 交互与产品设计师" />
-      </div>
+  <!-- Interactive Hero with Ambient Dot-Matrix Canvas -->
+  <section class="relative overflow-hidden border-b border-[#DCE5F0]/70">
+    <canvas
+      id="hero-dots"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+    ></canvas>
 
-      <h1 class="mt-6 font-serif text-4xl leading-[1.1] font-medium text-[#0F172A] sm:text-6xl">
-        <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 · Mia Wang" />
-      </h1>
+    <div class="relative mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-16">
+      <div class="max-w-3xl">
+        <!-- Live Sydney Clock & Role Pill -->
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-[#BFD4F2] bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#1D4ED8] shadow-2xs backdrop-blur-xs">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          <Bi en="Sydney" zh="悉尼" />
+          <span class="text-[#94A3B8]">·</span>
+          <span id="sydney-clock" class="tabular-nums text-[#0F172A]">--:--:--</span>
+          <span class="text-[#94A3B8]">·</span>
+          <Bi en="Interaction & Product Designer" zh="交互与产品设计师" />
+        </div>
 
-      <p class="mt-3 font-serif text-2xl leading-snug font-normal text-[#1D4ED8] sm:text-3xl">
-        <Bi en="Designing clear, human-centered digital products." zh="打造清晰、有温度的数字产品与交互体验。" />
-      </p>
-
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
-        <Bi
-          en="Interaction Design graduate from the University of Sydney bridging empirical user research, multi-device systems, and data visualization into intuitive everyday interfaces."
-          zh="悉尼大学交互设计毕业生，擅长将实证用户研究、跨端产品架构与数据可视化转化为自然直观的日常数字体验。"
-        />
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3.5">
-        <a
-          href="#selected-projects"
-          class="rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
+        <h1
+          data-scramble
+          class="mt-6 font-display text-4xl leading-[1.08] font-bold text-[#0F172A] sm:text-6xl"
         >
-          <Bi en="Explore Projects ↓" zh="浏览精选作品 ↓" />
-        </a>
-        <a
-          href="/about"
-          class="rounded-full border border-[#DCE5F0] bg-white px-5 py-2.5 text-sm font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-        >
-          <Bi en="About Me →" zh="关于我 →" />
-        </a>
-      </div>
-    </div>
+          <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 · Mia Wang" />
+        </h1>
 
-    <!-- Three Concise Capability Pillars -->
-    <div class="mt-14 grid gap-4 sm:grid-cols-3">
-      <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">01 · <Bi en="Strategy & UX" zh="策略与体验架构" /></p>
-        <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+        <p class="mt-3.5 font-display text-2xl leading-snug font-medium text-[#0F172A] sm:text-3xl">
+          <Bi en="Designing clear, " zh="打造清晰、" /><span class="font-art text-[1.22em] font-normal text-[#1D4ED8]"><Bi en="human-centered" zh="有温度的" /></span><Bi en=" digital products." zh="数字产品与交互体验。" />
+        </p>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
           <Bi
-            en="Structuring complex flows into calm, progressive journeys tailored to real-world constraints."
-            zh="梳理复杂业务与使用情境，构建清晰克制、符合直觉的产品信息架构。"
+            en="University of Sydney Interaction Design graduate turning empirical user research, multi-device workflows, and sensor data into intuitive everyday experiences."
+            zh="悉尼大学交互设计毕业生，专注将实证用户研究、跨端产品流程与数据可视化转化为自然直观的日常体验。"
           />
         </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#selected-projects"
+            class="rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
+          >
+            <Bi en="Explore Projects ↓" zh="浏览精选作品 ↓" />
+          </a>
+          <a
+            href="/about"
+            class="rounded-full border border-[#DCE5F0] bg-white px-5 py-2.5 text-sm font-medium text-[#334155] transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+          >
+            <Bi en="About Me →" zh="关于我 →" />
+          </a>
+        </div>
       </div>
-      <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">02 · <Bi en="Visual & Prototyping" zh="视觉系统与原型" /></p>
-        <p class="mt-2 text-sm leading-relaxed text-[#334155]">
-          <Bi
-            en="Crafting responsive Figma component systems, interactive web apps, and spatial VR builds."
-            zh="熟练搭建 Figma 变量与自适应组件体系，并实现交互式 Web 与 VR 原型验证。"
-          />
-        </p>
-      </div>
-      <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">03 · <Bi en="Research & Testing" zh="用户研究与可用性测试" /></p>
-        <p class="mt-2 text-sm leading-relaxed text-[#334155]">
-          <Bi
-            en="Validating decisions through think-aloud sessions, SUS benchmarking, and participatory co-design."
-            zh="以出声思考测试、SUS 可用性评估与参与式共创持续驱动方案精准迭代。"
-          />
-        </p>
+
+      <!-- Three Capability Pillars -->
+      <div class="mt-14 grid gap-4 sm:grid-cols-3">
+        <div class="reveal-up rounded-2xl border border-[#DCE5F0] bg-white/95 p-5 shadow-2xs backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#93B4E8]" style="transition-delay: 60ms;">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">01 · <Bi en="Strategy & UX" zh="策略与体验架构" /></p>
+          <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+            <Bi
+              en="Structuring complex flows into calm, progressive journeys tailored to real-world constraints."
+              zh="梳理复杂业务与使用情境，构建清晰克制、符合直觉的产品信息架构。"
+            />
+          </p>
+        </div>
+        <div class="reveal-up rounded-2xl border border-[#DCE5F0] bg-white/95 p-5 shadow-2xs backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#93B4E8]" style="transition-delay: 140ms;">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">02 · <Bi en="Visual & Prototyping" zh="视觉系统与原型" /></p>
+          <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+            <Bi
+              en="Crafting responsive Figma component systems, interactive web apps, and spatial VR builds."
+              zh="熟练搭建 Figma 变量与自适应组件体系，并实现交互式 Web 与 VR 原型验证。"
+            />
+          </p>
+        </div>
+        <div class="reveal-up rounded-2xl border border-[#DCE5F0] bg-white/95 p-5 shadow-2xs backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#93B4E8]" style="transition-delay: 220ms;">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">03 · <Bi en="Research & Testing" zh="用户研究与可用性测试" /></p>
+          <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+            <Bi
+              en="Validating decisions through think-aloud sessions, SUS benchmarking, and participatory co-design."
+              zh="以出声思考测试、SUS 可用性评估与参与式共创持续驱动方案精准迭代。"
+            />
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Selected Projects (Featured 4) -->
-  <section id="selected-projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-10 sm:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE5F0] pb-5">
+  <section id="selected-projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-12 sm:px-8">
+    <div class="reveal-up flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE5F0] pb-5">
       <div>
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
           <Bi en="Selected Work · 2023 – 2025" zh="精选作品 · 2023 – 2025" />
         </p>
-        <h2 class="mt-1.5 font-serif text-3xl font-medium text-[#0F172A] sm:text-4xl">
+        <h2 class="mt-1.5 font-display text-3xl font-semibold text-[#0F172A] sm:text-4xl">
           <Bi en="Featured Projects" zh="代表项目" />
         </h2>
       </div>
@@ -96,36 +115,36 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
     </div>
 
     <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-      {featuredProjects.map((project) => (
-        <ProjectCard project={project} />
+      {featuredProjects.map((project, idx) => (
+        <ProjectCard project={project} index={idx} />
       ))}
     </div>
 
-    <div class="mt-10 flex justify-center">
+    <div class="reveal-up mt-10 flex justify-center">
       <a
         href="/projects"
-        class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-2xs transition-colors hover:border-[#1D4ED8] hover:bg-[#EDF3F9]"
+        class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-[#EDF3F9]"
       >
         <Bi en="View All 6 Projects →" zh="查看全部 6 个作品 →" />
       </a>
     </div>
   </section>
 
-  <!-- Compact Contact Strip -->
-  <section class="mx-auto max-w-6xl px-5 pt-8 pb-4 sm:px-8">
-    <div class="flex flex-col gap-5 rounded-3xl border border-[#BFD4F2] bg-[#EDF3F9]/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+  <!-- Interactive Contact Strip with Say Hi Micro-Interaction -->
+  <section class="mx-auto max-w-6xl px-5 pt-6 pb-4 sm:px-8">
+    <div class="reveal-up relative flex flex-col gap-5 rounded-3xl border border-[#BFD4F2] bg-[#EDF3F9]/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
       <div>
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#1D4ED8]">
-          <Bi en="Get in Touch" zh="联系与合作" />
+          <Bi en="Let's Connect" zh="欢迎打声招呼" />
         </p>
-        <h2 class="mt-1.5 font-serif text-2xl font-medium text-[#0F172A] sm:text-3xl">
-          <Bi en="Open to collaborations and product roles." zh="欢迎就产品设计、研究合作或工作机会联系交流。" />
+        <h2 class="mt-1.5 font-display text-2xl font-semibold text-[#0F172A] sm:text-3xl">
+          <Bi en="Let's build something " zh="期待与你一起打造" /><span class="font-art text-[1.18em] font-normal text-[#1D4ED8]"><Bi en="thoughtful" zh="有灵感的" /></span><Bi en="." zh="好产品。" />
         </h2>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="relative flex flex-wrap items-center gap-3">
         <a
           href="mailto:qw1ko.mua@gmail.com"
-          class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+          class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
         >
           qw1ko.mua@gmail.com
         </a>
@@ -136,11 +155,136 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
         >
           <Bi en="Copy Email" zh="复制邮箱" />
         </button>
+        <button
+          id="poke-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD4F2] bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-all hover:-translate-y-0.5 hover:bg-[#E8F1FC] active:scale-95"
+        >
+          <span>👋</span>
+          <Bi en="Say Hi" zh="戳我一下" />
+          <span id="poke-count" class="rounded-full bg-[#E8F1FC] px-1.5 py-0.5 text-[10px] text-[#1D4ED8]"></span>
+        </button>
+        <div id="poke-toast-slot" class="pointer-events-none absolute -top-9 right-0"></div>
       </div>
     </div>
   </section>
 
   <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Live Sydney clock
+    const clockEl = document.getElementById('sydney-clock');
+    function updateClock() {
+      if (!clockEl) return;
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat('en-AU', {
+          timeZone: 'Australia/Sydney',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date());
+      } catch {
+        clockEl.textContent = new Date().toTimeString().slice(0, 8);
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Kinetic scramble settle on load (EN heading text only to keep CJK clean)
+    const h1 = document.querySelector('[data-scramble]');
+    if (!reducedMotion && h1) {
+      const enSpan = h1.querySelector('[data-en]') as HTMLElement | null;
+      if (enSpan && document.documentElement.dataset.lang !== 'zh') {
+        const finalTxt = enSpan.textContent || '';
+        const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+        let frame = 0;
+        const total = 14;
+        const timer = setInterval(() => {
+          frame++;
+          const revealed = Math.floor((frame / total) * finalTxt.length);
+          let out = '';
+          for (let i = 0; i < finalTxt.length; i++) {
+            const ch = finalTxt[i];
+            if (i < revealed || ch === ' ' || ch === '(' || ch === ')') {
+              out += ch;
+            } else {
+              out += glyphs[Math.floor(Math.random() * glyphs.length)];
+            }
+          }
+          enSpan.textContent = out;
+          if (frame >= total) {
+            enSpan.textContent = finalTxt;
+            clearInterval(timer);
+          }
+        }, 32);
+      }
+    }
+
+    // 3. Ambient dot-matrix canvas responding gently to pointer
+    const canvas = document.getElementById('hero-dots') as HTMLCanvasElement | null;
+    if (canvas && !reducedMotion) {
+      const ctx = canvas.getContext('2d');
+      let mouse = { x: -9999, y: -9999 };
+      let raf = 0;
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawDots();
+      }
+
+      function drawDots() {
+        if (!canvas || !ctx) return;
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        const gap = 28;
+        const radiusMax = 140;
+
+        for (let x = gap / 2; x < rect.width; x += gap) {
+          for (let y = gap / 2; y < rect.height; y += gap) {
+            const dx = x - mouse.x;
+            const dy = y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const t = Math.max(0, 1 - dist / radiusMax);
+            const r = 1.15 + t * 2.1;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle =
+              t > 0.05
+                ? `rgba(29, 78, 216, ${(0.18 + t * 0.45).toFixed(2)})`
+                : 'rgba(148, 163, 184, 0.28)';
+            ctx.fill();
+          }
+        }
+      }
+
+      const heroSection = canvas.parentElement;
+      heroSection?.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            drawDots();
+            raf = 0;
+          });
+        }
+      });
+      heroSection?.addEventListener('pointerleave', () => {
+        mouse = { x: -9999, y: -9999 };
+        drawDots();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    }
+
+    // 4. Copy email
     document.querySelectorAll('[data-copy-email]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const email = btn.getAttribute('data-copy-email') || '';
@@ -154,6 +298,33 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
           }, 1800);
         } catch {}
       });
+    });
+
+    // 5. Playful Say Hi / Poke interaction
+    const pokeBtn = document.getElementById('poke-btn');
+    const pokeCountEl = document.getElementById('poke-count');
+    const pokeSlot = document.getElementById('poke-toast-slot');
+    let waves = 0;
+    try {
+      waves = Number(localStorage.getItem('mia_waves') || '0') || 0;
+    } catch {}
+    if (pokeCountEl && waves > 0) pokeCountEl.textContent = `×${waves}`;
+
+    pokeBtn?.addEventListener('click', () => {
+      waves += 1;
+      try {
+        localStorage.setItem('mia_waves', String(waves));
+      } catch {}
+      if (pokeCountEl) pokeCountEl.textContent = `×${waves}`;
+      if (pokeSlot) {
+        const toast = document.createElement('span');
+        const isZh = document.documentElement.dataset.lang === 'zh';
+        toast.textContent = isZh ? '很高兴认识你！✨' : 'Hi there! Thanks for visiting ✨';
+        toast.className =
+          'animate-toast-pop inline-block whitespace-nowrap rounded-full bg-[#0F172A] px-3 py-1 font-mono text-[11px] font-medium text-white shadow-md';
+        pokeSlot.innerHTML = '';
+        pokeSlot.appendChild(toast);
+      }
     });
   </script>
 </BaseLayout>
