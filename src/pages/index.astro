@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bi from '../components/Bi.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { PROJECTS } from '../data/projects';
+
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+---
+
+<BaseLayout activeNav="home">
+  <!-- Clean Hero -->
+  <section class="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-[#E8F1FC] px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#1D4ED8]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#0284C7]"></span>
+        <Bi en="Sydney · Interaction & Product Designer" zh="悉尼 · 交互与产品设计师" />
+      </div>
+
+      <h1 class="mt-6 font-serif text-4xl leading-[1.1] font-medium text-[#0F172A] sm:text-6xl">
+        <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 · Mia Wang" />
+      </h1>
+
+      <p class="mt-3 font-serif text-2xl leading-snug font-normal text-[#1D4ED8] sm:text-3xl">
+        <Bi en="Designing clear, human-centered digital products." zh="打造清晰、有温度的数字产品与交互体验。" />
+      </p>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
+        <Bi
+          en="Interaction Design graduate from the University of Sydney bridging empirical user research, multi-device systems, and data visualization into intuitive everyday interfaces."
+          zh="悉尼大学交互设计毕业生，擅长将实证用户研究、跨端产品架构与数据可视化转化为自然直观的日常数字体验。"
+        />
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href="#selected-projects"
+          class="rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
+        >
+          <Bi en="Explore Projects ↓" zh="浏览精选作品 ↓" />
+        </a>
+        <a
+          href="/about"
+          class="rounded-full border border-[#DCE5F0] bg-white px-5 py-2.5 text-sm font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+        >
+          <Bi en="About Me →" zh="关于我 →" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Three Concise Capability Pillars -->
+    <div class="mt-14 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">01 · <Bi en="Strategy & UX" zh="策略与体验架构" /></p>
+        <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+          <Bi
+            en="Structuring complex flows into calm, progressive journeys tailored to real-world constraints."
+            zh="梳理复杂业务与使用情境，构建清晰克制、符合直觉的产品信息架构。"
+          />
+        </p>
+      </div>
+      <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">02 · <Bi en="Visual & Prototyping" zh="视觉系统与原型" /></p>
+        <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+          <Bi
+            en="Crafting responsive Figma component systems, interactive web apps, and spatial VR builds."
+            zh="熟练搭建 Figma 变量与自适应组件体系，并实现交互式 Web 与 VR 原型验证。"
+          />
+        </p>
+      </div>
+      <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">03 · <Bi en="Research & Testing" zh="用户研究与可用性测试" /></p>
+        <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+          <Bi
+            en="Validating decisions through think-aloud sessions, SUS benchmarking, and participatory co-design."
+            zh="以出声思考测试、SUS 可用性评估与参与式共创持续驱动方案精准迭代。"
+          />
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Projects (Featured 4) -->
+  <section id="selected-projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-10 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE5F0] pb-5">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
+          <Bi en="Selected Work · 2023 – 2025" zh="精选作品 · 2023 – 2025" />
+        </p>
+        <h2 class="mt-1.5 font-serif text-3xl font-medium text-[#0F172A] sm:text-4xl">
+          <Bi en="Featured Projects" zh="代表项目" />
+        </h2>
+      </div>
+      <a href="/projects" class="font-mono text-xs font-semibold text-[#1D4ED8] hover:underline">
+        <Bi en="View All 6 Projects →" zh="查看全部 6 个作品 →" />
+      </a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+      {featuredProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+
+    <div class="mt-10 flex justify-center">
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-2xs transition-colors hover:border-[#1D4ED8] hover:bg-[#EDF3F9]"
+      >
+        <Bi en="View All 6 Projects →" zh="查看全部 6 个作品 →" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Compact Contact Strip -->
+  <section class="mx-auto max-w-6xl px-5 pt-8 pb-4 sm:px-8">
+    <div class="flex flex-col gap-5 rounded-3xl border border-[#BFD4F2] bg-[#EDF3F9]/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#1D4ED8]">
+          <Bi en="Get in Touch" zh="联系与合作" />
+        </p>
+        <h2 class="mt-1.5 font-serif text-2xl font-medium text-[#0F172A] sm:text-3xl">
+          <Bi en="Open to collaborations and product roles." zh="欢迎就产品设计、研究合作或工作机会联系交流。" />
+        </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="mailto:qw1ko.mua@gmail.com"
+          class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+        >
+          qw1ko.mua@gmail.com
+        </a>
+        <button
+          type="button"
+          data-copy-email="qw1ko.mua@gmail.com"
+          class="rounded-full border border-[#DCE5F0] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+        >
+          <Bi en="Copy Email" zh="复制邮箱" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email') || '';
+        try {
+          await navigator.clipboard.writeText(email);
+          const orig = btn.innerHTML;
+          const isZh = document.documentElement.dataset.lang === 'zh';
+          btn.textContent = isZh ? '已复制 ✓' : 'Copied ✓';
+          setTimeout(() => {
+            btn.innerHTML = orig;
+          }, 1800);
+        } catch {}
+      });
+    });
+  </script>
+</BaseLayout>

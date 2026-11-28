@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-porcelain: #F6F9FC;
+  --color-surface: #FFFFFF;
+  --color-frost: #EDF3F9;
+  --color-ice: #E0ECFF;
+  --color-hairline: #DCE5F0;
+  --color-ink: #0F172A;
+  --color-slate-body: #334155;
+  --color-slate-muted: #64748B;
+  --color-cobalt: #1D4ED8;
+  --color-cerulean: #0284C7;
+}
+
+html:not([data-lang="zh"]) [data-zh] {
+  display: none !important;
+}
+
+html[data-lang="zh"] [data-en] {
+  display: none !important;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-porcelain);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #DBEAFE;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+}
+
+.prose-editorial p {
+  color: var(--color-slate-body);
+  line-height: 1.75;
+}
+
+.prose-editorial p + p {
+  margin-top: 1rem;
+}
+
+@media print {
+  html {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

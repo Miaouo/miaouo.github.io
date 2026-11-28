@@ -1,0 +1,11 @@
+---
+interface Props {
+  en: string;
+  zh: string;
+  class?: string;
+}
+
+const { en, zh, class: className } = Astro.props;
+---
+
+<span data-en class={className}>{en}</span><span data-zh class={className}>{zh}</span>

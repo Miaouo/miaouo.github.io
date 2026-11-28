@@ -1,0 +1,885 @@
+<!--
+CleanZone Insight - Landing Page
+
+This HTML file serves as the landing page for the CleanZone Insight project.
+It introduces the purpose, benefits, and working mechanism of a data-driven
+cleaning optimization platform using real-time environmental monitoring.
+
+STRUCTURE OVERVIEW:
+- Navigation: Sticky top nav bar for quick section navigation.
+- Hero Section: Intro banner with call-to-action buttons.
+- Problem & Solution: Describes the cleaning pain points and proposed solution.
+- How It Works: Explains system in 3 steps (Monitor → Analyze → Optimize).
+- Transformation: Visualized before/after scenarios to show value.
+- Features: Detailed cards of platform capabilities (e.g. Heatmap, Analytics).
+- Benefits: Visual representation of user impact metrics.
+- Scenario Timeline: Simulated use case to demonstrate live workflow.
+- CTA: Encourages user to try demo.
+- Footer: Links to sections and contact.
+
+Script section at the end manages:
+1. Scroll reveal animations with optimized performance
+2. Smooth scroll navigation between sections
+3. Navbar styling changes on scroll
+4. Event throttling utility for better performance
+5. (Disabled) Experimental mouse-follow effect for cards
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for responsive design and SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanZone Insight - Data-Driven Smart Cleaning Strategies</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="landing-styles.css">
+    
+    <!-- Google Fonts preload for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ================================================================
+         NAVIGATION BAR
+         Provides site navigation and call-to-action access
+         ================================================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Brand identity with icon and name -->
+            <div class="nav-brand">
+                <div class="brand-icon">🧹</div>
+                <span>CleanZone Insight</span>
+            </div>
+            
+            <!-- Navigation links to page sections -->
+            <div class="nav-actions">
+                <a href="#problem-solution" class="nav-link">Solutions</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#benefits" class="nav-link">Benefits</a>
+                <a href="index.html" class="nav-cta">Try Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================================================================
+         HERO SECTION
+         Main value proposition and primary call-to-action
+         ================================================================ -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <!-- Hero content with value proposition -->
+            <div class="hero-content">
+                <h1 class="hero-title">Transform Office Cleaning with Data-Driven Intelligence</h1>
+                <p class="hero-subtitle">
+                    CleanZone Insight uses real-time environmental sensors to optimize cleaning schedules, reduce disruptions, and boost workplace satisfaction.
+                </p>
+                
+                <!-- Primary and secondary call-to-action buttons -->
+                <div class="hero-cta-container">
+                    <a href="index.html" class="hero-cta primary-cta">
+                        <span class="cta-icon">👉</span>
+                        Try Interactive Demo
+                    </a>
+                    <a href="#problem-solution" class="hero-cta secondary-cta">
+                        <span class="cta-icon">📖</span>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero visual with animated dashboard preview -->
+            <div class="hero-visual">
+                <div class="hero-dashboard">
+                    <!-- Dashboard preview mockup -->
+                    <div class="dashboard-preview">
+                        <div class="preview-screen">
+                            <div class="preview-content">
+                                <!-- Mini cards showing zone status -->
+                                <div class="mini-cards">
+                                    <div class="mini-card green">🟢 Research Lab</div>
+                                    <div class="mini-card orange">🟠 Innovation Center</div>
+                                    <div class="mini-card red">🔴 Collaboration Space</div>
+                                </div>
+                                <!-- Mini chart representation -->
+                                <div class="mini-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating feature cards around dashboard -->
+                    <div class="floating-card card-1">
+                        <div class="card-icon">📊</div>
+                        <div class="card-content">
+                            <h4>Smart Analytics</h4>
+                            <p>Real-time insights</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-content">
+                            <h4>Optimal Timing</h4>
+                            <p>Zero disruption</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="card-icon">📈</div>
+                        <div class="card-content">
+                            <h4>Measurable Results</h4>
+                            <p>Improved satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         PROBLEM & SOLUTION SECTION
+         Identifies customer pain points and presents solution
+         ================================================================ -->
+    <section class="problem-solution-section" id="problem-solution">
+        <div class="container">
+            <!-- Section header with problem statement -->
+            <div class="section-header scroll-reveal">
+                <h2>The Challenge Every Office Manager Faces</h2>
+                <p>Traditional cleaning schedules ignore real-time conditions, leading to disruptions and complaints.</p>
+            </div>
+            
+            <!-- Grid of common problems -->
+            <div class="problem-grid">
+                <div class="problem-item scroll-reveal-scale" data-delay="0.1">
+                    <div class="problem-icon">⚠️</div>
+                    <h3>Disruptive Timing</h3>
+                    <p>Cleaning during meetings or focused work sessions disrupts productivity and creates frustration.</p>
+                </div>
+                <div class="problem-item scroll-reveal-scale" data-delay="0.2">
+                    <div class="problem-icon">📈</div>
+                    <h3>Rising Complaints</h3>
+                    <p>Without data insights, managers struggle to identify problem zones and optimize cleaning quality.</p>
+                </div>
+                <div class="problem-item scroll-reveal-scale" data-delay="0.3">
+                    <div class="problem-icon">🔄</div>
+                    <h3>Reactive Approach</h3>
+                    <p>Fixed schedules can't adapt to changing office dynamics, leading to inefficient resource allocation.</p>
+                </div>
+            </div>
+
+            <!-- Solution overview -->
+            <div class="solution-content scroll-reveal" data-delay="0.4">
+                <h3>Our Solution: Smart, Data-Driven Cleaning</h3>
+                <p>CleanZone Insight transforms your approach with real-time environmental monitoring and intelligent recommendations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         HOW IT WORKS SECTION
+         Explains the three-step process
+         ================================================================ -->
+    <section class="how-it-works-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>How CleanZone Insight Works</h2>
+                <p>Three simple steps to smarter cleaning operations</p>
+            </div>
+            
+            <!-- Step-by-step process explanation -->
+            <div class="steps-grid">
+                <!-- Step 1: Environmental monitoring -->
+                <div class="step-item scroll-reveal-left" data-delay="0.1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Monitor Environment</h3>
+                        <p>Real-time sensors track CO₂ levels, sound, and light to understand room occupancy and activity.</p>
+                        <div class="step-visual sensor-visual">
+                            <div class="sensor-icon">📊</div>
+                            <div class="data-stream">
+                                <span>CO₂: 420ppm</span>
+                                <span>Sound: 35dB</span>
+                                <span>Light: 300lux</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Pattern analysis -->
+                <div class="step-item scroll-reveal-right" data-delay="0.2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Analyze Patterns</h3>
+                        <p>AI algorithms process environmental data to identify optimal cleaning windows and predict occupancy patterns.</p>
+                        <div class="step-visual algorithm-visual">
+                            <div class="algorithm-icon">🧠</div>
+                            <div class="pattern-grid">
+                                <div class="pattern-cell high"></div>
+                                <div class="pattern-cell medium"></div>
+                                <div class="pattern-cell low"></div>
+                                <div class="pattern-cell high"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Schedule optimization -->
+                <div class="step-item scroll-reveal-left" data-delay="0.3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Optimize Scheduling</h3>
+                        <p>Get instant recommendations on when and where to clean for maximum efficiency and minimal disruption.</p>
+                        <div class="step-visual schedule-visual">
+                            <div class="schedule-icon">📅</div>
+                            <div class="schedule-recommendations">
+                                <div class="rec-item">✅ 8:00 AM - Research Lab</div>
+                                <div class="rec-item">⚠️ 2:00 PM - Innovation Center</div>
+                                <div class="rec-item">❌ 3:00 PM - Meeting Room</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         VALUE TRANSFORMATION SECTION
+         Shows before/after business transformation
+         ================================================================ -->
+    <section class="value-transformation-section" id="transformation">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>How CleanZone Insight Transforms Your Business</h2>
+                <p>From traditional approaches to intelligent, data-driven operations</p>
+            </div>
+            
+            <div class="transformation-grid">
+                <!-- Transformation 1: Reactive to Proactive -->
+                <div class="transformation-item scroll-reveal" data-delay="0.1">
+                    <div class="transformation-content scroll-reveal-left" data-delay="0.2">
+                        <div class="transformation-icon">🎯</div>
+                        <h3>From Reactive Cleaning → Proactive Timing Intelligence</h3>
+                        <p>
+                            Cleaning staff no longer rely on visual assessment alone, but follow system guidance to flexibly adjust cleaning priorities, 
+                            minimizing disruption to active spaces. CleanZone Insight uses real-time environmental data (CO₂, noise, lighting) 
+                            to help staff determine optimal intervention timing — responding quickly to space needs while effectively avoiding 
+                            peak periods that would disrupt employee work.
+                        </p>
+                        <blockquote>
+                            "Same cleaning work, but we picked the perfect timing."
+                        </blockquote>
+                    </div>
+                    <!-- Before/after visual comparison -->
+                    <div class="transformation-visual scroll-reveal-right" data-delay="0.3">
+                        <div class="before-after">
+                            <div class="before">
+                                <span class="label">Before</span>
+                                <div class="visual-box reactive">
+                                    <span class="icon">👀</span>
+                                    <span class="text">Visual Assessment</span>
+                                </div>
+                            </div>
+                            <div class="arrow">→</div>
+                            <div class="after">
+                                <span class="label">After</span>
+                                <div class="visual-box proactive">
+                                    <span class="icon">📊</span>
+                                    <span class="text">Data-Driven Timing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation 2: Static to Dynamic -->
+                <div class="transformation-item reverse scroll-reveal" data-delay="0.4">
+                    <div class="transformation-content scroll-reveal-right" data-delay="0.5">
+                        <div class="transformation-icon">📈</div>
+                        <h3>From Static Schedules → Data-Driven Rhythm Matching</h3>
+                        <p>
+                            Managers previously relied on fixed timetables or experience-based scheduling, often overlooking dynamic changes in space usage. 
+                            Now, through heatmaps and trend analysis, cleaning plans can automatically adapt to space utilization intensity, 
+                            aligning human resource allocation with actual workspace rhythms.
+                        </p>
+                        <blockquote>
+                            "This isn't just a schedule — it's a visualization map of your workspace tempo."
+                        </blockquote>
+                    </div>
+                    <div class="transformation-visual scroll-reveal-left" data-delay="0.6">
+                        <div class="before-after">
+                            <div class="before">
+                                <span class="label">Before</span>
+                                <div class="visual-box static">
+                                    <span class="icon">📅</span>
+                                    <span class="text">Fixed Timetable</span>
+                                </div>
+                            </div>
+                            <div class="arrow">→</div>
+                            <div class="after">
+                                <span class="label">After</span>
+                                <div class="visual-box dynamic">
+                                    <span class="icon">🔄</span>
+                                    <span class="text">Adaptive Scheduling</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation 3: Vague to Quantified -->
+                <div class="transformation-item scroll-reveal" data-delay="0.7">
+                    <div class="transformation-content scroll-reveal-left" data-delay="0.8">
+                        <div class="transformation-icon">📊</div>
+                        <h3>From Vague Satisfaction → Quantified Service Impact</h3>
+                        <p>
+                            "Satisfied or not satisfied" was never something that could be clearly expressed in a single sentence. 
+                            CleanZone Insight provides visualized satisfaction analysis through complaint frequency and trend comparisons, 
+                            allowing management to see specific data improvements or deteriorations, driving more precise resource allocation to key areas.
+                        </p>
+                        <blockquote>
+                            "No more impression-based quality assessment — we now evaluate improvement with charts and data."
+                        </blockquote>
+                    </div>
+                    <div class="transformation-visual scroll-reveal-right" data-delay="0.9">
+                        <div class="before-after">
+                            <div class="before">
+                                <span class="label">Before</span>
+                                <div class="visual-box vague">
+                                    <span class="icon">🤔</span>
+                                    <span class="text">Gut Feeling</span>
+                                </div>
+                            </div>
+                            <div class="arrow">→</div>
+                            <div class="after">
+                                <span class="label">After</span>
+                                <div class="visual-box quantified">
+                                    <span class="icon">📈</span>
+                                    <span class="text">Data Analytics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         FEATURES SECTION
+         Detailed feature showcase with screenshots
+         ================================================================ -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>Features</h2>
+                <p>Advanced tools that transform how you approach workplace cleaning</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature 1: Smart Recommendations -->
+                <div class="feature-card scroll-reveal" data-delay="0.1">
+                    <div class="feature-visual scroll-reveal-scale" data-delay="0.2">
+                        <img src="/images/projects/cleanzone/smart-recommendations.webp" alt="Smart Cleaning Recommendations Interface">
+                        <div class="feature-overlay">
+                            <div class="overlay-content">
+                                <span class="overlay-tag">Real-time</span>
+                                <span class="overlay-tag">AI-Powered</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content scroll-reveal-left" data-delay="0.3">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Smart Cleaning Recommendations</h3>
+                        <h4>Know when to clean — and when not to.</h4>
+                        <p>
+                            CleanZone Insight analyzes real-time sensor data (CO₂, SPL, Lux) to identify low-interference cleaning windows. 
+                            No need to wait or guess — just follow the system's guidance to clean at the right time.
+                        </p>
+                        <blockquote>
+                            "Don't interrupt. Clean smart. The data shows you when."
+                        </blockquote>
+                        <!-- Feature benefits list -->
+                        <div class="feature-benefits">
+                            <div class="benefit-item scroll-reveal" data-delay="0.4">
+                                <span class="benefit-icon">✓</span>
+                                <span>Real-time environmental monitoring</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.5">
+                                <span class="benefit-icon">✓</span>
+                                <span>Instant cleaning opportunity alerts</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.6">
+                                <span class="benefit-icon">✓</span>
+                                <span>AI-powered recommendations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Heatmap Scheduling -->
+                <div class="feature-card reverse scroll-reveal" data-delay="0.1">
+                    <div class="feature-visual feature-visual-schedule scroll-reveal-scale" data-delay="0.2">
+                        <img src="/images/projects/cleanzone/cleaning-schedule.webp" alt="Cleaning Schedule Heatmap Interface">
+                        <div class="feature-overlay">
+                            <div class="overlay-content">
+                                <span class="overlay-tag">Visual</span>
+                                <span class="overlay-tag">Predictive</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content scroll-reveal-right" data-delay="0.3">
+                        <div class="feature-icon">📊</div>
+                        <h3>Cleaning Schedule Heatmap</h3>
+                        <h4>Smarter scheduling, driven by data rhythms.</h4>
+                        <p>
+                            Historical data feeds into a full-day heatmap that scores every time slot for cleaning suitability. 
+                            From morning rush to post-meeting slumps — allocate staff based on usage patterns.
+                        </p>
+                        <blockquote>
+                            "Green means go, red means wait — scheduling has never been easier."
+                        </blockquote>
+                        <div class="feature-benefits">
+                            <div class="benefit-item scroll-reveal" data-delay="0.4">
+                                <span class="benefit-icon">✓</span>
+                                <span>Visual weekly planning interface</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.5">
+                                <span class="benefit-icon">✓</span>
+                                <span>Pattern recognition from historical data</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.6">
+                                <span class="benefit-icon">✓</span>
+                                <span>Predictive occupancy modeling</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Historical Trends -->
+                <div class="feature-card scroll-reveal" data-delay="0.1">
+                    <div class="feature-visual scroll-reveal-scale" data-delay="0.2">
+                        <img src="/images/projects/cleanzone/historical-trends.webp" alt="Historical Trends Analysis Interface">
+                        <div class="feature-overlay">
+                            <div class="overlay-content">
+                                <span class="overlay-tag">Trends</span>
+                                <span class="overlay-tag">Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content scroll-reveal-left" data-delay="0.3">
+                        <div class="feature-icon">📈</div>
+                        <h3>Historical Trends Analysis</h3>
+                        <h4>Learn from the past, optimize for the future.</h4>
+                        <p>
+                            Deep dive into environmental patterns and cleaning effectiveness over time. 
+                            Compare CO₂ levels, sound patterns, complaints, and cleaning suitability to make data-driven decisions.
+                        </p>
+                        <blockquote>
+                            "Every data point tells a story — let the trends guide your strategy."
+                        </blockquote>
+                        <div class="feature-benefits">
+                            <div class="benefit-item scroll-reveal" data-delay="0.4">
+                                <span class="benefit-icon">✓</span>
+                                <span>Multi-metric trend analysis</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.5">
+                                <span class="benefit-icon">✓</span>
+                                <span>Weekly and monthly comparisons</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.6">
+                                <span class="benefit-icon">✓</span>
+                                <span>Predictive insights and forecasting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Satisfaction Analytics -->
+                <div class="feature-card reverse scroll-reveal" data-delay="0.1">
+                    <div class="feature-visual feature-visual-analytics scroll-reveal-scale" data-delay="0.2">
+                        <img src="/images/projects/cleanzone/cleanliness-satisfaction.webp" alt="Satisfaction Analytics Dashboard">
+                        <div class="feature-overlay">
+                            <div class="overlay-content">
+                                <span class="overlay-tag">Analytics</span>
+                                <span class="overlay-tag">ROI Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content scroll-reveal-right" data-delay="0.3">
+                        <div class="feature-icon">📊</div>
+                        <h3>Satisfaction Analytics</h3>
+                        <h4>Visualize your impact.</h4>
+                        <p>
+                            Track complaint patterns and measure how each cleaning cycle affects satisfaction. 
+                            Managers get clear visual feedback on where service is improving — or failing.
+                        </p>
+                        <blockquote>
+                            "You're not just cleaning. You're solving problems — and now you can prove it."
+                        </blockquote>
+                        <div class="feature-benefits">
+                            <div class="benefit-item scroll-reveal" data-delay="0.4">
+                                <span class="benefit-icon">✓</span>
+                                <span>Complaint trend analysis</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.5">
+                                <span class="benefit-icon">✓</span>
+                                <span>Performance improvement tracking</span>
+                            </div>
+                            <div class="benefit-item scroll-reveal" data-delay="0.6">
+                                <span class="benefit-icon">✓</span>
+                                <span>ROI measurement and reporting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why It Matters Section -->
+    <section class="why-it-matters-section" id="benefits">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>Why Smart Cleaning Matters</h2>
+                <p>Real benefits for modern workplaces</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card scroll-reveal-scale" data-delay="0.1">
+                    <div class="benefit-icon">💼</div>
+                    <h3>Boost Productivity</h3>
+                    <p>Avoid cleaning during meetings and focused work. Smart timing increases workplace satisfaction by up to 40%.</p>
+                    <div class="benefit-stat">40% ↑</div>
+                </div>
+                
+                <div class="benefit-card scroll-reveal-scale" data-delay="0.2">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Reduce Costs</h3>
+                    <p>Optimize cleaning schedules to reduce overtime and improve resource allocation efficiency.</p>
+                    <div class="benefit-stat">25% ↓</div>
+                </div>
+                
+                <div class="benefit-card scroll-reveal-scale" data-delay="0.3">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Data-Driven Decisions</h3>
+                    <p>Track performance metrics and identify problem zones before complaints arise.</p>
+                    <div class="benefit-stat">60% ↓</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario Section -->
+    <section class="scenario-section" id="scenario">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>See It In Action</h2>
+                <p>A typical day with CleanZone Insight</p>
+            </div>
+            
+            <div class="scenario-timeline">
+                <div class="timeline-item scroll-reveal-left" data-delay="0.1">
+                    <div class="timeline-time">12:55 PM</div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon problem-icon">🗑️</div>
+                        <h4>Problem Detected</h4>
+                        <p>Tea room garbage overflows. Immediate cleaning needed.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal-right" data-delay="0.2">
+                    <div class="timeline-time">12:56 PM</div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon check-icon">📱</div>
+                        <h4>Quick Check</h4>
+                        <p>Cleaning staff opens CleanZone Insight dashboard to assess the situation.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal-left" data-delay="0.3">
+                    <div class="timeline-time">12:57 PM</div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon data-icon">📊</div>
+                        <h4>Data Analysis</h4>
+                        <p>System shows elevated CO₂ (680ppm) and SPL (58dB) → Disruption index: <span class="status-red">RED</span></p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal-right" data-delay="0.4">
+                    <div class="timeline-time">12:58 PM</div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon decision-icon">🤔</div>
+                        <h4>Smart Decision</h4>
+                        <p>Staff decides to clean restrooms first (low occupancy), return to tea room at 1:20 PM when activity decreases.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal-left" data-delay="0.5">
+                    <div class="timeline-time">1:20 PM</div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon success-icon">✅</div>
+                        <h4>Perfect Timing</h4>
+                        <p>Tea room cleaned without disrupting employees. Problem solved, satisfaction maintained.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scenario-result">
+                <div class="result-box">
+                    <h4>Result: Zero Disruptions</h4>
+                    <p>By using real-time data, the cleaning team avoided interrupting 8 employees during their lunch break, while still addressing the urgent cleaning need efficiently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content scroll-reveal" data-delay="0.1">
+                <h2>Ready to Experience Smart Cleaning?</h2>
+                <p>Try our interactive demo and see how CleanZone Insight can transform your cleaning operations.</p>
+                <a href="index.html" class="cta-demo-button scroll-reveal-scale" data-delay="0.2">
+                    Explore Interactive Demo
+                    <span class="button-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div>
+                    <div class="brand-icon">🧹</div>
+                    <span>CleanZone Insight</span>
+                </div>
+                <p>Smart cleaning strategies powered by intelligent data analysis.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="#problem-solution" class="footer-link">Solutions</a>
+                <a href="#how-it-works" class="footer-link">How It Works</a>
+                <a href="#features" class="footer-link">Features</a>
+                <a href="#benefits" class="footer-link">Benefits</a>
+                <a href="index.html" class="footer-link">Interactive Demo</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#scenario" class="footer-link">Use Cases</a>
+                <a href="#transformation" class="footer-link">Business Value</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024 CleanZone Insight. Transforming workplace cleaning through intelligent data analysis.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ================================================================
+        // SCROLL-TRIGGERED ANIMATIONS SYSTEM
+        // Handles progressive disclosure of content as user scrolls
+        // ================================================================
+        
+        /**
+         * ScrollReveal class for managing scroll-triggered animations
+         * Input: Creates observers for elements with scroll-reveal classes
+         * Output: Smooth animations triggered by scroll position
+         * Impact: Enhances user experience with progressive content disclosure
+         */
+        class ScrollReveal {
+            constructor() {
+                this.elements = [];
+                this.init();
+            }
+
+            init() {
+                // Collect all elements that need scroll animations
+                const scrollElements = document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale');
+                
+                scrollElements.forEach(element => {
+                    this.elements.push({
+                        element: element,
+                        delay: parseFloat(element.dataset.delay) * 200 || 0, // Reduced delay multiplier from 1000ms to 200ms
+                        revealed: false
+                    });
+                });
+
+                // Create Intersection Observer with optimized settings for better responsiveness
+                this.observer = new IntersectionObserver(
+                    (entries) => this.handleIntersection(entries),
+                    {
+                        threshold: 0.05, // Trigger when element is 5% visible
+                        rootMargin: '0px 0px -20px 0px' // Reduced bottom margin
+                    }
+                );
+
+                // Start observing all elements
+                this.elements.forEach(item => {
+                    this.observer.observe(item.element);
+                });
+
+                // Check for elements already in viewport
+                this.checkInitialElements();
+            }
+
+            /**
+             * Handle intersection observer events
+             * Input: IntersectionObserver entries array
+             * Output: Triggers reveal animations for visible elements
+             */
+            handleIntersection(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const elementData = this.elements.find(item => item.element === entry.target);
+                        
+                        if (elementData && !elementData.revealed) {
+                            this.revealElement(elementData);
+                        }
+                    }
+                });
+            }
+
+            /**
+             * Reveal element with animation delay
+             * Input: Element data object with delay and element reference
+             * Output: Adds 'revealed' class after specified delay
+             */
+            revealElement(elementData) {
+                const { element, delay } = elementData;
+                
+                setTimeout(() => {
+                    element.classList.add('revealed');
+                    elementData.revealed = true;
+                }, delay); // Delay now in milliseconds
+            }
+
+            /**
+             * Check for elements already visible on page load
+             * Input: None
+             * Output: Immediately reveals elements already in viewport
+             */
+            checkInitialElements() {
+                this.elements.forEach(elementData => {
+                    const rect = elementData.element.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight * 0.9 && rect.bottom > 0; // Earlier trigger
+                    
+                    if (isVisible && !elementData.revealed) {
+                        this.revealElement(elementData);
+                    }
+                });
+            }
+        }
+
+        // ================================================================
+        // NAVIGATION AND INTERACTION HANDLERS
+        // ================================================================
+
+        /**
+         * Smooth scroll navigation for anchor links
+         * Input: None (attaches to all anchor links)
+         * Output: Smooth scrolling behavior for navigation
+         * Impact: Provides polished navigation experience
+         */
+        function smoothScroll() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80; // Account for navbar height
+                        
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        /**
+         * Navbar scroll effects
+         * Input: None (listens to scroll events)
+         * Output: Adds styling changes to navbar based on scroll position
+         * Impact: Provides visual feedback for navigation state
+         */
+        function navbarScrollEffect() {
+            const navbar = document.querySelector('.navbar');
+            
+            if (navbar) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 100) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                });
+            }
+        }
+
+        // ================================================================
+        // PERFORMANCE OPTIMIZATION UTILITIES
+        // ================================================================
+
+        /**
+         * Throttle function to limit event handler execution
+         * Input: func (function), limit (number) - Function to throttle and time limit
+         * Output: Throttled function that executes at most once per limit period
+         * Impact: Improves performance by limiting scroll event frequency
+         */
+        function throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            }
+        }
+
+        // ================================================================
+        // INITIALIZATION
+        // Main initialization when DOM is ready
+        // ================================================================
+        
+        /**
+         * Main initialization function
+         * Input: DOMContentLoaded event
+         * Output: Fully functional landing page with animations and interactions
+         * Impact: Starts all interactive features and animations
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize scroll-triggered animations
+            new ScrollReveal();
+            
+            // Initialize smooth scrolling navigation
+            smoothScroll();
+            
+            // Initialize navbar scroll effects
+            navbarScrollEffect();
+            
+            // Add page loaded class for CSS transitions
+            document.body.classList.add('loaded');
+        });
+
+        // Note: Mouse follow effects are disabled to prevent layout issues
+        // Original mouse follow effect code was removed to maintain stable UI
+        
+    </script>
+
+
+<!-- Portfolio return link -->
+<a href="/projects/cleanzone-insight" target="_top" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#0F172A;color:#F8FAFC;padding:9px 15px;border-radius:999px;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.16);">← Back to Portfolio Case Study</a>
+</body>
+</html> 

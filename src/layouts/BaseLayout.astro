@@ -1,0 +1,251 @@
+---
+import '../styles/global.css';
+import Bi from '../components/Bi.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'projects' | 'about';
+}
+
+const {
+  title = 'Mengjiao (Mia) Wang — Interaction & Product Design Portfolio',
+  description = 'Portfolio of Mengjiao (Mia) Wang (Sydney): UX/UI systems, multi-device product design, interactive data visualization, participatory co-design, and VR.',
+  activeNav = 'home',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      try {
+        var savedLang = localStorage.getItem('portfolio_lang');
+        document.documentElement.dataset.lang = savedLang === 'zh' ? 'zh' : 'en';
+      } catch (e) {
+        document.documentElement.dataset.lang = 'en';
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F6F9FC] text-[#0F172A]">
+    <header class="no-print sticky top-0 z-40 border-b border-[#DCE5F0]/90 bg-[#F6F9FC]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <a href="/" class="group flex items-baseline gap-2.5">
+          <span class="font-serif text-xl font-medium tracking-tight text-[#0F172A] transition-colors group-hover:text-[#1D4ED8]">
+            <Bi en="Mengjiao Wang" zh="王梦娇" />
+          </span>
+          <span class="hidden font-mono text-[11px] uppercase tracking-wider text-[#64748B] sm:inline">
+            / Mia · Product &amp; UX
+          </span>
+        </a>
+
+        <div class="hidden items-center gap-7 md:flex">
+          <nav class="flex items-center gap-7 text-sm font-medium" aria-label="Main navigation">
+            <a
+              href="/"
+              class:list={[
+                'transition-colors hover:text-[#1D4ED8]',
+                activeNav === 'home' ? 'text-[#1D4ED8] font-semibold' : 'text-[#334155]',
+              ]}
+            >
+              <Bi en="Home" zh="首页" />
+            </a>
+            <a
+              href="/projects"
+              class:list={[
+                'transition-colors hover:text-[#1D4ED8]',
+                activeNav === 'projects' ? 'text-[#1D4ED8] font-semibold' : 'text-[#334155]',
+              ]}
+            >
+              <Bi en="Projects" zh="作品" />
+            </a>
+            <a
+              href="/about"
+              class:list={[
+                'transition-colors hover:text-[#1D4ED8]',
+                activeNav === 'about' ? 'text-[#1D4ED8] font-semibold' : 'text-[#334155]',
+              ]}
+            >
+              <Bi en="About Me" zh="关于我" />
+            </a>
+          </nav>
+
+          <!-- Compact EN / 中文 Switcher -->
+          <div
+            class="inline-flex items-center rounded-full border border-[#DCE5F0] bg-white p-0.5 font-mono text-[11px] font-semibold shadow-2xs"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <button
+              id="lang-toggle-en"
+              data-set-lang="en"
+              type="button"
+              class="rounded-full px-2.5 py-1 transition-colors"
+            >
+              EN
+            </button>
+            <button
+              id="lang-toggle-zh"
+              data-set-lang="zh"
+              type="button"
+              class="rounded-full px-2.5 py-1 transition-colors"
+            >
+              中文
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 md:hidden">
+          <div
+            class="inline-flex items-center rounded-full border border-[#DCE5F0] bg-white p-0.5 font-mono text-[11px] font-semibold"
+            role="group"
+            aria-label="Mobile language switcher"
+          >
+            <button data-set-lang="en" type="button" class="rounded-full px-2 py-1 transition-colors">
+              EN
+            </button>
+            <button data-set-lang="zh" type="button" class="rounded-full px-2 py-1 transition-colors">
+              中文
+            </button>
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="inline-flex items-center justify-center rounded-lg border border-[#DCE5F0] bg-white p-2 text-[#334155]"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-[#DCE5F0] bg-white px-5 py-4 md:hidden">
+        <div class="flex flex-col gap-3 text-sm font-medium text-[#334155]">
+          <a href="/" class="py-1 hover:text-[#1D4ED8]"><Bi en="Home" zh="首页" /></a>
+          <a href="/projects" class="py-1 hover:text-[#1D4ED8]"><Bi en="Projects" zh="作品" /></a>
+          <a href="/about" class="py-1 hover:text-[#1D4ED8]"><Bi en="About Me" zh="关于我" /></a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="no-print mt-20 border-t border-[#DCE5F0] bg-[#EDF3F9]/70">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <p class="font-serif text-lg font-medium text-[#0F172A]">
+            <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 (Mia)" />
+          </p>
+          <span class="text-sm text-[#64748B]">
+            <Bi en="· Sydney · Product & Interaction Design" zh="· 悉尼 · 产品与交互设计" />
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[#334155]">
+          <a href="mailto:qw1ko.mua@gmail.com" class="hover:text-[#1D4ED8]">qw1ko.mua@gmail.com</a>
+          <span class="text-[#CBD5E1]">·</span>
+          <a href="https://github.com/Miaouo" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D4ED8]">
+            GitHub (@Miaouo) ↗
+          </a>
+          <span class="text-[#CBD5E1]">·</span>
+          <a href="/about" class="hover:text-[#1D4ED8]">
+            <Bi en="About Me" zh="关于我" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox overlay for zooming UI screens & artifacts -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close preview"
+        class="absolute right-5 top-5 rounded-full bg-white/15 px-3.5 py-1.5 font-mono text-xs text-white hover:bg-white/25"
+      >
+        ESC · Close ✕
+      </button>
+      <div class="flex max-h-[90vh] max-w-6xl flex-col items-center gap-3">
+        <img id="lightbox-img" src="" alt="" class="max-h-[82vh] max-w-full rounded-xl bg-white object-contain shadow-2xl" />
+        <p id="lightbox-caption" class="text-center font-mono text-xs text-slate-200"></p>
+      </div>
+    </div>
+
+    <script>
+      const langButtons = document.querySelectorAll('[data-set-lang]');
+      function applyLang(lang: string) {
+        const next = lang === 'zh' ? 'zh' : 'en';
+        document.documentElement.dataset.lang = next;
+        document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+        try {
+          localStorage.setItem('portfolio_lang', next);
+        } catch {}
+        langButtons.forEach((b) => {
+          const isMatch = b.getAttribute('data-set-lang') === next;
+          b.classList.toggle('bg-[#1D4ED8]', isMatch);
+          b.classList.toggle('text-white', isMatch);
+          b.classList.toggle('text-[#64748B]', !isMatch);
+        });
+      }
+
+      applyLang(document.documentElement.dataset.lang || 'en');
+      langButtons.forEach((b) => {
+        b.addEventListener('click', () => applyLang(b.getAttribute('data-set-lang') || 'en'));
+      });
+
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.classList.add('cursor-zoom-in');
+        el.addEventListener('click', () => {
+          const img = el.tagName === 'IMG' ? (el as HTMLImageElement) : el.querySelector('img');
+          if (!img || !lb || !lbImg || !lbCap) return;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          const capEn = el.getAttribute('data-caption-en');
+          const capZh = el.getAttribute('data-caption-zh');
+          const lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
+          lbCap.textContent = (lang === 'zh' ? capZh : capEn) || el.getAttribute('data-caption') || img.alt || '';
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+        });
+      });
+
+      function closeLb() {
+        lb?.classList.add('hidden');
+        lb?.classList.remove('flex');
+      }
+      lbClose?.addEventListener('click', closeLb);
+      lb?.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLb();
+      });
+    </script>
+  </body>
+</html>

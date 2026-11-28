@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bi from '../components/Bi.astro';
+
+const highlights = [
+  {
+    period: '2023 – 2026',
+    titleEn: 'The University of Sydney — Bachelor of Design (Interaction Design)',
+    titleZh: '悉尼大学（The University of Sydney）· 设计学学士（交互设计方向）',
+    detailEn: 'Sydney, Australia · Interaction Design, Data Visualization & Participatory Co-Design',
+    detailZh: '澳大利亚悉尼 · 主修交互系统设计、信息可视化与参与式共创方法',
+  },
+  {
+    period: '2025',
+    titleEn: 'USyd ADP Graduate Exhibition ("New Ground") — MuMate',
+    titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展设计师 · MuMate',
+    detailEn: 'Featured interactive capstone project exhibited by the Sydney School of Architecture, Design and Planning',
+    detailZh: '作为团队代表作品入选学院年度毕业生设计展览并公开展示',
+  },
+  {
+    period: '2023 – 2025',
+    titleEn: 'Product & UX Design Practice — Multi-Device, Web Apps & VR',
+    titleZh: '跨端 UX 与研究实践 — Mobile / iPad / CarPlay、Web 数据可视化及 VR',
+    detailEn: 'End-to-end UX prototyping, think-aloud usability benchmarking, and front-end web implementation',
+    detailZh: '覆盖用研测试、Figma 高保真组件系统搭建与前端独立开发验证全流程',
+  },
+];
+
+const skills = [
+  'Figma (Variables & Auto Layout)',
+  'Interaction & Product Design',
+  'User Research & Think-Aloud',
+  'SUS & Heuristic Evaluation',
+  'Participatory Co-Design',
+  'HTML / CSS / JavaScript',
+  'D3.js & Chart.js',
+  'Astro & Tailwind CSS',
+  'Unity & SteamVR',
+  'Bilingual (EN / 中文)',
+];
+---
+
+<BaseLayout
+  title="About Me — Mengjiao (Mia) Wang"
+  description="Background, experience highlights, skills, CV, and contact details of Mengjiao (Mia) Wang."
+  activeNav="about"
+>
+  <section class="mx-auto max-w-4xl px-5 pt-14 pb-16 sm:px-8">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
+      <Bi en="About Me" zh="个人简介" />
+    </p>
+    <h1 class="mt-3 font-serif text-4xl leading-tight font-medium text-[#0F172A] sm:text-5xl">
+      <Bi en="Hi, I'm Mia (Mengjiao Wang)." zh="你好，我是王梦娇（Mia）。" />
+    </h1>
+
+    <div class="mt-7 space-y-5 text-base leading-relaxed text-[#334155] sm:text-lg">
+      <p>
+        <Bi
+          en="I'm an interaction and product designer based in Sydney, graduating with a Bachelor of Design (Interaction Design) from the University of Sydney. Across my work, I focus on turning complex systems—whether family finances, environmental sensors, or multi-device navigation—into clear, approachable everyday tools."
+          zh="我是一名立足悉尼的交互与产品设计师，毕业于悉尼大学交互设计专业。我关注如何把复杂的系统逻辑——无论是家庭财务规划、建筑环境传感器还是多端车载交互——转化为清晰直观、顾及使用者真实情绪的日常产品体验。"
+        />
+      </p>
+      <p>
+        <Bi
+          en="My workflow combines structured user research with hands-on prototyping: validating early assumptions through think-aloud usability testing, facilitating co-design workshops around sensitive topics like in MoonPhase, and coding real front-end visualizations or spatial simulations like Campus Fire VR when static mockups aren't enough."
+          zh="在项目实践中，我将用研验证与动手实现紧密结合：通过出声思考与 SUS 可用性测试及时纠偏，在 MoonPhase 共创工坊中倾听敏感议题边界，并在需要深入验证时亲手写出前端可视化应用与 Campus Fire VR 空间原型。"
+        />
+      </p>
+      <p>
+        <Bi
+          en="Outside of product work, I enjoy exploring open-source AI workflows, tinkering with interactive front-ends, and continuing to bridge human-centered design with learning and media technology."
+          zh="工作之外，我对人机交互前沿、开源 AI 工作流以及学习技术充满好奇，希望继续用清晰、克制的设计语言连接人与技术。"
+        />
+      </p>
+    </div>
+
+    <!-- Education & Highlights -->
+    <div class="mt-12">
+      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <Bi en="Education & Highlights" zh="教育背景与履历亮点" />
+      </h2>
+      <div class="mt-4 divide-y divide-[#DCE5F0] rounded-2xl border border-[#DCE5F0] bg-white">
+        {highlights.map((item) => (
+          <div class="flex flex-col gap-1.5 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <div>
+              <h3 class="font-serif text-lg font-medium text-[#0F172A]">
+                <Bi en={item.titleEn} zh={item.titleZh} />
+              </h3>
+              <p class="mt-1 text-sm text-[#64748B]">
+                <Bi en={item.detailEn} zh={item.detailZh} />
+              </p>
+            </div>
+            <span class="shrink-0 font-mono text-xs font-medium text-[#1D4ED8]">{item.period}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tools & Capabilities -->
+    <div class="mt-10">
+      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <Bi en="Tools & Methods" zh="常用工具与研究方法" />
+      </h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {skills.map((s) => (
+          <span class="rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs text-[#334155]">
+            {s}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Resume & Contact CTA -->
+    <div class="mt-12 flex flex-col gap-5 rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9] p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="font-serif text-2xl font-medium text-[#0F172A]">
+          <Bi en="Resume & Contact" zh="简历与联系方式" />
+        </p>
+        <p class="mt-1 text-sm text-[#334155]">
+          <Bi
+            en="View my printable web CV or reach out directly by email."
+            zh="在线浏览并打印 PDF 简历，或通过邮件与 GitHub 随时联系。"
+          />
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/cv"
+          class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+        >
+          <Bi en="View / Print CV →" zh="查看 / 打印简历 →" />
+        </a>
+        <a
+          href="mailto:qw1ko.mua@gmail.com"
+          class="rounded-full border border-[#DCE5F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+        >
+          qw1ko.mua@gmail.com
+        </a>
+        <a
+          href="https://github.com/Miaouo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-[#DCE5F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CV_DATA } from '../data/cv';
+---
+
+<BaseLayout
+  title="CV — Mengjiao (Mia) Wang"
+  description="Curriculum Vitae of Mengjiao (Mia) Wang — University of Sydney Bachelor of Design (Interaction Design)."
+  activeNav="about"
+>
+  <div class="mx-auto max-w-4xl px-5 pt-10 pb-16 sm:px-8">
+    <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
+      <a href="/about" class="font-mono text-xs text-[#64748B] hover:text-[#1D4ED8]">← Back to About Me</a>
+      <button
+        type="button"
+        onclick="window.print()"
+        class="rounded-full bg-[#1D4ED8] px-5 py-2 font-mono text-xs font-semibold text-white hover:bg-[#1E40AF]"
+      >
+        Print / Save PDF ⎙
+      </button>
+    </div>
+
+    <div class="print-container rounded-3xl border border-[#DCE5F0] bg-white p-7 shadow-xs sm:p-11">
+      <!-- Header -->
+      <header class="border-b border-[#DCE5F0] pb-6">
+        <h1 class="font-serif text-3xl font-medium text-[#0F172A] sm:text-4xl">{CV_DATA.name}</h1>
+        <p class="mt-1.5 text-base font-medium text-[#1D4ED8]">{CV_DATA.tagline}</p>
+        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#64748B]">
+          <span>{CV_DATA.location}</span>
+          <span>·</span>
+          <a href={`mailto:${CV_DATA.email}`} class="text-[#0F172A] hover:text-[#1D4ED8]">{CV_DATA.email}</a>
+          <span>·</span>
+          <a href={CV_DATA.github} target="_blank" rel="noopener noreferrer" class="text-[#0F172A] hover:text-[#1D4ED8]">
+            github.com/Miaouo
+          </a>
+          <span>·</span>
+          <a href="https://miaouo.github.io" class="text-[#0F172A] hover:text-[#1D4ED8]">miaouo.github.io</a>
+        </div>
+      </header>
+
+      <!-- Education -->
+      <section class="mt-7">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">Education</h2>
+        {CV_DATA.education.map((edu) => (
+          <div class="mt-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-xl font-medium text-[#0F172A]">{edu.school}</h3>
+              <span class="font-mono text-xs text-[#64748B]">{edu.period}</span>
+            </div>
+            <p class="text-sm font-semibold text-[#334155]">{edu.degree}</p>
+            <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-[#334155]">
+              {edu.highlights.map((h) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1D4ED8]"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <!-- Projects -->
+      <section class="mt-8">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+          Selected Interaction Design & Learning Projects
+        </h2>
+        <div class="mt-4 space-y-5">
+          {CV_DATA.projects.map((p) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-serif text-lg font-medium text-[#0F172A]">{p.title}</h3>
+                <span class="font-mono text-xs text-[#64748B]">{p.period}</span>
+              </div>
+              <p class="font-mono text-xs text-[#1D4ED8]">{p.role}</p>
+              <ul class="mt-1.5 space-y-1 text-sm leading-relaxed text-[#334155]">
+                {p.bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#64748B]"></span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Critical Research -->
+      <section class="mt-8">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+          New Media, AI & Educational Research
+        </h2>
+        <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-[#334155]">
+          {CV_DATA.research.map((r) => (
+            <li class="flex items-start gap-2">
+              <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1D4ED8]"></span>
+              <span>{r}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Skills -->
+      <section class="mt-8">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+          Methods, Design Stack & Languages
+        </h2>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          {CV_DATA.skills.map((s) => (
+            <div class="rounded-xl border border-[#DCE5F0] bg-[#F6F9FC] p-3.5">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0F172A]">{s.group}</p>
+              <p class="mt-1 text-xs leading-relaxed text-[#334155]">{s.items}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

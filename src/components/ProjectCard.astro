@@ -1,0 +1,56 @@
+---
+import Bi from './Bi.astro';
+import type { CaseStudy } from '../data/projects';
+
+interface Props {
+  project: CaseStudy;
+}
+
+const { project } = Astro.props;
+---
+
+<article
+  data-filter-group={project.filterGroup}
+  class="project-card group flex flex-col overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93B4E8] hover:shadow-lg hover:shadow-slate-200/60"
+>
+  <a href={`/projects/${project.slug}`} class="block overflow-hidden bg-[#EDF3F9]">
+    <div class="aspect-[16/10] w-full overflow-hidden">
+      <img
+        src={project.heroImage}
+        alt={project.heroAlt}
+        class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    </div>
+  </a>
+
+  <div class="flex flex-1 flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+        <span><Bi en={project.category.en} zh={project.category.zh} /></span>
+        <span>{project.year}</span>
+      </div>
+
+      <a href={`/projects/${project.slug}`} class="mt-2 block">
+        <h3 class="font-serif text-xl font-medium leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-2xl">
+          <Bi en={project.title.en} zh={project.title.zh} />
+        </h3>
+      </a>
+
+      <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+        <Bi en={project.tagline.en} zh={project.tagline.zh} />
+      </p>
+    </div>
+
+    <div class="mt-5 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-4">
+      <span class="font-mono text-[11px] text-[#64748B]">
+        <Bi en={project.role.en} zh={project.role.zh} />
+      </span>
+      <a
+        href={`/projects/${project.slug}`}
+        class="font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline"
+      >
+        <Bi en="View Case Study →" zh="查看详情 →" />
+      </a>
+    </div>
+  </div>
+</article>
