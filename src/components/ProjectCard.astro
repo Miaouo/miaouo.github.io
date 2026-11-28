@@ -19,9 +19,9 @@ const delayMs = (index % 4) * 70;
   <a href={`/projects/${project.slug}`} class="block overflow-hidden bg-[#EDF3F9]">
     <div class="aspect-[16/10] w-full overflow-hidden">
       <img
-        src={project.heroImage}
+        src={project.cardImage || project.heroImage}
         alt={project.heroAlt}
-        class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
       />
     </div>
   </a>

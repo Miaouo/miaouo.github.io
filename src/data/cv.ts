@@ -1,98 +1,220 @@
+export interface BiText {
+  en: string;
+  zh: string;
+}
+
 export const CV_DATA = {
-  name: 'Mengjiao (Mia) Wang',
-  tagline: 'Interaction Designer · Learning Technology & Critical Media Researcher',
-  location: 'Sydney, Australia',
+  name: {
+    en: 'Mengjiao (Mia) Wang',
+    zh: '王梦娇（Mia Wang）',
+  },
+  tagline: {
+    en: 'Interaction Designer · Product UX, Data Visualisation & Participatory Research',
+    zh: '交互设计师 · 产品 UX、数据可视化与参与式研究',
+  },
+  location: {
+    en: 'Sydney, Australia',
+    zh: '澳大利亚 · 悉尼',
+  },
   email: 'qw1ko.mua@gmail.com',
   github: 'https://github.com/Miaouo',
   education: [
     {
-      school: 'The University of Sydney, Australia',
-      degree: 'Bachelor of Design (Interaction Design)',
+      school: {
+        en: 'The University of Sydney, Australia',
+        zh: '悉尼大学（The University of Sydney）',
+      },
+      degree: {
+        en: 'Bachelor of Design (Interaction Design)',
+        zh: '设计学学士（交互设计方向 / B.Des Interaction Design）',
+      },
       period: 'Feb 2023 – Feb 2026',
       highlights: [
-        'Overall WAM: 75.17 / 100 (Distinction) · Final-Year WAM: 86.00 / 100 (High Distinction)',
-        'Sustained upward academic trajectory: Year 1 (67.0) → Year 2 (72.5) → Year 3 (86.0 HD)',
-        'Core Units: Interactive Product Design Studio (91 HD), Co-Design & Participatory Approaches (87 HD), Elements of Digital Cultures (83 DI / 93% Presentation), Creativity, Youth Culture & the Arts (82 DI), Information Visualisation Studio (87% Project / 78 DI), Interface Design (79 DI), Designing for Virtual Reality (75% Proto / 85% Critique).',
+        {
+          en: 'Overall WAM: 75.17 / 100 (Distinction) · Final-Year WAM: 86.00 / 100 (High Distinction)',
+          zh: '总加权均分（Overall WAM）：75.17 / 100（Distinction）· 毕业学年均分：86.00 / 100（High Distinction）',
+        },
+        {
+          en: 'Sustained upward trajectory across studio, research, and technical electives (Year 1 67.0 → Year 2 72.5 → Year 3 86.0 HD).',
+          zh: '学业稳步提升：大一 67.0 → 大二 72.5 → 大三 86.0（一等荣誉水准），获毕业展参展入选资格。',
+        },
+        {
+          en: 'Featured Capstone Project exhibited at the 2025 USyd ADP Annual Graduate Show ("New Ground", Carriageworks).',
+          zh: '核心毕业设计项目入选 2025 悉尼大学 ADP 年度毕业生作品展（"New Ground" · Carriageworks）。',
+        },
       ],
     },
   ],
   projects: [
     {
-      title: 'MuMate — Financial Literacy & Transition App for Single Mothers',
-      role: 'Team of 5 · UX Research & Pitch Lead · 91/100 HD (#1 in Studio)',
+      title: {
+        en: 'MuMate — Financial Companion for Single Mothers',
+        zh: 'MuMate — 单亲妈妈转型期财务陪伴应用',
+      },
+      role: {
+        en: 'Team of 5 · UX Research & Narrative Lead · ADP Grad Show 2025',
+        zh: '5 人团队 · 用研负责人与主述 · 入选 2025 ADP 毕业展',
+      },
       period: 'Aug – Nov 2025',
       bullets: [
-        'Led multi-source triangulation (ABS demographic data, literature, Reddit/Facebook communities) to anchor design on financial stress and time poverty.',
-        'Executed 10-user mixed usability testing (Think-Aloud, semi-structured interviews, SUS), establishing a 61.25 mid-fi baseline and cutting cognitive overload into 3 structured workflows.',
-        'Independently designed transparent "Why Bank Statement" & Privacy Policy onboarding; exhibited at the 2025 USyd ADP Annual Graduate Show (Carriageworks).',
+        {
+          en: 'Led multi-source triangulation across ABS family statistics, academic literature, and online parent forums to anchor design on time poverty and housing pressure.',
+          zh: '主导结合澳洲统计局（ABS）单亲家庭数据、文献研究及线上育儿社群定性三角验证，精准定位财务高压与时间匮乏场景。',
+        },
+        {
+          en: 'Ran 10-participant think-aloud testing and semi-structured interviews, consolidating fragmented budgeting flows into Home, Analysis, Goals, and Child Profiles.',
+          zh: '执行 10 人出声思考与半结构化访谈，推动团队精简冗余功能，聚焦首页预算、收支分析、目标追踪与子女档案动线。',
+        },
+        {
+          en: 'Independently designed transparent "Why Bank Statement" onboarding explainers and profile privacy controls.',
+          zh: '独立负责“为何需要银行流水”前置透明解释流程与个人隐私控制页面，有效缓解敏感数据导入焦躁感。',
+        },
       ],
     },
     {
-      title: 'CleanZone Insight — IEQ Sensor Visualization & Scheduling Dashboard',
-      role: 'Individual Designer & Front-End Developer · 87% Project (78 DI)',
+      title: {
+        en: 'CleanZone Insight — Smart Sensor Scheduling Dashboard',
+        zh: 'CleanZone Insight — 建筑环境传感器与清洁排班看板',
+      },
+      role: {
+        en: 'Solo Designer & Front-End Developer',
+        zh: '独立交互设计与前端开发',
+      },
       period: 'Mar – Jun 2025',
       bullets: [
-        'Aggregated 1 month of 5-minute CO₂, SPL, and Lux sensor logs across 4 office zones into an interactive D3.js & Chart.js web dashboard.',
-        'Tested with 10 role proxies (8 cleaners, 2 managers), identifying operational vs. executive comprehension gaps and auditing 11 AI-assisted code/chart issues.',
+        {
+          en: 'Aggregated 1 month of 5-minute CO₂, SPL, and Lux sensor logs across 4 office zones into a live D3.js & Chart.js scheduling web application.',
+          zh: '处理 4 个办公区整月 5 分钟级 CO₂、声音与光照日志，独立使用 D3.js 与 Chart.js 开发浏览器端交互排班看板。',
+        },
+        {
+          en: 'Tested with 10 role proxies (8 cleaners, 2 managers), removing misleading complaint pie charts, separating landing vs. dashboard views, and auditing AI code outputs.',
+          zh: '招募 8 位一线清洁员及 2 位经理实测，彻底移除了易误解的饼图占比、区分双端入口并人工审计纠偏 AI 辅助代码逻辑。',
+        },
       ],
     },
     {
-      title: 'MoonPhase (LUNE) — PMDD Participatory Co-Design Platform',
-      role: 'Team of 4 · Lead Workshop Facilitator (Facilitator A) · 87/100 HD',
+      title: {
+        en: 'MoonPhase (LUNE) — Participatory Co-Design Concept for PMDD',
+        zh: 'MoonPhase (LUNE) — 经前烦躁障碍协同关怀共创系统',
+      },
+      role: {
+        en: 'Team of 4 · Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
+        zh: '4 人团队 · 主引导师（Facilitator A）与 2.0 伦理重构',
+      },
       period: 'Mar – Jun 2025',
       bullets: [
-        'Staged a 25-participant campus pop-up and facilitated two co-design workshops (n=7) using word-card probes and metaphorical drawing.',
-        'Conducted Braun & Clarke reflexive thematic analysis and extracted explicit "unwanted feature" boundaries (anti-surveillance, non-clinical copy).',
+        {
+          en: 'Co-ran a 25-visitor campus pop-up and facilitated two structured co-design workshops (n=7) using metaphor drawing and ethical card analysis.',
+          zh: '参与筹办 25 人次校园快闪展并主导两轮共创工坊，采用情绪隐喻绘画与深度主题分析提炼用户真实心声。',
+        },
+        {
+          en: 'Led MoonPhase v2.0 ethical iteration introducing anti-stigma personalization, AI overuse boundary prompts, and opt-in real-world connection tasks.',
+          zh: '在后续伦理迭代（v2.0）中取消转发积分压力，增设 AI 对话健康边界提示与无标签个性化设定。',
+        },
       ],
     },
     {
-      title: 'PARKIO — Multi-Device Smart Parking Ecosystem (Mobile, iPad & CarPlay)',
-      role: 'Team of 3 · iPad Interaction Designer & Video Lead',
+      title: {
+        en: 'PARKIO — Multi-Device Smart Parking Ecosystem (Mobile, iPad & CarPlay)',
+        zh: 'PARKIO — 跨端智能停车体验系统（Mobile / iPad / CarPlay）',
+      },
+      role: {
+        en: 'Team of 3 · iPad Interaction & Motion Lead',
+        zh: '3 人团队 · iPad 横屏交互与动画演示负责人',
+      },
       period: 'Aug – Nov 2023',
       bullets: [
-        'Designed responsive 1194×834 Landscape iPad and Apple CarPlay flows addressing NSW L/P driver mobile restrictions.',
-        'Iterated from V1 to V3 across 6 expert heuristic evaluations, 7 SUS surveys (70.25%), and think-aloud testing.',
+        {
+          en: 'Owned responsive 1194×834 Landscape iPad booking architecture, liquid countdown timers, and dynamic navigation transitions aligned with NSW L/P driver laws.',
+          zh: '主导符合新州交规约束的 1194×834 横屏 iPad 选位架构、液位环形倒计时动效及多端状态同步。',
+        },
+        {
+          en: 'Iterated V1 through V3 across 6 expert heuristic evaluations, 7 SUS surveys (70.25%), and first-click think-aloud testing.',
+          zh: '历经 6 位专家启发式评审、7 人 SUS 测试（70.25%）及首点击实验，完成三轮系统可用性迭代。',
+        },
       ],
     },
     {
-      title: 'FitRealm — Privacy-Conscious AR Virtual Try-On App',
-      role: 'Individual Project · 81% Design Report (79 DI)',
+      title: {
+        en: 'FitRealm — Privacy-Aware AR Virtual Try-On App',
+        zh: 'FitRealm — 兼顾隐私授权的 AR 虚拟试衣应用',
+      },
+      role: {
+        en: 'Individual Product Designer & Researcher',
+        zh: '独立产品设计与可用性调研',
+      },
       period: 'Aug – Nov 2024',
       bullets: [
-        'Scoped sizing/return pain points via 33 surveys and 4 interviews; built high-fi prototype tested with think-aloud (n=4, mean SUS 71.9) and 2 heuristic reviews.',
-        'Refactored camera-privacy consent, WCAG AAA cool-toned tokens, and saved-model discoverability.',
+        {
+          en: 'Scoped e-commerce sizing frustration through n=33 surveys and 4 interviews; identified camera-privacy discomfort and saved-model discovery drops (n=4, SUS 71.9).',
+          zh: '基于 33 份问卷与 4 位深访精准定位网购退货痛点，并通过出声思考测试排查相机突兀权限与既往模型入口卡点（SUS 71.9）。',
+        },
+        {
+          en: 'Rebuilt core AR Studio screens in Figma with Auto Layout, WCAG AAA cool-toned variables, upfront consent modals, and clear upload photo guides.',
+          zh: '基于 WCAG AAA 冷色调变量与 Auto Layout 规范重制核心原型，补全前置权限告知与正反拍照示范。',
+        },
       ],
     },
     {
-      title: 'Campus Fire Self-Rescue Guide — Educational VR Escape Prototype',
-      role: 'Individual Designer & Unity Developer · 75% Build / 85% Critique',
+      title: {
+        en: 'Campus Fire VR — Dual-Module Educational Emergency Rescue Sim',
+        zh: '校园火场自救指南 — 双模式教育向 VR 逃生实训',
+      },
+      role: {
+        en: 'Individual VR Designer & Unity Developer',
+        zh: '独立 VR 交互设计与 Unity 开发',
+      },
       period: 'Mar – May 2023',
       bullets: [
-        'Built dual-module Unity + SteamVR prototype (Study Model + timed escape) informed by an n=37 campus fire survey and A/B decision-cue testing.',
+        {
+          en: 'Built a playable Unity + SteamVR Windows executable featuring an untimed Study Model and 4 timed campus rescue scenarios guided by a 37-student survey and A/B testing.',
+          zh: '依据 37 人问卷与 A/B 实测在 Unity + SteamVR 中开发独立 Windows 可执行版，将零压力教学区与限时校园火场模拟解耦并修复高速碰撞问题。',
+        },
       ],
     },
   ],
   research: [
-    'Algorithmic Gender Auditing (Kuaishou 7-day blank-account audit) & Affective Visibility ("Consumable Emo" on Xiaohongshu) — 83 DI',
-    'Multimodal GenAI Probes (Runway, Imagine.art, ChatGPT vs. Claude vs. DeepSeek "AI Conference") & Algorithmic Governance in "The Uber Game" — 83 DI',
-    'Creativity, Predictive AI & Assessment Reform in Higher Education (Dewey, Freire & Greene) — 82 DI',
+    {
+      en: 'Algorithmic Gender Auditing (Kuaishou 7-day blank-account audit) & Affective Visibility ("Consumable Emo" on Xiaohongshu)',
+      zh: '算法性别审计实验（快手连续 7 天空白新号观察）与社交媒体情绪展演分析（小红书“可消费式 emo”）',
+    },
+    {
+      en: 'Multimodal GenAI Probes (ChatGPT vs. Claude vs. DeepSeek response patterns) & Algorithmic Governance in Interactive Journalism',
+      zh: '多模态生成式 AI 对比测评与交互式新闻系统中的算法规训分析',
+    },
+    {
+      en: 'Critical Reflections on AI Companionship, Predictive Systems & Student Agency in Higher Education',
+      zh: 'AI 伴侣依赖伦理、预测算法系统与学习者能动性批判分析',
+    },
   ],
   skills: [
     {
-      group: 'Learning & UX Research',
-      items: 'Think-Aloud Testing, System Usability Scale (SUS), Heuristic Evaluation, Co-Design Facilitation, Multi-Source Triangulation, A/B Testing, Reflexive Thematic Analysis, Scaffolding & Fading Frameworks',
+      group: { en: 'UX & User Research', zh: '用研与测试方法' },
+      items: {
+        en: 'Think-Aloud Protocols, System Usability Scale (SUS), Heuristic Evaluation, Co-Design Facilitation, Multi-Source Triangulation, A/B Choice Testing, Thematic Analysis',
+        zh: '出声思考测试、SUS 可用性量表、专家启发式评估、参与式共创工作坊引导、多源三角验证、A/B 对比实验、主题分析法',
+      },
     },
     {
-      group: 'Design & Prototyping',
-      items: 'Figma (Variables, Auto Layout, Interactive Prototypes), Information Architecture, Data Visualisation, Storyboarding, Canva, Video Editing',
+      group: { en: 'Design & Prototyping', zh: '设计与原型工具' },
+      items: {
+        en: 'Figma (Variables, Auto Layout, Interactive Flows), Information Architecture, Multi-Device UX (Mobile / iPad / CarPlay), Data Visualisation, Storyboarding, Video Editing',
+        zh: 'Figma（变量系统、Auto Layout、交互流设计）、信息架构、多端协同设计、数据可视化设计、故事板与视频剪辑',
+      },
     },
     {
-      group: 'Front-End, VR & AI Workflows',
-      items: 'HTML5, CSS3, JavaScript, Astro, D3.js, Chart.js, p5.js, Unity / SteamVR, Prompt Architecture & Human-in-the-Loop AI Auditing (Cursor, Claude, OpenAI)',
+      group: { en: 'Front-End, VR & AI Workflows', zh: '前端开发、VR 与 AI 工具流' },
+      items: {
+        en: 'HTML5, CSS3, JavaScript, Astro, Tailwind CSS, D3.js, Chart.js, Unity / SteamVR, Prompt Architecture & Human-in-the-Loop AI Auditing',
+        zh: 'HTML5 / CSS3 / JS、Astro、Tailwind CSS、D3.js、Chart.js、Unity & SteamVR 开发、AI 提示词构建与生成代码人工审计',
+      },
     },
     {
-      group: 'Languages',
-      items: 'Chinese (Native), English (Fluent — English-medium degree), Japanese (Elementary — 97/100 HD)',
+      group: { en: 'Languages', zh: '语言能力' },
+      items: {
+        en: 'Mandarin Chinese (Native), English (Fluent — English-medium degree), Japanese (Elementary)',
+        zh: '中文（母语）、英语（流利 — 全英文授课设计学士学位）、日语（基础 — 97/100 HD）',
+      },
     },
   ],
 };

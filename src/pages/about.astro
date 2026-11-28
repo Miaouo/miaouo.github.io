@@ -6,78 +6,76 @@ const highlights = [
   {
     period: '2023 – 2026',
     titleEn: 'The University of Sydney — Bachelor of Design (Interaction Design)',
-    titleZh: '悉尼大学（The University of Sydney）· 设计学学士（交互设计方向）',
-    detailEn: 'Sydney, Australia · Interaction Design, Data Visualization & Participatory Co-Design',
-    detailZh: '澳大利亚悉尼 · 主修交互系统设计、信息可视化与参与式共创方法',
+    titleZh: '悉尼大学（The University of Sydney）· 交互设计学士',
+    detailEn: 'Spent three years moving from shy first-year Unity prototypes to running usability rooms and exhibiting capstone work.',
+    detailZh: '从大一笨拙调试第一行 Unity 代码，到自己组织用户测试、毕业展向陌生人讲完整个设计故事。',
   },
   {
     period: '2025',
     titleEn: 'USyd ADP Graduate Exhibition ("New Ground") — MuMate',
-    titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展设计师 · MuMate',
-    detailEn: 'Featured interactive capstone project exhibited by the Sydney School of Architecture, Design and Planning',
-    detailZh: '作为团队代表作品入选学院年度毕业生设计展览并公开展示',
+    titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展 · MuMate',
+    detailEn: 'Showcased our solo-parenting finance app publicly at Carriageworks.',
+    detailZh: '和团队一起在 Carriageworks 把做了十三周的单亲妈妈理财原型正式摆到了公开展览现场。',
   },
   {
     period: '2023 – 2025',
-    titleEn: 'Product & UX Design Practice — Multi-Device, Web Apps & VR',
-    titleZh: '跨端 UX 与研究实践 — Mobile / iPad / CarPlay、Web 数据可视化及 VR',
-    detailEn: 'End-to-end UX prototyping, think-aloud usability benchmarking, and front-end web implementation',
-    detailZh: '覆盖用研测试、Figma 高保真组件系统搭建与前端独立开发验证全流程',
+    titleEn: 'Things I Make & Break',
+    titleZh: '动手做的杂七杂八项目',
+    detailEn: 'Mobile & iPad apps in Figma, D3.js sensor dashboards, participatory workshops, and way too many SillyTavern prompt presets.',
+    detailZh: 'Figma 多端原型、能实时跑数据的 D3.js 看板、带人聊天的共创工坊，还有半夜调教的无数 AI 提示词预设。',
   },
 ];
 
 const skills = [
   'Figma (Variables & Auto Layout)',
-  'Interaction & Product Design',
-  'User Research & Think-Aloud',
-  'SUS & Heuristic Evaluation',
-  'Participatory Co-Design',
-  'HTML / CSS / JavaScript',
+  'Think-Aloud Testing',
+  'Participatory Workshops',
   'D3.js & Chart.js',
-  'Astro & Tailwind CSS',
+  'HTML / CSS / JS / Astro',
   'Unity & SteamVR',
+  'AI Prompt Tweaking',
   'Bilingual (EN / 中文)',
 ];
 ---
 
 <BaseLayout
   title="About Me — Mengjiao (Mia) Wang"
-  description="Background, experience highlights, skills, CV, and contact details of Mengjiao (Mia) Wang."
+  description="Who Mengjiao (Mia) Wang is outside polished slides — curiosity, design habits, and how to say hi."
   activeNav="about"
 >
   <section class="mx-auto max-w-4xl px-5 pt-14 pb-16 sm:px-8">
     <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
-      <Bi en="About Me" zh="个人简介" />
+      <Bi en="About Me" zh="关于我" />
     </p>
     <h1 class="mt-3 font-display text-4xl leading-tight font-bold text-[#0F172A] sm:text-5xl">
-      <Bi en="Hi, I'm Mia " zh="你好，我是" /><span class="font-art text-[1.15em] font-normal text-[#1D4ED8]"><Bi en="(Mengjiao Wang)." zh="王梦娇（Mia）。" /></span>
+      <Bi en="Hi, I'm Mia " zh="嗨，我是" /><span class="font-art text-[1.12em] text-[#1D4ED8]"><Bi en="— nice to meet you." zh="Mia（王梦娇）。" /></span>
     </h1>
 
     <div class="mt-7 space-y-5 text-base leading-relaxed text-[#334155] sm:text-lg">
       <p>
         <Bi
-          en="I'm an interaction and product designer based in Sydney, graduating with a Bachelor of Design (Interaction Design) from the University of Sydney. Across my work, I focus on turning complex systems—whether family finances, environmental sensors, or multi-device navigation—into clear, approachable everyday tools."
-          zh="我是一名立足悉尼的交互与产品设计师，毕业于悉尼大学交互设计专业。我关注如何把复杂的系统逻辑——无论是家庭财务规划、建筑环境传感器还是多端车载交互——转化为清晰直观、顾及使用者真实情绪的日常产品体验。"
+          en="I'm an interaction designer in Sydney who recently wrapped up my Bachelor of Design at the University of Sydney. If you catch me staring intensely at a screen, I'm probably either nagging myself over a 4px Auto Layout mismatch in Figma, writing little D3.js experiments until raw data makes sense, or rewatching usability test recordings wondering why everyone ignored the giant blue button I was so proud of."
+          zh="我是刚从悉尼大学交互设计专业毕业的 Mia。如果你看见我对着电脑发呆，大概率只有三种可能：在 Figma 里为了 4px 的对齐死磕、把冰冷传感器表格硬写成能点的网页图表，或者一边喝冰美式一边回看用户测试录像，纳闷大家为什么集体绕过了我最得意的那个蓝色大按钮。"
         />
       </p>
       <p>
         <Bi
-          en="My workflow combines structured user research with hands-on prototyping: validating early assumptions through think-aloud usability testing, facilitating co-design workshops around sensitive topics like in MoonPhase, and coding real front-end visualizations or spatial simulations like Campus Fire VR when static mockups aren't enough."
-          zh="在项目实践中，我将用研验证与动手实现紧密结合：通过出声思考与 SUS 可用性测试及时纠偏，在 MoonPhase 共创工坊中倾听敏感议题边界，并在需要深入验证时亲手写出前端可视化应用与 Campus Fire VR 空间原型。"
+          en="A lot of my curiosity starts with small rabbit holes. Back in 2024, I spent way too many late nights tinkering with open-source LLM front-ends like SillyTavern—testing how tweaking one system rule changes how an AI responds. Another time, I ran two fresh blank accounts on Kuaishou and Xiaohongshu for seven straight days just to watch algorithms decide what gender I 'looked like' from my clicks. I love catching moments where software quietly nudges people—and designing interfaces that give that control back to humans."
+          zh="我挺多设计灵感其实都来自好奇心折腾。2024 年有段时间我天天半夜调 SillyTavern 的系统预设、触发词和上下文长度，着迷于观察改一行规则怎么彻底改变 AI 的反应；还有一次我特地开了两个白号连刷七天快手和小红书，看推荐算法怎样通过几次点击迅速给我贴标签。相比做出“让人滑到停不下来”的界面，我更喜欢做那些让人觉得舒服、知道自己在掌控什么的软件。"
         />
       </p>
       <p>
         <Bi
-          en="Outside of product work, I enjoy exploring open-source AI workflows, tinkering with interactive front-ends, and continuing to bridge human-centered design with learning and media technology."
-          zh="工作之外，我对人机交互前沿、开源 AI 工作流以及学习技术充满好奇，希望继续用清晰、克制的设计语言连接人与技术。"
+          en="Off-screen, I'm usually hunting for a good eggs benedict around Sydney, organizing playlists and Notion boards I optimistically promise to keep tidy forever, or picking up random skills like hacking together a campus fire escape VR game in my very first semester just to see if it could actually run."
+          zh="平时不画图不写代码的时候，我喜欢在悉尼到处找好吃的 Brunch，建一堆信誓旦旦要长期维护（虽然偶尔还是会弃坑）的 Notion 表格，或者像大一刚入学时那样一时兴起去折腾一个居然真跑通了的 Unity 火场 VR 小游戏。"
         />
       </p>
     </div>
 
-    <!-- Education & Highlights -->
+    <!-- Highlights -->
     <div class="mt-12">
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Education & Highlights" zh="教育背景与履历亮点" />
+        <Bi en="Quick Timeline" zh="近三年经历碎片" />
       </h2>
       <div class="mt-4 divide-y divide-[#DCE5F0] rounded-2xl border border-[#DCE5F0] bg-white">
         {highlights.map((item) => (
@@ -96,10 +94,10 @@ const skills = [
       </div>
     </div>
 
-    <!-- Tools & Capabilities -->
+    <!-- Tools -->
     <div class="mt-10">
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Tools & Methods" zh="常用工具与研究方法" />
+        <Bi en="Toolbox & Habits" zh="常用工具箱" />
       </h2>
       <div class="mt-3 flex flex-wrap gap-2">
         {skills.map((s) => (
@@ -114,12 +112,12 @@ const skills = [
     <div class="mt-12 flex flex-col gap-5 rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9] p-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p class="font-display text-2xl font-semibold text-[#0F172A]">
-          <Bi en="Resume & Contact" zh="简历与联系方式" />
+          <Bi en="Want the formal version?" zh="需要正式一点的简历或联系方式？" />
         </p>
         <p class="mt-1 text-sm text-[#334155]">
           <Bi
-            en="View my printable web CV or reach out directly by email."
-            zh="在线浏览并打印 PDF 简历，或通过邮件与 GitHub 随时联系。"
+            en="Grab my bilingual web CV (ready for PDF print) or drop me an email anytime."
+            zh="可以直接点开中英双语在线简历（支持打印/存为 PDF），或者发封邮件聊聊。"
           />
         </p>
       </div>
@@ -128,7 +126,7 @@ const skills = [
           href="/cv"
           class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
         >
-          <Bi en="View / Print CV →" zh="查看 / 打印简历 →" />
+          <Bi en="View / Print CV →" zh="查看 / 打印双语简历 →" />
         </a>
         <a
           href="mailto:qw1ko.mua@gmail.com"

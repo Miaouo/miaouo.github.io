@@ -47,10 +47,17 @@ html[data-lang="zh"] [data-en] {
   }
 }
 
-.font-art {
+html:not([data-lang="zh"]) .font-art {
   font-family: var(--font-art);
   font-style: italic;
   letter-spacing: -0.01em;
+}
+
+html[data-lang="zh"] .font-art {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0em;
 }
 
 .reveal-up {

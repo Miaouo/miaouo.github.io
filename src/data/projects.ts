@@ -21,7 +21,7 @@ export interface ProjectIteration {
 export interface GalleryItem {
   src: string;
   caption: BiText;
-  span?: 'wide' | 'normal';
+  span?: 'wide' | 'normal' | 'tall';
 }
 
 export interface ExhibitionInfo {
@@ -49,6 +49,8 @@ export interface CaseStudy {
   category: BiText;
   year: string;
   heroImage: string;
+  cardImage?: string;
+  heroOrientation?: 'landscape' | 'portrait';
   heroAlt: string;
   role: BiText;
   timeline: string;
@@ -60,6 +62,9 @@ export interface CaseStudy {
   liveDemoDashboardUrl?: string;
   figmaUrl?: string;
   figmaLabel?: BiText;
+  downloadUrl?: string;
+  downloadLabel?: BiText;
+  downloadNote?: BiText;
   exhibition?: ExhibitionInfo;
   videoUrl?: string;
   videoPoster?: string;
@@ -67,6 +72,8 @@ export interface CaseStudy {
   artisticVoices?: ArtisticVoice[];
   features: { title: BiText; detail: BiText }[];
   showcase: GalleryItem[];
+  processTitle?: BiText;
+  processIntro?: BiText;
   iterations: ProjectIteration[];
   processGallery: GalleryItem[];
 }
@@ -92,6 +99,8 @@ export const PROJECTS: CaseStudy[] = [
     },
     year: '2025',
     heroImage: '/images/projects/mumate/poster-3.webp',
+    cardImage: '/images/projects/mumate/card-cover.webp',
+    heroOrientation: 'portrait',
     heroAlt: 'MuMate exhibition poster showcasing three core mobile screens for solo-parenting financial transition',
     role: {
       en: 'UX Research & Narrative Lead',
@@ -102,18 +111,18 @@ export const PROJECTS: CaseStudy[] = [
       en: 'Interactive Figma Prototype, Research Synthesis, ADP Grad Show Showcase',
       zh: 'Figma 交互原型、ABS 数据调研综合、ADP 毕业展展示物料',
     },
-    tools: ['Figma', 'Think-Aloud Testing', 'SUS Scale', 'Decision Matrix'],
+    tools: ['Figma', 'Think-Aloud Testing', 'Decision Matrix', 'Grad Show Pitch'],
     problem: {
-      en: 'Sudden transitions into single motherhood—facing 1.2M+ Australian single-parent families where 79.8% are single mothers and housing stress reaches 22% vs. 6.9% in two-parent homes—create acute financial stress and time poverty. Existing finance tools overwhelm newcomers with dense percentages and demand bank statements without explaining privacy boundaries.',
-      zh: '突如其来的单亲身份转变带来了巨大经济与时间压力（澳洲单亲家庭中约 79.8% 为单亲妈妈，住房压力达双亲家庭的近三倍）。现有理财软件往往充斥繁复百分比图表，且在未解释安全机制前直接索取银行流水。',
+      en: 'Sudden transitions into single motherhood—across ~1.23M Australian single-parent families (79.8% headed by mothers, facing 22% housing stress vs. 6.9% in two-parent homes)—amplify time poverty and financial strain. Standard finance apps either overwhelm beginners with dense percentages or request bank uploads without clear privacy assurances.',
+      zh: '突如其来的单亲身份转变带来了经济与时间双重挤压（澳洲约 123 万单亲家庭中近 79.8% 由母亲抚养，住房压力达双亲家庭的近三倍）。现有理财软件往往充斥复杂百分比图表，并在缺乏隐私解释的情况下直接索取银行流水。',
     },
     metrics: [
       { value: 'Grad Show', label: { en: '2025 ADP Exhibition ("New Ground")', zh: '入选 2025 ADP "New Ground" 毕业展' } },
-      { value: '10 Users', label: { en: 'Think-Aloud & SUS Baseline (61.25)', zh: '出声思考测试与 SUS 基线 (61.25)' } },
-      { value: '79.8%', label: { en: 'ABS Single-Parent Share Headed by Mothers', zh: '澳洲统计局单亲家庭中女性占比' } },
+      { value: '79.8%', label: { en: 'Single-Parent Households Led by Mothers (ABS)', zh: '澳洲统计局单亲家庭中女性占比' } },
+      { value: '3 Flows', label: { en: 'Budget Overview, Child Goals & Reflection', zh: '预算概览、子女目标与月度复盘三核心流' } },
     ],
     figmaUrl:
-      'https://www.figma.com/proto/EQpfY7KowL6Ldi8EEs1kQd/DECO3200-Prototype?node-id=5789-10684&t=vQRR7LQoiZdARVjx-1&scaling=min-zoom&content-scaling=fixed&page-id=5789%3A2960&starting-point-node-id=5789%3A10784&show-proto-sidebar=1',
+      'https://www.figma.com/proto/EQpfY7KowL6Ldi8EEs1kQd/DECO3200-Prototype?node-id=5789-10784&t=vQRR7LQoiZdARVjx-1&scaling=min-zoom&content-scaling=fixed&page-id=5789%3A2960&starting-point-node-id=5789%3A10784&show-proto-sidebar=1',
     figmaLabel: { en: 'Play Figma Prototype', zh: '体验 Figma 交互原型' },
     exhibition: {
       title: {
@@ -137,22 +146,22 @@ export const PROJECTS: CaseStudy[] = [
       {
         title: { en: 'Time Poverty Demands Simplicity', zh: '时间匮乏要求极简结构' },
         detail: {
-          en: 'Our target persona (Kathryn, 27, Store Assistant, $2,700/mo raising two children) needs overdue-bill clarity, not multi-layered spreadsheets.',
-          zh: '核心画像（27 岁店员、独抚两孩、月入 $2,700）最迫切的是避免账单逾期与稳定住房，无法负担复杂报表。',
+          en: 'Target mothers like our persona Kathryn Darcy (27, Store Assistant, $2,700/mo raising two kids) need overdue-bill clarity rather than cluttered modules.',
+          zh: '目标用户（如独抚两孩、月入 $2,700 的门店助理）最需要迅速掌握待缴账单与可用余钱，无法应付臃肿模块。',
         },
       },
       {
-        title: { en: 'Blind Bank Requests Break Trust', zh: '无解释索取流水引发戒备' },
+        title: { en: 'Onboarding Needs Clear "Why We Ask"', zh: '授权前必须先解释“为何索取流水”' },
         detail: {
-          en: 'Testers hesitated when onboarding asked for bank statements without upfront encryption context or "Why We Ask" explanations.',
-          zh: '用户在注册引导阶段被要求关联银行流水时，因缺少数据用途与隐私保障说明而犹豫放弃。',
+          en: 'Asking for bank statements without upfront context triggers hesitation; transparent consent ("Why Bank Statement") restores trust before setup.',
+          zh: '直接要求上传财务流水会引发强烈的隐私不安全感；前置“Why Bank Statement”与权限页可打消顾虑。',
         },
       },
       {
-        title: { en: 'Concrete Dollars Beat Mental Math', zh: '具体金额优于抽象百分比' },
+        title: { en: 'Concrete Dollars Over Abstract Ratios', zh: '具象金额数字优于抽象百分比' },
         detail: {
-          en: 'Think-aloud sessions (n=10; SUS 61.25) revealed abstract "60% used" gauges fatigued tired parents compared to exact remaining dollar anchors.',
-          zh: '10 位用户的测试显示，直接展示剩余可用具体金额（而非抽象百分比进度）能显著减轻疲惫时的心算开销。',
+          en: 'Displaying exact remaining dollars ("Left to Spend: $160.50 / $2,000") and dedicated child budgets lowers everyday decision fatigue.',
+          zh: '直接给出“剩余可用金额”与分别追踪各子女开销的视觉条，有效缓解疲劳状态下的心算压迫。',
         },
       },
     ],
@@ -160,22 +169,22 @@ export const PROJECTS: CaseStudy[] = [
       {
         title: { en: 'Budget Overview & Child Profiles', zh: '家庭预算概览与子女专项档案' },
         detail: {
-          en: 'Tracks Total Available income alongside upcoming bill alerts and separate child-expense bars (tuition, daily essentials) on one calm Home screen.',
-          zh: '将总可用余额、待缴账单提醒与孩子教育/日常专项开销条整合于首屏，一目了然。',
+          en: 'Pairs Total Available income and upcoming bill reminders with per-child spending bars (tuition, groceries, essentials) on the main Home view.',
+          zh: '将总可用余额、临近账单提醒及不同孩子的日常与教育预算整合于首屏。',
         },
       },
       {
         title: { en: 'Goals & Reflection Report', zh: '阶梯储蓄目标与温和月度复盘' },
         detail: {
-          en: 'Separates emergency savings from long-term education goals, pairing monthly summaries with supportive progress cues instead of punitive red alerts.',
-          zh: '区分应急基金与长期学费计划，以正向鼓励的月度总结报告替代焦虑感提示。',
+          en: 'Separates emergency savings from tuition goals, celebrating milestones ("You’ve completed 80% of your tuition goal") in calm, plain language.',
+          zh: '区分应急储备金与教育长期储蓄，并以正向鼓励式月度总结替代高压红色警告。',
         },
       },
       {
-        title: { en: '"Why Bank Statement" & Privacy Control', zh: '“为何需要银行流水”前置隐私引导' },
+        title: { en: '"Why Bank Statement" & Privacy Hub', zh: '“为何需要银行流水”与隐私控制中心' },
         detail: {
-          en: 'Independently designed transparent onboarding explainers and profile-level privacy controls clarifying encrypted handling before upload.',
-          zh: '独立负责的隐私说明页与数据授权解释，在用户上传信息前明确界定可控权限。',
+          en: 'Dedicated onboarding explainers and profile-level privacy switches clarifying encrypted parsing and user control over financial records.',
+          zh: '独立引导页清晰解释数据加密范围与可随时撤销的同步权限，将隐私控制交回用户手中。',
         },
       },
     ],
@@ -183,100 +192,132 @@ export const PROJECTS: CaseStudy[] = [
       {
         src: '/images/projects/mumate/poster-1.webp',
         caption: {
-          en: 'Exhibition Poster 1 — Problem framing, ABS family statistics, and Target Persona Kathryn Darcy',
-          zh: '毕业展海报 1 — ABS 统计背景与核心用户画像 Kathryn Darcy',
+          en: 'Exhibition Poster 1 — Problem framing, ABS family statistics & Persona Kathryn Darcy',
+          zh: '毕业展海报 1 — ABS 统计洞察与核心用户画像 Kathryn Darcy',
         },
-        span: 'wide',
       },
       {
         src: '/images/projects/mumate/poster-2.webp',
         caption: {
-          en: 'Exhibition Poster 2 — Complete UI architecture and mobile system screens',
-          zh: '毕业展海报 2 — 完整交互流与系统界面概览',
+          en: 'Exhibition Poster 2 — Complete UI architecture and mobile system displays',
+          zh: '毕业展海报 2 — 完整信息架构与高保真核心页面一览',
         },
-        span: 'wide',
       },
       {
         src: '/images/projects/mumate/screen-home.webp',
         caption: {
-          en: 'Home — Family budget overview, upcoming water bill alert & child profiles',
+          en: 'Home — Family budget overview, upcoming bill alert & child profiles',
           zh: '首页仪表盘 — 可用预算、待办账单与子女开支概览',
         },
       },
       {
         src: '/images/projects/mumate/screen-analysis.webp',
         caption: {
-          en: 'Budget Analysis — Dollar-anchored category spending breakdown',
-          zh: '收支分析 — 基于实际金额的分类预算统计',
+          en: 'Budget Analysis — Dollar-anchored category breakdown',
+          zh: '收支分析 — 基于具体金额的分类预算统计',
         },
       },
       {
         src: '/images/projects/mumate/screen-goal.webp',
         caption: {
           en: 'Goals — Emergency buffer and children’s tuition progress tracking',
-          zh: '储蓄目标 — 应急储蓄与子女教育金进度追踪',
+          zh: '储蓄目标 — 应急储蓄与子女学费进度追踪',
         },
       },
       {
         src: '/images/projects/mumate/screen-report.webp',
         caption: {
-          en: 'Reflection Report — Encouraging monthly review ("You’ve completed 80% of your tuition goal")',
+          en: 'Reflection Report — Supportive monthly progress summary',
           zh: '月度复盘 — 温和正向的储蓄进度反馈总结',
         },
       },
       {
         src: '/images/projects/mumate/screen-why-bank-statement.webp',
         caption: {
-          en: 'Transparent Consent — Dedicated "Why Bank Statement" explanation prior to upload',
-          zh: '透明引导 — 上传银行流水前的安全用途解释页',
+          en: 'Transparent Consent — "Why Bank Statement" onboarding explanation',
+          zh: '透明引导 — 上传银行流水前的安全用途说明页',
         },
       },
       {
         src: '/images/projects/mumate/screen-privacy.webp',
         caption: {
-          en: 'Privacy Controls — Granular user permissions accessible in Profile settings',
-          zh: '隐私控制 — 个人设置内随时管理的数据权限中心',
+          en: 'Privacy Controls — Direct user permissions inside Profile settings',
+          zh: '隐私控制 — 个人中心内可自由调整的数据权限管理',
         },
       },
     ],
+    processTitle: {
+      en: 'Wireframes, Mid-to-High Fidelity & Before / After',
+      zh: '中期测试洞察、中至高保真演进与前后改版对比',
+    },
+    processIntro: {
+      en: 'How mid-fidelity user testing, onboarding trust findings, and before/after UI consolidation shaped the final Grad Show build.',
+      zh: '展示从早期线框测试问题、隐私引导补全，到中保真（Mid-High Fidelity）至高保真界面收敛的完整过程记录。',
+    },
     iterations: [
       {
-        label: { en: '01 · Pruning Overloaded Mid-Fi Modules', zh: '01 · 精简中保真测试中暴露的冗余模块' },
+        label: { en: '01 · Consolidating Mid-Fi Budgets & Removing Community Overload', zh: '01 · 收敛中保真繁杂模块并合并家庭/个人预算卡' },
         problem: {
-          en: 'Mid-fi testing (n=10) returned a 61.25 SUS score because extra peer bulk-buy hubs and multi-screen sub-menus distracted users during bill tasks.',
-          zh: '中保真原型测试（n=10，SUS 61.25）发现“拼团购买”等边缘功能干扰了核心记账任务。',
+          en: 'Mid-fi wireframes mixed peer group-buying hubs and separated household vs. personal budgets, slowing down users during core budgeting tasks.',
+          zh: '中保真阶段并存社区拼团和拆分的家庭/个人预算入口，导致新手妈妈在做日预算决策时精力分散。',
         },
         solution: {
-          en: 'Used testing evidence to cut redundant modules and reorganize navigation around Home, Analysis, Goal, and Profile.',
-          zh: '以实测证据推动团队精简功能，将导航收拢至 Home、Analysis、Goal 与 Profile 四大入口。',
+          en: 'Removed peripheral community bloat, integrated child-specific budgets directly into Goals, and replaced vague calendars with actionable Upcoming Bills.',
+          zh: '果断砍掉多余社交模块，将紧急储蓄挪入分类统计，并用待缴账单列表替代笼统日历视图。',
         },
       },
       {
-        label: { en: '02 · Declined Community Access → Consent UX', zh: '02 · 由隐私边界反思衍生出的前置授权页' },
+        label: { en: '02 · Adding "Why Bank Statement" & Caregiver Onboarding Clarification', zh: '02 · 增设“为何索取银行流水”与照护者身份确认引导' },
         problem: {
-          en: 'When a private single-mothers group declined researcher access early on, we recognized how sensitive financial and parenting vulnerability feels online.',
-          zh: '调研初期私密单亲妈妈社群婉拒入群观察，使我深刻意识到敏感人群对数据窥探的顾虑。',
+          en: 'First-time testers hesitated at bank connection screens and lacked guidance on sole-caregiver tailoring.',
+          zh: '首次导入财务流水的测试中，用户因不了解安全用途产生退缩，且初始设置缺少单亲身份情境引导。',
         },
         solution: {
-          en: 'Translated that ethical boundary into explicit "Why Bank Statement" onboarding and non-judgmental tone across all screens.',
-          zh: '尊重这一伦理边界，在产品首轮引导中专门补全透明知情同意流程与克制温和文案。',
+          en: 'Inserted dedicated privacy-transparency explainers ("Why Bank Statement", "Your Data, Your Control") and sole-caregiver onboarding confirmation.',
+          zh: '补入独立的银行流水说明页、隐私承诺中心与照护者身份确认流程，全面建立信任基线。',
         },
       },
     ],
     processGallery: [
       {
-        src: '/images/projects/mumate/screen-child-profile.webp',
+        src: '/images/projects/mumate/process-1-insights.webp',
         caption: {
-          en: 'Child Profile Setup — Structured per-child budgeting granularity tested in high-fi',
-          zh: '子女档案子流程 — 按孩子分别核算学费与看护开销的细分界面',
+          en: 'Mid-Fi Testing Insights (01 & 02) — Cutting group-buying bloat to focus on core budgeting',
+          zh: '测试洞察（01 & 02）— 聚焦个人财务赋能并砍掉偏离主线的社区拼团模块',
         },
+        span: 'wide',
       },
       {
-        src: '/images/projects/mumate/screen-privacy.webp',
+        src: '/images/projects/mumate/process-2-onboarding.webp',
         caption: {
-          en: 'Data Governance Screen — Designed to resolve onboarding hesitation uncovered in user tests',
-          zh: '隐私规则界面 — 针对测试中用户的授权顾虑专门增设的解释规范',
+          en: 'Mid-Fi Testing Insights (03 & 04) — Adding upfront privacy transparency & sole-caregiver onboarding',
+          zh: '测试洞察（03 & 04）— 增加数据隐私透明度与单亲照护身份引导页',
         },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/mumate/process-3-mid-high.webp',
+        caption: {
+          en: 'Mid-to-High Fidelity Evolution — Goal feature refinement, personalised child profiles & contextual reminders',
+          zh: '中保真至高保真演进逻辑 — 目标颗粒度细化、子女档案个性化与情境提醒',
+        },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/mumate/process-4-before-after.webp',
+        caption: {
+          en: 'Before & After UI Consolidation — Merging split budgets, adding child cards & replacing generic calendars with Upcoming Bills',
+          zh: '改版前后直观对比 — 合并分散预算、补全子女专项卡片并将日历重构为临期账单清单',
+        },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/mumate/process-5-new-features.webp',
+        caption: {
+          en: 'Refined Feature Suite — Detailed category analysis, child-related goals & monthly reflection reports',
+          zh: '迭代新增与深化的功能体系 — 细分账目分析、子女专属目标与月度温和复盘',
+        },
+        span: 'wide',
       },
     ],
   },
@@ -398,6 +439,14 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    processTitle: {
+      en: 'A1 Wireframes, AI Audit & A2 System Refactor',
+      zh: 'A1 线框图、AI 代码人工审计与 A2 整体架构重构',
+    },
+    processIntro: {
+      en: 'Transitioning from generic A1 environmental comfort charts to an actionable dual-role cleaning scheduler.',
+      zh: '记录系统如何从泛环境监测草图演进至分离“经理决策主页 + 清洁排班看板”的完整依据。',
+    },
     iterations: [
       {
         label: { en: '01 · Passive Air Monitor → Two-Surface Scheduling Tool', zh: '01 · 从泛空气监控面板聚焦到双入口排班系统' },
@@ -409,8 +458,6 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Following studio critique and 10-user tests, refactored A2 into a separate Manager Landing Page plus horizontal calendar roster and complaint analytics.',
           zh: '重构为经理战略介绍页 + 横向日历排班视图 + 基于投诉反馈的满意度追踪模块。',
         },
-        beforeImg: '/images/projects/cleanzone/wireframes-a1.webp',
-        afterImg: '/images/projects/cleanzone/before-after-architecture.webp',
       },
       {
         label: { en: '02 · Auditing 11 AI Code & Chart Issues', zh: '02 · 人工审计并修正 11 项 AI 生成代码偏差' },
@@ -428,17 +475,18 @@ export const PROJECTS: CaseStudy[] = [
       {
         src: '/images/projects/cleanzone/wireframes-a1.webp',
         caption: {
-          en: 'A1 Hand-Drawn Wireframes — Early PPD/PMV comfort explorations before role pivot',
-          zh: 'A1 手绘草图 — 初期以环境舒适指数 PPD/PMV 为核心的可视化构思',
+          en: 'A1 Initial Wireframes — Early PPD/PMV zone exploration before pivoting toward complaint-driven cleaning',
+          zh: 'A1 早期线框图 — 转向投诉与排班驱动前的环境舒适指标草图',
         },
+        span: 'tall',
       },
       {
         src: '/images/projects/cleanzone/before-after-architecture.webp',
         caption: {
-          en: 'A1 → A2 Full Refactor Map — Documenting modal scroll, pie-chart removal & horizontal grid shift',
-          zh: 'A1 → A2 全量重构对比图 — 记录删去冗余模块、横向改版与投诉计数改动的完整依据',
+          en: 'A1 → A2 Full Refactor Architecture — Side-by-side log of deleted noise sections, horizontal grid & suitability overlays',
+          zh: 'A1 → A2 架构重构对照全景 — 记录删去干扰区块、横向重构热力图与取消饼图的全过程',
         },
-        span: 'wide',
+        span: 'tall',
       },
     ],
   },
@@ -577,6 +625,14 @@ export const PROJECTS: CaseStudy[] = [
         span: 'wide',
       },
     ],
+    processTitle: {
+      en: 'User Flow, Lo-Fi Wireframes & V1 → V3 Iterations',
+      zh: '用户流程、低保真线框、功能标注与多轮迭代过程',
+    },
+    processIntro: {
+      en: 'Early hand-drawn user flows, paper-to-digital wireframes, annotated interaction specs, and expert-driven V1–V3 iterations.',
+      zh: '完整呈现在前期构思阶段的手绘 User Flow、纸笔与灰阶线框图、页面交互标注及跨设备重构记录。',
+    },
     iterations: [
       {
         label: { en: '01 · Scaled Portrait → 1194×834 Landscape iPad', zh: '01 · 手机竖屏拉伸版重构为车载横屏 iPad 系统' },
@@ -588,8 +644,6 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Redesigned persistent left navigation, multi-pane vehicle selection, and horizontal booking flows for mountable car tablets.',
           zh: '按车载横屏手势习惯设计左侧边栏与并排预订卡片流。',
         },
-        beforeImg: '/images/projects/parkio/ipad-landscape-pivot.webp',
-        afterImg: '/images/projects/parkio/ipad-booking.webp',
       },
       {
         label: { en: '02 · Expert HE & First-Click Navigation Polish', zh: '02 · 基于 6 位专家走查与首点击测试的导航收敛' },
@@ -601,32 +655,56 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Moved vehicle selection inside Profile, replaced "Jack" with neutral "User" greetings, and added dynamic navbar indicator pills.',
           zh: '将车辆管理并入个人中心、去掉隐私人名、并为底栏图标增加清晰的动态选中指示。',
         },
-        beforeImg: '/images/projects/parkio/v1-v2-home.webp',
-        afterImg: '/images/projects/parkio/v3-navbar.webp',
       },
     ],
     processGallery: [
       {
-        src: '/images/projects/parkio/ipad-landscape-pivot.webp',
+        src: '/images/projects/parkio/process-1-userflow.webp',
         caption: {
-          en: 'iPad Pivot Evidence — Transitioning portrait Task 2 frames into landscape spatial architecture',
-          zh: 'iPad 横屏改版对比 — 从初期竖屏适配转为横向多栏结构',
+          en: 'Initial User Flow & Paper Sketches — Branching navigation across Login, Vehicle & Reservation states',
+          zh: '初始用户流程图与手绘草图 — 梳理登录、车辆绑定、首页选场与预约分支路径',
         },
         span: 'wide',
       },
       {
-        src: '/images/projects/parkio/v1-v2-home.webp',
+        src: '/images/projects/parkio/process-2-lofi.webp',
         caption: {
-          en: 'V1 → V2 Home Comparison — Resolving visual clutter caught in expert heuristic reviews',
-          zh: '首页 V1 至 V2 迭代 — 根据启发式评估精简多余浮动元素',
+          en: 'Lo-Fi Sketch to Wireframe System — Mapping Sign In, Booking, History, Vehicle & Road-Sign flows',
+          zh: '低保真草图向线框图演进 — 按六大核心功能块组织结构化灰阶原型',
         },
+        span: 'wide',
       },
       {
-        src: '/images/projects/parkio/v3-navbar.webp',
+        src: '/images/projects/parkio/process-3-wireframes-profile.webp',
         caption: {
-          en: 'V3 Navbar & Payment Polish — Dynamic active indicator states and error-checked card spacing',
-          zh: 'V3 导航动效与支付校验 — 新增状态指示与银行卡号分段格式',
+          en: 'Annotated Wireframes (Account & Vehicles) — Receipt download, vehicle cards & profile entry specs',
+          zh: '标注版线框图（账单与车辆管理）— 界定 PDF 电子票据与车辆添加交互逻辑',
         },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/parkio/process-4-wireframes-map.webp',
+        caption: {
+          en: 'Annotated Wireframes (Discovery & Parking Lot) — Map filtering, bay picker & route navigation',
+          zh: '标注版线框图（车场检索与车位选区）— 列表滑动、日期时段与空余车位状态切换',
+        },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/parkio/process-5-overview.webp',
+        caption: {
+          en: 'First High-Fi Vision Overview — Full monochrome system before dark/emerald visual refinement & HE fixes',
+          zh: '初版高保真全景流 — 进行色彩微调及 6 位专家启发式评审前的一体化界面梳理',
+        },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/parkio/ipad-landscape-pivot.webp',
+        caption: {
+          en: 'iPad Pivot Evidence — Converting Task 2 portrait frames into landscape multi-pane architecture',
+          zh: 'iPad 横屏重构记录 — 将早期竖屏扩展为适应车内视野的横屏多栏方案',
+        },
+        span: 'wide',
       },
     ],
   },
@@ -641,8 +719,8 @@ export const PROJECTS: CaseStudy[] = [
     },
     shortTitle: 'MoonPhase',
     tagline: {
-      en: 'Turning campus pop-up probes and participant emotional metaphors into an emotionally safe co-caring system.',
-      zh: '从 25 人校园快闪共鸣墙与情绪隐喻绘画出发，构建不设标签、非监视型的温和关怀概念。',
+      en: 'Re-iterating from emotional metaphors and ethical boundaries into an empathetic, non-surveillant v2.0 concept.',
+      zh: '从真实隐喻手绘与伦理反思出发，迭代为兼具自我调适、共助社区与自主边界的 MoonPhase 2.0 方案。',
     },
     category: {
       en: 'Participatory Co-Design · Health & Care',
@@ -652,44 +730,44 @@ export const PROJECTS: CaseStudy[] = [
     heroImage: '/images/projects/moonphase/cover-art.webp',
     heroAlt: 'Poetic cool-toned watercolor artwork of lunar crescent phases over serene porcelain horizons',
     role: {
-      en: 'Lead Workshop Facilitator (Facilitator A) & Co-Designer',
-      zh: '工作坊主引导师（Facilitator A）与联合设计',
+      en: 'Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
+      zh: '工作坊主引导师（Facilitator A）与伦理方案迭代',
     },
     timeline: 'Mar – Jun 2025',
     deliverables: {
-      en: 'Campus Pop-Up Probe, 2 Co-Design Workshops, LUNE Concept Modules',
-      zh: '校园快闪共鸣装置、两场共创工作坊、LUNE 概念模块',
+      en: 'Campus Pop-Up Probe, 2 Co-Design Workshops, MoonPhase v2.0 Ethical Iteration',
+      zh: '校园快闪调研、两轮共创工坊、MoonPhase 2.0 伦理重构设计',
     },
-    tools: ['Metaphor Drawing', 'Word-Card Probes', 'Reflexive Thematic Analysis', 'Ethics Assessment'],
+    tools: ['Metaphor Drawing', 'Ethical Cards ("The Siren")', 'Reflective Analysis', 'UI Iteration'],
     problem: {
-      en: 'Premenstrual Dysphoric Disorder (PMDD) affects roughly 5–8% (~1 in 11) of people who menstruate with severe mood episodes, yet mainstream period trackers reduce lived distress to clinical symptoms or dismiss users as "overreacting"—leaving sufferers saying "No one believed me."',
-      zh: '经前烦躁障碍（PMDD）影响约 5–8% 的月经周期群体，带来剧烈情绪波动与孤立感，然而常见经期软件仅冷冰冰地追踪生理指标，甚至让患者反复经历“没有人相信我”的无助困境。',
+      en: 'Premenstrual Dysphoric Disorder (PMDD) causes sudden depressive dips and relational isolation, yet conventional cycle apps feel clinical, judgmental, or overly intrusive. Even our own early v1 ideas risked gamified sharing pressure and passive monitoring until ethical card reflections sparked a deep v2.0 redesign.',
+      zh: '经前烦躁障碍（PMDD）带来骤降的情绪低谷与人际疏离，但市面周期应用往往冰冷病理化或伴随侵入感；甚至我们初版共创方案也曾包含积分分享与高频提醒，经过深度伦理审视才彻底演化至 2.0 版本。',
     },
     metrics: [
       { value: '25 Visitors', label: { en: 'Campus Pop-Up Wall (20 Notes · 10 Interviews)', zh: '校园快闪墙（20 条便签·8 幅画·10 次访谈）' } },
       { value: '2 Workshops', label: { en: '7 Co-Designers (Lived PMDD & Caregivers)', zh: '两场共创工坊（患者与亲友照护者）' } },
-      { value: '4 Vetoes', label: { en: 'Participant "Unwanted Feature" Red Lines', zh: '由参与者亲口划定 4 项“拒绝功能”底线' } },
+      { value: 'v2.0 Ethics', label: { en: 'AI Healthy Boundaries & Anti-Stigma Defaults', zh: '建立 AI 倾诉健康边界与去标签个性化设置' } },
     ],
     insights: [
       {
-        title: { en: '"Heard, Not Fixed"', zh: '“我想被听见，而不是被立刻治好”' },
+        title: { en: 'AI Should Bridge Human Connection, Not Replace It', zh: 'AI 是陪伴的过渡桥，而非取代现实连结' },
         detail: {
-          en: 'Participants wanted quiet presence from caregivers ("I left food outside, no need to reply") rather than unsolicited clinical advice.',
-          zh: '共创者期待亲友在敏感期发出“饭放在门外，不用回复”式轻柔陪伴信号，而非急切讲道理。',
+          en: 'Triggered by "The Siren" ethics card, v2.0 added gentle chatbot limit prompts ("You talk a lot with Chatbot today... maybe ask a friend to talk?") and daily small connection tasks.',
+          zh: '受“The Siren”伦理卡启发，2.0 新增 AI 过量依赖温和提醒（引导回归现实朋友倾诉），并搭配轻量“今日现实连结”微任务。',
         },
       },
       {
-        title: { en: 'No Pink Stereotypes or Pathologizing Labels', zh: '拒绝粉色甜美刻板印象与“病患”标签' },
+        title: { en: 'Anonymous Community Without Forced Labels', zh: '不贴标签、零炫耀压力的匿名共鸣社区' },
         detail: {
-          en: 'Co-designers rejected pink floral themes and words like "patient" or "disorder", wanting calm neutral tones instead of stigma.',
-          zh: '工作坊成员明确否决粉色花卉风格和“病人/障碍”字眼，因为刻意特殊对待本身就是偏见。',
+          en: 'Co-designers hated public sharing points that threatened stigma; Community v2.0 centers quiet anonymous storytelling and practical coping ideas ("How I Flow").',
+          zh: '取消用“外部分享赚积分徽章”的社交绑架设计，聚焦匿名树洞共鸣与实用日常调适方法交流。',
         },
       },
       {
-        title: { en: 'Strict Veto on Passive Surveillance', zh: '坚决否决后台无感监测与强制打卡' },
+        title: { en: 'Full Agency Over Language, Pronouns & Gentle Modes', zh: '将称呼、偏好与低刺激退出权交还本人' },
         detail: {
-          en: 'Co-designers vetoed background typing-speed emotion sensing because feeling watched triggers panic; every check-in must be opt-in.',
-          zh: '后台追踪打字速度或自动发送警报会加剧失控惊恐，所有记录与 AI 对话都必须完全自主触发。',
+          en: 'Replaced biased gender defaults and medical "patient" wording with customizable user pronouns, voice tone selectors, and opt-in Low Energy sleep calm.',
+          zh: '在 Personalization Settings 中全面开放姓名/代词/关怀方式自选，并配套深夜低耗能无压力模式。',
         },
       },
     ],
@@ -711,8 +789,8 @@ export const PROJECTS: CaseStudy[] = [
           zh: '“如果能提前知道情绪低谷大概什么时候来临，我至少不会在坠落时那么措手不及。”',
         },
         context: {
-          en: 'Workshop Metaphor · Unstoppable emotional roller coaster leading to LUNE’s Mood Calendar',
-          zh: '工作坊情绪隐喻画 · 像刹车失灵的过山车，直接催生了温柔的周期预判日历',
+          en: 'Workshop Metaphor · Unstoppable emotional roller coaster leading to pattern awareness',
+          zh: '工作坊情绪隐喻画 · 像刹车失灵的过山车，催生温柔的周期预警日历',
         },
         img: '/images/projects/moonphase/metaphor-rollercoaster.webp',
       },
@@ -722,98 +800,128 @@ export const PROJECTS: CaseStudy[] = [
           zh: '“我不想被贴上特殊标签——有时看似特殊的照料，本身就是一种带着距离感的偏见。”',
         },
         context: {
-          en: 'Workshop Metaphor · Hedgehog curled inside a maze, pushing loved ones away out of fear of hurting them',
-          zh: '工作坊情绪隐喻画 · 躲在迷宫里的刺猬：竖起浑身尖刺，其实只是害怕伤害身边的亲人',
+          en: 'Workshop Metaphor · Hedgehog curled inside a maze, afraid of hurting loved ones',
+          zh: '工作坊情绪隐喻画 · 躲在迷宫里的刺猬：竖起尖刺其实只因害怕伤害亲近之人',
         },
         img: '/images/projects/moonphase/metaphor-hedgehog.webp',
       },
     ],
     features: [
       {
-        title: { en: 'Mood Calendar & Pattern Awareness', zh: '情绪周期日历（Emotion Journal）' },
+        title: { en: 'Community v2.0 & "How I Flow"', zh: 'Community v2.0 共助社区与经验卡片' },
         detail: {
-          en: 'Simple UP / So-so / Down day logging helps sufferers anticipate monthly emotional dips ahead of time without clinical anxiety.',
-          zh: '以轻松的 Up / So-so / Down 表情记录每日状态，结合月度视图提前感知波动节律，减轻突袭感。',
+          en: 'Curates practical lived strategies (diet, light movement, quiet hobbies) alongside anonymous peer stories ("First time sharing my story here—it feels comforting knowing others get it").',
+          zh: '支持按心情与标签筛选同路人的温和建议与匿名心声，彻底取消外部分享打卡积分压迫。',
         },
       },
       {
-        title: { en: 'Co-Caring Community ("How I Flow")', zh: '温柔共创互助社区（How I Flow）' },
+        title: { en: 'Chatbot Boundary Prompts & Daily Connection', zh: 'AI 过量对话提示与“今日连结微任务”' },
         detail: {
-          en: 'Peers share lived soothing practices—like soothing recipes, painting, or music—paired with foundational AI warmth and community resonance.',
-          zh: '汇集亲历者验证过的饮食、画画或听歌减压小妙招，在不被评判的同伴故事中获得真实共鸣。',
+          en: 'Encourages gentle emotional venting while nudging users toward healthy offline rest and low-pressure human connection ("Say hello to a trusted friend or neighbor").',
+          zh: '允许用户零负担倾诉，同时在连续依赖对话时温柔提示休息，并推荐轻松可控的现实微型连结任务。',
         },
       },
       {
-        title: { en: 'Opt-In AI Venting & Night Simplified Mode', zh: '非监视型 AI 倾诉空间与夜间低耗能模式' },
+        title: { en: 'Inclusive Personalization & Low-Energy Exit', zh: '去刻板印象个性化设置与低能耗开关' },
         detail: {
-          en: 'My individual ethical redesign replaced gamified badge-sharing pressures with real-world human boundary cards, non-stereotypical tones, and post-9 PM low-stimulus release.',
-          zh: '针对工坊与伦理审视，我取消“分享换徽章”等社交压力机制，改以夜间无负担倾诉与现实沟通边界卡。',
+          en: 'Rebuilt personalization settings letting users choose gender identity, preferred nickname, trigger warnings, and calming low-energy night modes.',
+          zh: '由内而外消除单一女性刻板设定与病理标签，允许随时切换极简低耗能安抚视图。',
         },
       },
     ],
     showcase: [
       {
-        src: '/images/projects/moonphase/popup-poster.webp',
+        src: '/images/projects/moonphase/v2-personalization.webp',
         caption: {
-          en: 'Campus Pop-Up Synthesis — "Unspoken, Unseen" Wilkinson Building exhibition (n=25)',
-          zh: '校园快闪共鸣展汇总海报 — Wilkinson 大楼展位共收集 25 位参与者留言与手绘',
-        },
-        span: 'wide',
-      },
-      {
-        src: '/images/projects/moonphase/lune-feature-4.webp',
-        caption: {
-          en: 'LUNE Interface — Opt-in non-judgmental AI companion paired with real-world care links',
-          zh: 'LUNE 概念模块 — 无评判树洞倾诉与现实陪伴资源引导',
+          en: 'Personalization v2.0 — Inclusive pronoun/preference controls without clinical or pink stereotypes',
+          zh: '个性化设置 v2.0 — 开放代词、称呼与关怀方式自主设定，告别刻板视觉预设',
         },
       },
       {
-        src: '/images/projects/moonphase/lune-feature-5.webp',
+        src: '/images/projects/moonphase/v2-connection-task.webp',
         caption: {
-          en: 'LUNE Night Mode — Low-energy anonymous thought release after 9 PM with zero streaks',
-          zh: 'LUNE 夜间低耗模式 — 晚 9 点后切换极简安抚界面，无连续打卡压迫',
+          en: 'Today’s Connection Task — Low-pressure offline human touchpoints replacing isolated overuse',
+          zh: '今日现实连结微任务 — 以轻柔无压力的微互动帮助用户温和走回现实支持圈',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-community.webp',
+        caption: {
+          en: 'Community v2.0 — Anonymous "Resonant Voices" safe space free of public stigma',
+          zh: '匿名共鸣社区 v2.0 — 倾听真实同路人心声的安全角落',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-feed.webp',
+        caption: {
+          en: 'Community Feed — Topic discovery across mindfulness, shared experiences & practical self-care',
+          zh: '社区信息流 — 围绕正念疏导、日常调适与同伴经验共享',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-ai-boundary.webp',
+        caption: {
+          en: 'Ethical AI Guardrail — Gentle reminder when chatbot turns replace real-world balance',
+          zh: 'AI 健康边界提示 — 察觉用户过度依赖聊天机器人时，温柔提醒回归现实透气与沟通',
         },
       },
     ],
+    processTitle: {
+      en: 'PMDD Journey Mapping & Ethical Re-Iteration Archive',
+      zh: 'PMDD 情绪旅程图与“The Siren”伦理重构全过程',
+    },
+    processIntro: {
+      en: 'Translating tarot/ethics cards ("The Siren" & "The Forgotten") into concrete safeguards across MoonPhase v1 to v2.0.',
+      zh: '依据伦理检视卡片（"The Siren" 警惕产品过量黏性、"The Forgotten" 检视被排斥边缘群体），从初版重塑至 2.0。',
+    },
     iterations: [
       {
-        label: { en: '01 · Workshop 1 Divergence → Workshop 2 Boundary Vetoing', zh: '01 · 由首轮发散隐喻转向第二轮底线共创' },
+        label: { en: '01 · Gamified Sharing Badges → Quiet Anonymous Solidarity', zh: '01 · 移除“转发集赞赢徽章”，重塑无压力社区' },
         problem: {
-          en: 'Workshop 1 surfaced vivid emotional metaphors, yet open conversation let vocal speakers dominate without ranking actionable boundaries.',
-          zh: '第一场工坊挖掘了深刻情绪隐喻，但自由讨论尚难收敛成明确软件优先级与禁忌线。',
+          en: 'v1 prototypes incentivized users to share posts onto external social media for bonus badges—risking outing and privacy stress.',
+          zh: '早期概念通过对外平台转发帖子奖励徽章点数，反而增加 PMDD 群体被公开误解的心理风险。',
         },
         solution: {
-          en: 'Co-designed Workshop 2 with dedicated support facilitators, 8-feature point ranking (AI Companion & Calendar tied at 16 pts), and an Unwanted Features veto round.',
-          zh: '第二场引入双引导护航机制、点投矩阵（AI 倾诉与日历均获最高 16 分）以及“不想要的功能”一票否决环节。',
+          en: 'Removed all external sharing rewards in v2.0, shifting focus to anonymous empathy ("Resonant Voices") and pressure-free daily connection prompts.',
+          zh: '2.0 彻底剔除外部分享奖励机制，改为低门槛匿名共鸣墙与线下微小连结引导。',
         },
       },
       {
-        label: { en: '02 · Ethical Critique of Gamified Sharing Badges', zh: '02 · 伦理复盘修正“外部转发集赞”机制' },
+        label: { en: '02 · Unbounded AI Chat → Ethical Disconnect Nudges', zh: '02 · 从无上限 AI 陪聊进化到温柔自主退出机制' },
         problem: {
-          en: 'An early team concept rewarded sharing posts externally for bonus badges, conflicting with participants’ deep fear of public stigma.',
-          zh: '早期共创构想曾提及“对外转发帖子赚取徽章奖励”，但与参与者“不愿在现实中被贴标签”的顾虑相左。',
+          en: '"The Siren" ethical audit revealed unlimited chatbot venting could accidentally trap lonely users inside emotional AI bubbles.',
+          zh: '通过伦理自查反思，无限度共情对话可能造成情感替代与社交退缩。',
         },
         solution: {
-          en: 'In individual ethical refinement, removed public sharing pressures, added low-stimulus visual toggles, and framed AI strictly as a bridge toward trusted humans.',
-          zh: '在个人后续伦理重构中撤除了外部分享激励，强调用户自决与现实亲友温柔支持卡。',
+          en: 'Designed empathetic gentle boundary cues ("Talk too much with Chatbot today?") alongside soft night calm and inclusive personalization.',
+          zh: '在 AI 对话内增设不生硬的中断提醒，引导有节制地停下屏幕转向真实关怀。',
         },
       },
     ],
     processGallery: [
       {
-        src: '/images/projects/moonphase/ideation-workshop-flow.webp',
+        src: '/images/projects/moonphase/v2-journey.webp',
         caption: {
-          en: 'Workshop 2 Facilitation Protocol — Six structured activities from mood sharing to boundary vetoing',
-          zh: '工作坊 2 六步引导流 — 从安全破冰、痛点归类到否决高风险功能',
+          en: 'Emotional Phase Journey — Contrast between Awareness Day calm vs. High-Emotion low-energy paths',
+          zh: '双阶段使用旅程图 — 对比平稳认知日与高情绪波动期的低负荷引导差异',
         },
-        span: 'wide',
+        span: 'tall',
       },
       {
-        src: '/images/projects/moonphase/feature-ranking.webp',
+        src: '/images/projects/moonphase/v2-reiterate-1.webp',
         caption: {
-          en: 'Participatory Feature Ranking — Score matrix identifying AI Companion & Mood Calendar priorities',
-          zh: '参与式优先级计分表 — 共创成员对各项支持模块真实偏好权重统计',
+          en: 'Ethical Re-Iteration Matrix (Part 1) — Mapping Personalization & Connection modifications',
+          zh: '伦理重构对比（上）— 个性化设置包容性重塑与现实连结任务拆解',
         },
+        span: 'tall',
+      },
+      {
+        src: '/images/projects/moonphase/v2-reiterate-2.webp',
+        caption: {
+          en: 'Ethical Re-Iteration Matrix (Part 2) — Community v2.0 moderation and AI boundary guardrails',
+          zh: '伦理重构对比（下）— 社区去标签化规范与 AI 防沉迷安全护栏设计',
+        },
+        span: 'tall',
       },
     ],
   },
@@ -922,6 +1030,14 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    processTitle: {
+      en: 'Early Sketches, WCAG Palette & Heuristic Testing',
+      zh: '早期草图、WCAG AAA 配色体系与启发式测试迭代',
+    },
+    processIntro: {
+      en: 'From initial body-customization wireframes and quantitative task benchmarks to contrast-checked privacy improvements.',
+      zh: '记录问卷洞察、任务成功率图表定位与针对试穿弹窗/模型入口的系统迭代。',
+    },
     iterations: [
       {
         label: { en: '01 · Sudden Camera → Upfront Consent Modal & Search Clarity', zh: '01 · 由突兀拉起摄像头改版为前置授权引导' },
@@ -957,6 +1073,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Early Paper Sketches — Exploring custom AI body sliders and favourites flows',
           zh: '早期手绘线框 — 构思体型参数滑动条与试穿对比流程',
         },
+        span: 'wide',
       },
       {
         src: '/images/projects/fitrealm/wcag-golden-ratio.webp',
@@ -964,6 +1081,7 @@ export const PROJECTS: CaseStudy[] = [
           en: '60/30/10 Color Specification — Validated WCAG AAA contrast ratios (7.19 / 7.21 / 16.02)',
           zh: '色彩比例与可读性校验 — 经 WCAG AAA 测试的冷色调参数方案',
         },
+        span: 'wide',
       },
       {
         src: '/images/projects/fitrealm/task-success-chart.webp',
@@ -992,12 +1110,12 @@ export const PROJECTS: CaseStudy[] = [
     },
     shortTitle: 'Campus Fire VR',
     tagline: {
-      en: 'Combining an untimed Unity Study Model with timed A/B-tested SteamVR campus escape scenarios.',
-      zh: '结合免计时教学练习与经 A/B 实测的限时多结局逃生，在 Unity + SteamVR 中打磨安全判断。',
+      en: 'Playable Unity + SteamVR emergency escape prototype backed by a 37-student safety survey and A/B choice study.',
+      zh: '基于 37 位大学生安全问卷与 A/B 实测开发的 Unity + SteamVR 可运行校园火场模拟程序。',
     },
     category: {
-      en: 'Educational VR · Unity & SteamVR',
-      zh: '教育虚拟现实 · Unity & SteamVR',
+      en: 'Educational VR · Playable Build',
+      zh: '教育虚拟现实 · 可下载运行原型',
     },
     year: '2023',
     heroImage: '/images/projects/campus-fire-vr/cover-vr.webp',
@@ -1008,10 +1126,10 @@ export const PROJECTS: CaseStudy[] = [
     },
     timeline: 'Mar – May 2023',
     deliverables: {
-      en: 'Unity + SteamVR Build (Demo.exe), Survey Study (n=37), A/B Testing',
-      zh: 'Unity + SteamVR 可执行程序（Demo.exe）、37 人问卷与 A/B 测试',
+      en: 'Downloadable Windows Unity/SteamVR Build (Demo.exe), Survey Study (n=37)',
+      zh: '可下载 Windows Unity/SteamVR 程序包（Demo.exe）、37 人问卷与系统架构',
     },
-    tools: ['Unity Engine', 'SteamVR / HTC Vive', 'Particle Physics', 'A/B Testing'],
+    tools: ['Unity Engine', 'SteamVR / HTC Vive', 'Particle Physics', 'A/B Choice Study'],
     problem: {
       en: 'Surveying 37 university students revealed a dangerous confidence illusion: while 94.6% believed they knew self-protection steps and 70.3% claimed extinguisher familiarity, 54.1% could not judge fire size or location, ~64% did not know optimal campus escape routes, and 91.9% wanted practical simulation training.',
       zh: '面向 37 名高校学生的调研显示出危险的“虚假安全感”：尽管多数人熟知教科书条文，但 54.1% 不会判断火势大小与起火点、约 64% 不熟悉校园最佳逃生路径，高达 91.9% 期待交互式沉浸模拟训练。',
@@ -1019,8 +1137,14 @@ export const PROJECTS: CaseStudy[] = [
     metrics: [
       { value: '91.9%', label: { en: 'Students Requesting Practical VR Training (n=37)', zh: '91.9% 受访大学生需要实践模拟训练' } },
       { value: '54.1%', label: { en: 'Lacked Skill Judging Fire Size & Origin', zh: '过半受访者难以准确判断火势与方位' } },
-      { value: '2 Modes', label: { en: 'Untimed Study Model + Timed Rescue Ops', zh: '免计时学习单元 + 4 类校园火灾场景演练' } },
+      { value: 'Demo.exe', label: { en: 'Playable Windows + SteamVR Build Included', zh: '提供完整 Windows + SteamVR 原型安装包' } },
     ],
+    downloadUrl: 'https://github.com/Miaouo/miaouo.github.io/releases/download/v1.0-vr-demo/Campus-Fire-VR-Windows-Demo.zip',
+    downloadLabel: { en: 'Download Playable Windows Build (.zip)', zh: '下载 Windows 可运行版本 (.zip)' },
+    downloadNote: {
+      en: 'Built as a standalone Windows Unity + SteamVR executable. Download, unzip all files into one folder, and launch Demo.exe on Windows.',
+      zh: '为完整编译的 Unity + SteamVR Windows 桌面端程序：下载后完整解压至同一文件夹，双击运行 Demo.exe 即可体验。',
+    },
     insights: [
       {
         title: { en: 'Untimed Learning Before High-Stress Panic', zh: '前置“零压力练习区”，消除新手挫败' },
@@ -1067,30 +1191,15 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
-    showcase: [
-      {
-        src: '/images/projects/campus-fire-vr/cover-vr.webp',
-        caption: {
-          en: 'Campus Fire VR Overview — Spatial evacuation path arrows inside classroom simulation',
-          zh: '项目空间概念图 — 教室环境中的三维指引路径与火情提示',
-        },
-        span: 'wide',
-      },
-      {
-        src: '/images/projects/campus-fire-vr/menu-360.webp',
-        caption: {
-          en: '360° Hub Menu — Challenge selection, language controls & audio/comfort settings',
-          zh: '360° 虚拟大厅菜单 — 整合语言切换、挑战入口与舒适设置',
-        },
-      },
-      {
-        src: '/images/projects/campus-fire-vr/classroom-fire-360.webp',
-        caption: {
-          en: '360° Classroom Fire View — Live smoke particle cues, branching arrows & countdown',
-          zh: '教室火情 360° 视图 — 烟雾氛围、路径分叉箭头与计时状态',
-        },
-      },
-    ],
+    showcase: [],
+    processTitle: {
+      en: 'System Architecture & Technical Build Notes',
+      zh: '双模块系统架构与 Unity 物理碰撞修复记录',
+    },
+    processIntro: {
+      en: 'Architectural split between Study Model and Fire Rescue Operation plus collider tuning from the playable A2 build.',
+      zh: '保留核心功能模块架构与 Unity 实机物理优化说明（已移除粗糙早期手绘图）。',
+    },
     iterations: [
       {
         label: { en: '01 · Single Fire Escape Game → Study Model + Rescue Split', zh: '01 · 单一逃生演练拆分为学习前序与实战逃生双模块' },
@@ -1102,58 +1211,25 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Separated equipment and route training into an unpressured Study Model feeding all four campus rescue stages.',
           zh: '剥离出学习模式前置训练基础判断力，使正式逃生更聚焦高压路线权衡。',
         },
-        beforeImg: '/images/projects/campus-fire-vr/storyboard-1.webp',
-        afterImg: '/images/projects/campus-fire-vr/module-architecture.webp',
       },
       {
-        label: { en: '02 · Plain Choices → Time & Place Scaffolds (A/B Tested)', zh: '02 · A/B 实测优化选择题的时间耗时与方位暗示' },
+        label: { en: '02 · Unity Collider Stabilization & Speed Capping', zh: '02 · 修复高速穿墙与危险区触发跳过问题' },
         problem: {
-          en: 'Unguided multiple-choice prompts stalled players in early walkthroughs until the timer expired.',
-          zh: '初期无提示纯文本选项令体验者迟疑过久导致任务超时失败。',
+          en: 'In A2 builds, moving too quickly pushed avatar collision boxes past danger cues without triggering warnings.',
+          zh: '实机测试中过快移动会撞开碰撞框，导致教室火情危险提示无法正常弹出。',
         },
         solution: {
-          en: 'A/B testing validated adding (-10s) and spatial tags ("door near stairs (-5s)"), paired with Unity collider fixes.',
-          zh: '对比测试确认时空代价提示标签有效提升反应效率，同时优化 Unity 碰撞检测解决高速穿墙问题。',
+          en: 'Adjusted avatar collision bounds and capped locomotion speed so fire triggers fire reliably at runtime.',
+          zh: '重新调优人物碰撞体包围尺寸并限定最高行进速度，确保触发机制稳定工作。',
         },
-        beforeImg: '/images/projects/campus-fire-vr/iterated-hud-sketch.webp',
-        afterImg: '/images/projects/campus-fire-vr/ab-test-options.webp',
       },
     ],
     processGallery: [
       {
         src: '/images/projects/campus-fire-vr/module-architecture.webp',
         caption: {
-          en: 'System Diagram — Untimed Study Model feeding four campus fire-rescue scenarios',
-          zh: '功能架构图 — 学习模块衔接四类校园火灾演练路径',
-        },
-        span: 'wide',
-      },
-      {
-        src: '/images/projects/campus-fire-vr/storyboard-1.webp',
-        caption: {
-          en: 'Initial Hand-Drawn Storyboard — Early classroom fire trigger and towel-prep branching',
-          zh: '初期手绘分镜 1 — 教室起火触发与湿毛巾自保初始草图',
-        },
-      },
-      {
-        src: '/images/projects/campus-fire-vr/storyboard-2.webp',
-        caption: {
-          en: 'Study & Multi-Ending Feedback Storyboard — Post-run review of missed optimal actions',
-          zh: '分镜 2 — 学习模块与多结局未选步骤复盘设计',
-        },
-      },
-      {
-        src: '/images/projects/campus-fire-vr/iterated-hud-sketch.webp',
-        caption: {
-          en: 'Iterated Settings & HUD Sketch — Added brightness slider, difficulty tiers & 3-2-1 buffer',
-          zh: '迭代设置页与 HUD 草图 — 新增难度分级、亮度控制与 3 秒入场缓冲',
-        },
-      },
-      {
-        src: '/images/projects/campus-fire-vr/ab-test-options.webp',
-        caption: {
-          en: 'A/B Test Sketch Artifacts — Unguided choice prompt (left) vs. time/location trade-off cues (right)',
-          zh: 'A/B 测试草图原稿 — 无线索选项（左）与含耗时/出口线索选项（右）',
+          en: 'System Architecture Diagram — Untimed Study Model feeding four campus fire-rescue scenarios',
+          zh: '系统功能结构图 — 学习模式衔接图书馆、实验室、教室与宿舍四类救援场景',
         },
         span: 'wide',
       },
