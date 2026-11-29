@@ -1,8 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Bi from '../../components/Bi.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import { ProjectsInteractiveGrid, type ProjectGridItem } from '../../components/interactive/ProjectsInteractiveGrid';
 import { PROJECTS } from '../../data/projects';
+
+const gridItems: ProjectGridItem[] = PROJECTS.map((p) => ({
+  slug: p.slug,
+  order: p.order,
+  year: p.year,
+  filterGroup: p.filterGroup,
+  titleEn: p.title.en,
+  titleZh: p.title.zh,
+  taglineEn: p.tagline.en,
+  taglineZh: p.tagline.zh,
+  categoryEn: p.category.en,
+  categoryZh: p.category.zh,
+  roleEn: p.role.en,
+  roleZh: p.role.zh,
+  imgSrc: p.cardImage || p.heroImage,
+  imgAlt: p.heroAlt,
+  badgeEn: p.exhibition ? "ADP Grad Show '25" : undefined,
+  badgeZh: p.exhibition ? "ADP 毕业展 '25" : undefined,
+}));
 ---
 
 <BaseLayout
@@ -11,86 +30,21 @@ import { PROJECTS } from '../../data/projects';
   activeNav="projects"
 >
   <section class="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8">
-    <div class="flex flex-col gap-6 border-b border-[#DCE5F0] pb-7 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
-          <Bi en="All Case Studies · Reverse Chronological (2025 → 2023)" zh="全部作品档案 · 按时间倒序（2025 → 2023）" />
-        </p>
-        <h1 class="mt-2 font-display text-4xl font-bold text-[#0F172A] sm:text-5xl">
-          <Bi en="Projects" zh="作品集" />
-        </h1>
-        <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[#334155] sm:text-base">
-          <Bi
-            en="Six product, data visualization, co-design, and VR experiences shaped by user testing."
-            zh="涵盖移动应用、跨端系统、Web 数据可视化、共创设计与 VR 交互在内的六个实证项目。"
-          />
-        </p>
-      </div>
-
-      <!-- Filter Pills -->
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-        <button
-          type="button"
-          data-filter="all"
-          class="filter-btn rounded-full border border-[#1D4ED8] bg-[#1D4ED8] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-all"
-        >
-          <Bi en="All (6)" zh="全部 (6)" />
-        </button>
-        <button
-          type="button"
-          data-filter="mobile"
-          class="filter-btn rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] transition-all hover:border-[#1D4ED8]"
-        >
-          <Bi en="Mobile & Multi-Device" zh="移动与跨端" />
-        </button>
-        <button
-          type="button"
-          data-filter="data"
-          class="filter-btn rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] transition-all hover:border-[#1D4ED8]"
-        >
-          <Bi en="Data & Web" zh="数据与网页" />
-        </button>
-        <button
-          type="button"
-          data-filter="experience"
-          class="filter-btn rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] transition-all hover:border-[#1D4ED8]"
-        >
-          <Bi en="Co-Design & VR" zh="共创与 VR" />
-        </button>
-      </div>
+    <div class="border-b border-[#DCE5F0] pb-7">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
+        <Bi en="All Case Studies · Reverse Chronological (2025 → 2023)" zh="全部作品档案 · 按时间倒序（2025 → 2023）" />
+      </p>
+      <h1 class="mt-2 font-display text-4xl font-bold text-[#0F172A] sm:text-5xl">
+        <Bi en="Projects" zh="作品集" />
+      </h1>
+      <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[#334155] sm:text-base">
+        <Bi
+          en="Six product, data visualization, co-design, and VR experiences shaped by user testing."
+          zh="涵盖移动应用、跨端系统、Web 数据可视化、共创设计与 VR 交互在内的六个实证项目。"
+        />
+      </p>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2" id="project-grid">
-      {PROJECTS.map((project, idx) => (
-        <ProjectCard project={project} index={idx} />
-      ))}
-    </div>
+    <ProjectsInteractiveGrid client:load items={gridItems} />
   </section>
-
-  <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.project-card');
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter') || 'all';
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('bg-[#1D4ED8]', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('border-[#1D4ED8]', active);
-          b.classList.toggle('bg-white', !active);
-          b.classList.toggle('text-[#334155]', !active);
-          b.classList.toggle('border-[#DCE5F0]', !active);
-        });
-
-        cards.forEach((card) => {
-          const group = card.getAttribute('data-filter-group') || '';
-          const show = filter === 'all' || group === filter;
-          (card as HTMLElement).style.display = show ? 'flex' : 'none';
-          if (show) card.classList.add('is-visible');
-        });
-      });
-    });
-  </script>
 </BaseLayout>
