@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
-import { ImageRipplePhoto } from '../components/interactive/ImageRipplePhoto';
 import { AboutNotesGrid, AboutToolboxGrid } from '../components/interactive/AboutSpotlightSection';
 import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
 
@@ -26,12 +25,12 @@ const personalNotes = [
   },
   {
     emoji: '☕',
-    labelEn: 'Hunting Sydney Brunch',
-    labelZh: '在悉尼找好吃的 Brunch',
+    labelEn: 'Hunting Brunch',
+    labelZh: '寻找好吃的 Brunch',
     detailEn:
-      'Spend weekends tracking down solid coffee and sunny brunch spots around Sydney—always open for new recommendations.',
+      'Spend weekends tracking down solid coffee and sunny brunch spots—always open for new recommendations.',
     detailZh:
-      '周末经常在悉尼四处踩点好吃的 Brunch 和咖啡馆，如果你也有私藏好店欢迎推荐给我！',
+      '周末经常四处踩点好吃的 Brunch 和咖啡馆，如果你也有私藏好店欢迎推荐给我！',
   },
   {
     emoji: '🧩',
@@ -122,23 +121,27 @@ const toolboxGroups = [
           </p>
           <p>
             <Bi
-              en="When I’m not sketching or coding, you’ll probably find me hunting for good brunch around Sydney. Nice to meet you!"
-              zh="平时不画图不写代码的时候，我喜欢在悉尼到处找好吃的 Brunch，很高兴认识你！"
+              en="When I’m not sketching or coding, you’ll probably find me hunting for good brunch. Nice to meet you!"
+              zh="平时不画图不写代码的时候，我喜欢到处找好吃的 Brunch，很高兴认识你！"
             />
           </p>
         </div>
       </div>
 
       <div class="min-w-0">
-        <ImageRipplePhoto
-          client:load
-          src="/images/mia-cafe.webp"
-          alt="Mia enjoying weekend brunch in Sydney"
-          captionEn="Weekend Brunch · Sydney"
-          captionZh="悉尼周末 Brunch 日常"
-          hintEn="Move cursor across photo for liquid ripple effect"
-          hintZh="滑动或点击照片可触发水波涟漪效果"
-        />
+        <figure class="mx-auto w-full max-w-[340px] overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white p-3 shadow-sm">
+          <div class="aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#EDF3F9]">
+            <img
+              src="/images/mia-cafe.webp"
+              alt="Mia enjoying weekend brunch"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="mt-2.5 flex items-center justify-between px-1 font-mono text-[11px] text-[#64748B]">
+            <span><Bi en="Weekend Brunch ☕" zh="周末 Brunch ☕" /></span>
+            <span class="text-[#94A3B8]">01</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
 

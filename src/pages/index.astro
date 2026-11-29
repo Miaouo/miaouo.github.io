@@ -5,10 +5,19 @@ import LanyardBadge from '../components/LanyardBadge.astro';
 import { PROJECTS } from '../data/projects';
 import { R3FBlobHero } from '../components/interactive/R3FBlobHero';
 import { TechTextHero } from '../components/interactive/TechTextHero';
-import { VelocityMarquee } from '../components/interactive/VelocityMarquee';
 import { ParallaxBentoCard } from '../components/interactive/ParallaxBentoCard';
 import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
 import { ProjectFolderDock } from '../components/interactive/ProjectFolderDock';
+
+const marqueeItems = [
+  '01 MUMATE · 2025',
+  '02 CLEANZONE INSIGHT · 2025',
+  '03 MOONPHASE · 2025',
+  '04 FITREALM · 2024',
+  '05 PARKIO · 2023',
+  '06 CAMPUS FIRE VR · 2023',
+  'INTERACTION DESIGN',
+];
 
 // Strictly reverse-chronological (2025 -> 2025 -> 2025 -> 2023)
 const [firstFeatured, secondFeatured, thirdFeatured, fourthFeatured] = PROJECTS.filter((p) => p.featured);
@@ -63,8 +72,8 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
               title="Click to switch status"
               class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-white/90 px-3 py-1 font-mono text-[11px] font-medium text-[#334155] shadow-2xs backdrop-blur-xs transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] active:scale-95"
             >
-              <span id="mood-text-en" data-en>☕ Hunting Sydney Brunch</span>
-              <span id="mood-text-zh" data-zh>☕ 寻找悉尼好吃的 Brunch 中</span>
+              <span id="mood-text-en" data-en>☕ Hunting Brunch</span>
+              <span id="mood-text-zh" data-zh>☕ 寻找好吃的 Brunch 中</span>
             </button>
           </div>
 
@@ -131,9 +140,19 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
     </div>
   </section>
 
-  <!-- Scroll-Reactive Velocity Ticker -->
-  <div aria-hidden="true">
-    <VelocityMarquee client:visible />
+  <!-- Single-Line Smooth Horizontal Ticker -->
+  <div
+    aria-hidden="true"
+    class="marquee-wrap overflow-hidden border-b border-[#DCE5F0]/80 bg-white/85 py-3.5 [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+  >
+    <div class="marquee-track flex items-center gap-6 whitespace-nowrap">
+      {[...marqueeItems, ...marqueeItems].map((item) => (
+        <span class="inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#64748B]">
+          <span>{item}</span>
+          <span class="h-1 w-1 shrink-0 rounded-full bg-[#1D4ED8]/45"></span>
+        </span>
+      ))}
+    </div>
   </div>
 
   <!-- Chronological Timeline + Floating Physics Folder Archive FIRST (Strict Reverse Chronological 2025 -> 2023) -->
@@ -159,7 +178,7 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
         </div>
 
         <div class="min-w-0 lg:sticky lg:top-24">
-          <div class="arch-grid-shell overflow-hidden rounded-3xl bg-white/90">
+          <div class="arch-grid-shell overflow-hidden rounded-3xl bg-white shadow-sm">
             <div class="arch-grid-cell">
               <div class="mb-2 flex items-center justify-between gap-2">
                 <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0284C7]">
@@ -357,7 +376,7 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
 
     // 2. Clickable cycling mood chip
     const moods = [
-      { en: '☕ Hunting Sydney Brunch', zh: '☕ 寻找悉尼好吃的 Brunch 中' },
+      { en: '☕ Hunting Brunch', zh: '☕ 寻找好吃的 Brunch 中' },
       { en: '🎨 Polishing Figma Flows', zh: '🎨 正在微调 Figma 交互原型' },
       { en: '✨ Open to Product & UX Roles', zh: '✨ 欢迎产品与交互设计交流' },
     ];
