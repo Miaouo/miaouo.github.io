@@ -69,7 +69,6 @@ const stickers = [
       {photos.map((photo, idx) => (
         <div
           data-polaroid={idx}
-          data-cursor-drag
           role="button"
           tabindex="0"
           aria-label={photo.altEn}
@@ -102,7 +101,6 @@ const stickers = [
       stickers.map((s) => (
         <div
           data-sticker
-          data-cursor-drag
           class={`z-30 hidden sm:inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-semibold shadow-sm backdrop-blur-xs cursor-grab active:cursor-grabbing absolute ${s.posClass} ${s.toneClass}`}
         >
           <Bi en={s.en} zh={s.zh} />

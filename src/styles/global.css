@@ -133,79 +133,63 @@ html[data-lang="zh"] .font-art {
   will-change: transform;
 }
 
-/* Custom Smart Cursor (desktop fine pointers only) */
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.22s ease;
-  will-change: transform, opacity;
+.archive-row[data-active="true"] {
+  background-color: #FFFFFF;
 }
 
-.custom-cursor.is-active {
-  opacity: 1;
-}
-
-.custom-cursor-inner {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%, -50%);
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(29, 78, 216, 0.65);
-  background-color: rgba(29, 78, 216, 0.08);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  overflow: hidden;
-  transition:
-    width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
-}
-
-.custom-cursor[data-mode="view"] .custom-cursor-inner {
-  width: 76px;
-  height: 28px;
-  border-color: #0F172A;
-  background-color: #0F172A;
-  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.3);
-}
-
-.custom-cursor[data-mode="drag"] .custom-cursor-inner {
-  width: 72px;
-  height: 28px;
-  border-color: #1D4ED8;
-  background-color: #1D4ED8;
-  box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.35);
-}
-
-.custom-cursor-label {
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.custom-cursor[data-mode="view"] .custom-cursor-label,
-.custom-cursor[data-mode="drag"] .custom-cursor-label {
-  opacity: 1;
-  transform: scale(1);
-}
-
-@media (pointer: coarse) {
-  .custom-cursor {
-    display: none !important;
+@keyframes heroSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
   }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.hero-line-inner {
+  animation: heroSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+span.hero-line-inner {
+  display: block;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 190ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 300ms;
+}
+
+@keyframes auraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -16px, 0) scale(1.08);
+  }
+}
+
+.aura-blob {
+  animation: auraDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aura-blob-alt {
+  animation: auraDrift 17s ease-in-out 2.5s infinite reverse;
+  will-change: transform;
 }
 
 @keyframes floatParticle {
@@ -247,25 +231,26 @@ html[data-lang="zh"] .font-art {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-up {
+  .reveal-up,
+  .hero-line-inner {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
   .float-slow,
   .sticker-float,
   .sticker-float-delay,
   .marquee-track,
   .animate-toast-pop,
-  .animate-particle {
+  .animate-particle,
+  .aura-blob,
+  .aura-blob-alt {
     animation: none !important;
   }
   .polaroid-card,
   .project-card {
     transition: none !important;
-  }
-  .custom-cursor {
-    display: none !important;
   }
 }
 

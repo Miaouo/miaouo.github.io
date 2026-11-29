@@ -193,13 +193,6 @@ const {
       </div>
     </div>
 
-    <!-- Custom Smart Cursor Halo & Pill (Desktop fine pointer only) -->
-    <div id="custom-cursor" class="custom-cursor no-print hidden md:block" aria-hidden="true">
-      <div class="custom-cursor-inner">
-        <span id="custom-cursor-label" class="custom-cursor-label"></span>
-      </div>
-    </div>
-
     <script>
       const langButtons = document.querySelectorAll('[data-set-lang]');
       function applyLang(lang: string) {
@@ -305,70 +298,10 @@ const {
         updateProgress();
       }
 
-      // Smart cursor follower & magnetic pill buttons (fine pointer + motion allowed only)
+      // Magnetic pull on [data-magnetic] pill links & CTAs (fine pointer + motion allowed only)
       const isFinePointer = window.matchMedia('(pointer: fine)').matches;
       const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (isFinePointer && allowMotion) {
-        const cursorEl = document.getElementById('custom-cursor');
-        const cursorLabelEl = document.getElementById('custom-cursor-label');
-        if (cursorEl && cursorLabelEl) {
-          let tx = -100;
-          let ty = -100;
-          let cx = -100;
-          let cy = -100;
-          let cursorRaf = 0;
-
-          const tickCursor = () => {
-            cx += (tx - cx) * 0.2;
-            cy += (ty - cy) * 0.2;
-            cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-            if (Math.abs(tx - cx) > 0.15 || Math.abs(ty - cy) > 0.15) {
-              cursorRaf = requestAnimationFrame(tickCursor);
-            } else {
-              cx = tx;
-              cy = ty;
-              cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-              cursorRaf = 0;
-            }
-          };
-
-          const updateCursorMode = (target: EventTarget | null) => {
-            const el = target instanceof Element ? target : null;
-            const dragTarget = el?.closest('[data-cursor-drag]');
-            const viewTarget = el?.closest('[data-cursor-label]');
-            const isZh = document.documentElement.dataset.lang === 'zh';
-            if (dragTarget) {
-              cursorEl.dataset.mode = 'drag';
-              cursorLabelEl.textContent = isZh ? '拖拽 ✥' : 'DRAG ✥';
-            } else if (viewTarget) {
-              cursorEl.dataset.mode = 'view';
-              cursorLabelEl.textContent = isZh ? '查看 ↗' : 'VIEW ↗';
-            } else {
-              cursorEl.dataset.mode = '';
-              cursorLabelEl.textContent = '';
-            }
-          };
-
-          document.addEventListener('pointermove', (e) => {
-            tx = e.clientX;
-            ty = e.clientY;
-            if (!cursorEl.classList.contains('is-active')) {
-              cx = tx;
-              cy = ty;
-              cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-              cursorEl.classList.add('is-active');
-            }
-            updateCursorMode(e.target);
-            if (!cursorRaf) cursorRaf = requestAnimationFrame(tickCursor);
-          });
-
-          document.addEventListener('pointerleave', () => {
-            cursorEl.classList.remove('is-active');
-            cursorEl.dataset.mode = '';
-          });
-        }
-
-        // Magnetic pull on [data-magnetic] pill links & CTAs
         document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
           el.addEventListener('pointermove', (e) => {
             const rect = el.getBoundingClientRect();

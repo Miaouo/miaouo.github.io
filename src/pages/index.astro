@@ -1,220 +1,469 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import PhotoDeck from '../components/PhotoDeck.astro';
 import { PROJECTS } from '../data/projects';
 
-const featuredProjects = PROJECTS.filter((p) => p.featured);
+const [mumate, cleanzone, parkio, moonphase] = PROJECTS.filter((p) => p.featured);
 
-const craftItems = [
-  'Figma Variables & Auto Layout',
-  'Interaction & Product UX',
-  'D3.js & Chart.js',
-  'Multi-Device Systems',
-  'Participatory Co-Design',
-  'Think-Aloud Testing',
-  'Unity & SteamVR',
-  'Bilingual Craft (EN / 中文)',
+const marqueeItems = [
+  '01 MUMATE',
+  '02 CLEANZONE INSIGHT',
+  '03 PARKIO',
+  '04 MOONPHASE',
+  '05 FITREALM',
+  '06 CAMPUS FIRE VR',
+  'INTERACTION DESIGN',
+  'SYDNEY',
 ];
+
+const firstArchive = PROJECTS[0];
 ---
 
 <BaseLayout activeNav="home">
-  <!-- Interactive Hero with Ambient Dot-Matrix Canvas -->
-  <section class="relative overflow-hidden border-b border-[#DCE5F0]/70">
-    <canvas
-      id="hero-dots"
+  <!-- Monumental Editorial Poster Hero -->
+  <section class="relative overflow-hidden border-b border-[#DCE5F0]/80">
+    <!-- Soft Ambient Cold-Tone Light Auras -->
+    <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full opacity-90"
-    ></canvas>
+      class="aura-blob pointer-events-none -top-28 -right-24 absolute h-[420px] w-[420px] rounded-full bg-gradient-to-br from-[#DBEAFE]/75 via-[#E0F2FE]/60 to-transparent blur-3xl sm:h-[540px] sm:w-[540px]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="aura-blob-alt pointer-events-none -bottom-32 -left-24 absolute h-[360px] w-[360px] rounded-full bg-gradient-to-tr from-[#E0ECFF]/70 via-[#F0F9FF]/65 to-transparent blur-3xl sm:h-[460px] sm:w-[460px]"
+    ></div>
 
-    <div class="relative mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-16">
-      <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-        <div>
-          <!-- Live Sydney Clock + Clickable Status Chip -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center gap-2.5 rounded-full border border-[#BFD4F2] bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#1D4ED8] shadow-2xs backdrop-blur-xs">
-              <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-              </span>
-              <Bi en="Sydney" zh="悉尼" />
-              <span class="text-[#94A3B8]">·</span>
-              <span id="sydney-clock" class="tabular-nums text-[#0F172A]">--:--:--</span>
-              <span class="text-[#94A3B8]">·</span>
-              <Bi en="Interaction & Product Designer" zh="交互与产品设计师" />
-            </div>
-
-            <button
-              id="mood-chip"
-              type="button"
-              title="Click to cycle current focus"
-              class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-white/90 px-3 py-1.5 font-mono text-[11px] font-medium text-[#334155] shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:text-[#1D4ED8] active:scale-95"
-            >
-              <span id="mood-text-en" data-en>☕ Hunting Sydney Brunch</span>
-              <span id="mood-text-zh" data-zh>☕ 寻找悉尼好吃的 Brunch 中</span>
-            </button>
-          </div>
-
-          <h1
-            data-scramble
-            class="mt-6 font-display text-4xl leading-[1.08] font-bold text-[#0F172A] sm:text-5xl xl:text-6xl"
-          >
-            <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 · Mia Wang" />
-          </h1>
-
-          <p class="mt-3.5 text-balance font-display text-2xl leading-snug font-medium text-[#0F172A] sm:text-3xl">
-            <Bi en="Designing clear, " zh="打造清晰、" /><span class="font-art text-[1.2em] font-normal text-[#1D4ED8]"><Bi en="human-centered" zh="有温度的" /></span><Bi en=" digital products." zh="数字产品与交互体验。" />
-          </p>
-
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg">
-            <Bi
-              en="University of Sydney Interaction Design graduate turning empirical user research, multi-device workflows, and sensor data into intuitive everyday experiences."
-              zh="悉尼大学交互设计毕业生，专注将实证用户研究、跨端产品流程与数据可视化转化为自然直观的日常体验。"
-            />
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#selected-projects"
-              data-magnetic
-              class="rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1E40AF]"
-            >
-              <Bi en="Explore Projects ↓" zh="浏览精选作品 ↓" />
-            </a>
-            <a
-              href="/about"
-              data-magnetic
-              class="rounded-full border border-[#DCE5F0] bg-white px-5 py-2.5 text-sm font-medium text-[#334155] transition-all hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-            >
-              <Bi en="About Me →" zh="关于我 →" />
-            </a>
-          </div>
+    <div class="relative mx-auto flex min-h-[calc(100svh-74px)] max-w-6xl flex-col justify-between px-5 pt-7 pb-9 sm:px-8 sm:pt-10 sm:pb-12">
+      <!-- Top Editorial Meta Hairline Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5F0]/85 pb-4">
+        <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#1D4ED8]">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          <Bi en="Sydney" zh="悉尼" />
+          <span class="text-[#94A3B8]">·</span>
+          <span id="sydney-clock" class="tabular-nums text-[#0F172A]">--:--:--</span>
         </div>
 
-        <!-- Playful Tactile Polaroid & Sticker Desk -->
-        <div class="relative">
-          <PhotoDeck showStickers={true} deckId="hero-photo-desk" />
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="mood-chip"
+            type="button"
+            title="Click to switch status"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-white/85 px-3 py-1 font-mono text-[11px] font-medium text-[#334155] shadow-2xs backdrop-blur-xs transition-all hover:border-[#1D4ED8] hover:text-[#1D4ED8] active:scale-95"
+          >
+            <span id="mood-text-en" data-en>☕ Hunting Sydney Brunch</span>
+            <span id="mood-text-zh" data-zh>☕ 寻找悉尼好吃的 Brunch 中</span>
+          </button>
+          <span class="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B] sm:inline">
+            PORTFOLIO &apos;25 — &apos;26
+          </span>
         </div>
       </div>
 
-      <!-- Three Capability Pillars -->
-      <div class="mt-14 grid gap-4 sm:grid-cols-3">
-        <div class="reveal-up rounded-2xl border border-[#DCE5F0] bg-white/95 p-5 shadow-2xs backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#93B4E8]" style="transition-delay: 60ms;">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">01 · <Bi en="Strategy & UX" zh="策略与体验架构" /></p>
-          <p class="mt-2 text-sm leading-relaxed text-[#334155]">
-            <Bi
-              en="Structuring complex flows into calm, progressive journeys tailored to real-world constraints."
-              zh="梳理复杂业务与使用情境，构建清晰克制、符合直觉的产品信息架构。"
-            />
+      <!-- Centerpiece Monumental Typographic Statement with Embedded Portrait -->
+      <div class="my-auto py-8 sm:py-12">
+        <div class="hero-line-mask mb-4 sm:mb-6">
+          <p class="hero-line-inner hero-delay-1 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#64748B] sm:text-xs">
+            <Bi en="Mengjiao (Mia) Wang — Interaction & Product Designer" zh="王梦娇（Mia）· 悉尼大学交互与产品设计师" />
           </p>
         </div>
-        <div class="reveal-up rounded-2xl border border-[#DCE5F0] bg-white/95 p-5 shadow-2xs backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#93B4E8]" style="transition-delay: 140ms;">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">02 · <Bi en="Visual & Prototyping" zh="视觉系统与原型" /></p>
-          <p class="mt-2 text-sm leading-relaxed text-[#334155]">
-            <Bi
-              en="Crafting responsive Figma component systems, interactive web apps, and spatial VR builds."
-              zh="熟练搭建 Figma 变量与自适应组件体系，并实现交互式 Web 与 VR 原型验证。"
-            />
-          </p>
-        </div>
-        <div class="reveal-up rounded-2xl border border-[#DCE5F0] bg-white/95 p-5 shadow-2xs backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#93B4E8]" style="transition-delay: 220ms;">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">03 · <Bi en="Research & Testing" zh="用户研究与可用性测试" /></p>
-          <p class="mt-2 text-sm leading-relaxed text-[#334155]">
-            <Bi
-              en="Validating decisions through think-aloud sessions, UX benchmarking, and participatory co-design."
-              zh="以出声思考测试、启发式评审与参与式共创持续驱动方案精准迭代。"
-            />
-          </p>
+
+        <h1 class="font-display font-bold tracking-[-0.04em] text-[#0F172A] leading-[1.03] text-[2.3rem] sm:text-[3.7rem] md:text-[4.4rem] lg:text-[5.2rem] xl:text-[6rem]">
+          <span data-en>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-delay-1">
+                <span>Crafting</span>
+                <button
+                  type="button"
+                  data-hero-photo-pill
+                  aria-label="Switch portrait photo"
+                  class="group relative mx-1.5 inline-flex h-[0.76em] w-[1.36em] cursor-pointer overflow-hidden rounded-full border-2 border-white bg-[#EDF3F9] align-middle shadow-lg shadow-slate-300/60 ring-1 ring-[#BFD4F2] transition-transform duration-300 hover:scale-[1.06] active:scale-95 sm:mx-3"
+                >
+                  <img
+                    data-hero-photo-img
+                    src="/images/mia-portrait.webp"
+                    alt="Mia Wang portrait"
+                    style="object-position: 50% 52%;"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </button>
+                <span>calm,</span>
+              </span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-delay-2 sm:whitespace-nowrap">
+                <span class="font-art pr-1 text-[1.13em] font-normal text-[#1D4ED8] sm:pr-2">thoughtful</span> <span>products.</span>
+              </span>
+            </span>
+          </span>
+
+          <span data-zh>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-delay-1">
+                <span>做让人</span><button
+                  type="button"
+                  data-hero-photo-pill
+                  aria-label="切换个人照片"
+                  class="group relative mx-1.5 inline-flex h-[0.78em] w-[1.38em] cursor-pointer overflow-hidden rounded-full border-2 border-white bg-[#EDF3F9] align-middle shadow-lg shadow-slate-300/60 ring-1 ring-[#BFD4F2] transition-transform duration-300 hover:scale-[1.06] active:scale-95 sm:mx-3"
+                >
+                  <img
+                    data-hero-photo-img
+                    src="/images/mia-portrait.webp"
+                    alt="Mia 王梦娇个人照片"
+                    style="object-position: 50% 52%;"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </button><span>觉得</span>
+              </span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-delay-2 sm:whitespace-nowrap">
+                <span class="font-art text-[#1D4ED8]">舒服的</span><span>数字产品。</span>
+              </span>
+            </span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Bottom Editorial Anchor Bar -->
+      <div class="hero-line-inner hero-delay-3 flex flex-col gap-5 border-t border-[#DCE5F0]/85 pt-5 sm:pt-6 md:flex-row md:items-end md:justify-between">
+        <p class="max-w-xl text-sm leading-relaxed text-[#334155] sm:text-base">
+          <Bi
+            en="University of Sydney Interaction Design graduate turning research, multi-device workflows, and data into clear everyday software."
+            zh="悉尼大学交互设计毕业生，把好奇心、实证调研与数据可视化，做成清晰顺手、让人觉得舒服的日常产品。"
+          />
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-cycle-hero-photo
+            class="inline-flex items-center gap-2 rounded-full border border-[#DCE5F0] bg-white/90 px-3.5 py-2 font-mono text-[11px] font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+          >
+            <span id="hero-photo-counter" class="text-[#1D4ED8]">01/02</span>
+            <span id="hero-photo-label-en" data-en>Mia · Sydney ↻</span>
+            <span id="hero-photo-label-zh" data-zh>悉尼午后 ↻</span>
+          </button>
+
+          <a
+            href="#selected-projects"
+            data-magnetic
+            class="rounded-full bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
+          >
+            <Bi en="Selected Work ↓" zh="精选作品 ↓" />
+          </a>
+
+          <a
+            href="/about"
+            data-magnetic
+            class="rounded-full border border-[#DCE5F0] bg-white px-5 py-2.5 text-sm font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+          >
+            <Bi en="About Me →" zh="关于我 →" />
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Subtle Infinite Craft Ticker Ribbon (pause on hover) -->
-  <div class="marquee-wrap overflow-hidden border-b border-[#DCE5F0]/80 bg-white/75 py-3.5" aria-hidden="true">
-    <div class="marquee-track flex items-center gap-4">
-      {[...craftItems, ...craftItems].map((item) => (
-        <span class="inline-flex items-center gap-3 whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#0284C7]/60"></span>
+  <!-- Crisp Minimal Craft Marquee -->
+  <div class="marquee-wrap overflow-hidden border-b border-[#DCE5F0]/80 bg-white/80 py-3.5" aria-hidden="true">
+    <div class="marquee-track flex items-center gap-6">
+      {[...marqueeItems, ...marqueeItems].map((item) => (
+        <span class="inline-flex items-center gap-5 whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#64748B]">
           <span>{item}</span>
+          <span class="h-1 w-1 rounded-full bg-[#1D4ED8]/50"></span>
         </span>
       ))}
     </div>
   </div>
 
-  <!-- Selected Projects (Featured 4) -->
-  <section id="selected-projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-12 sm:px-8">
-    <div class="reveal-up flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE5F0] pb-5">
+  <!-- Asymmetric Editorial Magazine Showcase -->
+  <section id="selected-projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
+    <div class="reveal-up flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE5F0] pb-6">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
-          <Bi en="Selected Work · 2023 – 2025" zh="精选作品 · 2023 – 2025" />
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-[#0284C7]">
+          <Bi en="Selected Case Studies · 2023 – 2025" zh="精选案例集 · 2023 – 2025" />
         </p>
-        <h2 class="mt-1.5 font-display text-3xl font-semibold text-[#0F172A] sm:text-4xl">
-          <Bi en="Featured Projects" zh="代表项目" />
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+          <Bi en="Featured Work" zh="代表作品" />
         </h2>
       </div>
       <a href="/projects" class="font-mono text-xs font-semibold text-[#1D4ED8] hover:underline">
-        <Bi en="View All 6 Projects →" zh="查看全部 6 个作品 →" />
+        <Bi en="View All 6 Works →" zh="浏览全部 6 个作品 →" />
       </a>
     </div>
 
-    <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-      {featuredProjects.map((project, idx) => (
-        <ProjectCard project={project} index={idx} />
+    <!-- 01 · Flagship Full-Width Editorial Feature (MuMate) -->
+    {mumate && (
+      <article class="reveal-up group mt-10 overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:border-[#93B4E8] hover:shadow-2xl hover:shadow-slate-200/70">
+        <a href={`/projects/${mumate.slug}`} class="grid lg:grid-cols-[0.92fr_1.08fr]">
+          <div class="flex flex-col justify-between p-7 sm:p-10 lg:p-11">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-3xl font-light text-[#BFD4F2] sm:text-4xl">{mumate.order}</span>
+                {mumate.exhibition && (
+                  <span class="rounded-full border border-[#BFD4F2] bg-[#EDF3F9] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                    <Bi en="ADP Grad Show '25" zh="ADP 毕业展 '25" />
+                  </span>
+                )}
+              </div>
+
+              <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
+                <Bi en={mumate.category.en} zh={mumate.category.zh} />
+              </p>
+
+              <h3 class="mt-2.5 font-display text-2xl leading-tight font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-4xl">
+                <Bi en={mumate.title.en} zh={mumate.title.zh} />
+              </h3>
+
+              <p class="mt-4 text-sm leading-relaxed text-[#334155] sm:text-base">
+                <Bi en={mumate.tagline.en} zh={mumate.tagline.zh} />
+              </p>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-5">
+              <span class="font-mono text-xs text-[#64748B]">
+                <Bi en={mumate.role.en} zh={mumate.role.zh} /> · {mumate.year}
+              </span>
+              <span class="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline">
+                <Bi en="Read Case Study →" zh="阅读详情 →" />
+              </span>
+            </div>
+          </div>
+
+          <div class="relative aspect-[16/10] overflow-hidden bg-[#EDF3F9] lg:aspect-auto lg:min-h-[380px]">
+            <img
+              src={mumate.cardImage || mumate.heroImage}
+              alt={mumate.heroAlt}
+              class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
+        </a>
+      </article>
+    )}
+
+    <!-- 02 & 03 · Asymmetric Magazine Pair (CleanZone Insight + PARKIO) -->
+    <div class="mt-8 grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
+      {[cleanzone, parkio].filter(Boolean).map((project, idx) => (
+        <article
+          style={`transition-delay: ${idx * 80}ms;`}
+          class="reveal-up group flex flex-col overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#93B4E8] hover:shadow-xl hover:shadow-slate-200/70"
+        >
+          <a href={`/projects/${project.slug}`} class="flex h-full flex-col">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-[#EDF3F9]">
+              <img
+                src={project.cardImage || project.heroImage}
+                alt={project.heroAlt}
+                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-2xl font-light text-[#BFD4F2]">{project.order}</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                    <Bi en={project.category.en} zh={project.category.zh} />
+                  </span>
+                </div>
+
+                <h3 class="mt-3 font-display text-2xl font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8]">
+                  <Bi en={project.title.en} zh={project.title.zh} />
+                </h3>
+
+                <p class="mt-3 text-sm leading-relaxed text-[#334155]">
+                  <Bi en={project.tagline.en} zh={project.tagline.zh} />
+                </p>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-4">
+                <span class="font-mono text-[11px] text-[#64748B]">
+                  <Bi en={project.role.en} zh={project.role.zh} /> · {project.year}
+                </span>
+                <span class="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline">
+                  <Bi en="Explore →" zh="查看 →" />
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
       ))}
     </div>
 
-    <div class="reveal-up mt-10 flex justify-center">
-      <a
-        href="/projects"
-        data-magnetic
-        class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-white px-6 py-2.5 text-sm font-semibold text-[#1D4ED8] shadow-2xs transition-all hover:border-[#1D4ED8] hover:bg-[#EDF3F9]"
-      >
-        <Bi en="View All 6 Projects →" zh="查看全部 6 个作品 →" />
-      </a>
+    <!-- 04 · Reversed Full-Width Feature (MoonPhase) -->
+    {moonphase && (
+      <article class="reveal-up group mt-8 overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:border-[#93B4E8] hover:shadow-2xl hover:shadow-slate-200/70">
+        <a href={`/projects/${moonphase.slug}`} class="grid lg:grid-cols-[1.08fr_0.92fr]">
+          <div class="relative aspect-[16/10] overflow-hidden bg-[#EDF3F9] lg:aspect-auto lg:min-h-[360px]">
+            <img
+              src={moonphase.cardImage || moonphase.heroImage}
+              alt={moonphase.heroAlt}
+              class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
+
+          <div class="flex flex-col justify-between p-7 sm:p-10 lg:p-11">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-3xl font-light text-[#BFD4F2] sm:text-4xl">{moonphase.order}</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                  <Bi en={moonphase.category.en} zh={moonphase.category.zh} />
+                </span>
+              </div>
+
+              <h3 class="mt-5 font-display text-2xl leading-tight font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-4xl">
+                <Bi en={moonphase.title.en} zh={moonphase.title.zh} />
+              </h3>
+
+              <p class="mt-4 text-sm leading-relaxed text-[#334155] sm:text-base">
+                <Bi en={moonphase.tagline.en} zh={moonphase.tagline.zh} />
+              </p>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-5">
+              <span class="font-mono text-xs text-[#64748B]">
+                <Bi en={moonphase.role.en} zh={moonphase.role.zh} /> · {moonphase.year}
+              </span>
+              <span class="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline">
+                <Bi en="Read Case Study →" zh="阅读详情 →" />
+              </span>
+            </div>
+          </div>
+        </a>
+      </article>
+    )}
+  </section>
+
+  <!-- Interactive Editorial Archive Index (All 6 Projects with Hover Preview) -->
+  <section class="mx-auto max-w-6xl px-5 pt-10 pb-12 sm:px-8">
+    <div class="reveal-up border-t border-[#DCE5F0] pt-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-[#0284C7]">
+            <Bi en="Complete Archive · 01 — 06" zh="完整项目目录 · 01 — 06" />
+          </p>
+          <h2 class="mt-1.5 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <Bi en="All Works Index" zh="全部 6 个作品索引" />
+          </h2>
+        </div>
+        <a href="/projects" class="font-mono text-xs font-semibold text-[#1D4ED8] hover:underline">
+          <Bi en="Filter & Browse Projects Page →" zh="前往作品页筛选浏览 →" />
+        </a>
+      </div>
+
+      <div class="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <div class="min-w-0 divide-y divide-[#DCE5F0] border-y border-[#DCE5F0]">
+          {PROJECTS.map((proj, idx) => (
+            <a
+              href={`/projects/${proj.slug}`}
+              data-archive-row
+              data-active={idx === 0 ? 'true' : 'false'}
+              data-src={proj.cardImage || proj.heroImage}
+              data-alt={proj.heroAlt}
+              data-meta={`${proj.order} · ${proj.year}`}
+              data-tag-en={proj.tagline.en}
+              data-tag-zh={proj.tagline.zh}
+              class="archive-row group flex min-w-0 items-center justify-between gap-4 px-2 py-4 transition-all hover:bg-white sm:px-4 sm:py-5"
+            >
+              <div class="flex min-w-0 flex-1 items-baseline gap-3.5 sm:gap-5">
+                <span class="shrink-0 font-mono text-xs font-medium text-[#64748B] group-hover:text-[#1D4ED8]">
+                  {proj.order}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <span class="block truncate font-display text-base font-semibold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-xl">
+                    <Bi en={proj.title.en} zh={proj.title.zh} />
+                  </span>
+                  <span class="mt-0.5 block truncate font-mono text-[11px] text-[#64748B] sm:hidden">
+                    <Bi en={proj.category.en} zh={proj.category.zh} /> · {proj.year}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex shrink-0 items-center gap-4">
+                <span class="hidden font-mono text-[11px] uppercase tracking-wider text-[#64748B] xl:inline">
+                  <Bi en={proj.category.en} zh={proj.category.zh} />
+                </span>
+                <span class="hidden font-mono text-xs text-[#94A3B8] md:inline">{proj.year}</span>
+                <span class="font-mono text-sm text-[#64748B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1D4ED8]">
+                  ↗
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <!-- Sticky Interactive Hover Preview Card (Desktop) -->
+        {firstArchive && (
+          <div class="hidden min-w-0 lg:block sticky top-24">
+            <div class="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white p-4 shadow-sm">
+              <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#EDF3F9]">
+                <img
+                  id="archive-preview-img"
+                  loading="eager"
+                  src={firstArchive.cardImage || firstArchive.heroImage}
+                  alt={firstArchive.heroAlt}
+                  class="h-full w-full object-cover object-center transition-opacity duration-200"
+                />
+              </div>
+              <div class="mt-4 px-1">
+                <p id="archive-preview-meta" class="font-mono text-[11px] uppercase tracking-wider text-[#1D4ED8]">
+                  {`${firstArchive.order} · ${firstArchive.year}`}
+                </p>
+                <p class="mt-1.5 text-sm leading-relaxed text-[#334155]">
+                  <span id="archive-preview-tag-en" data-en>{firstArchive.tagline.en}</span>
+                  <span id="archive-preview-tag-zh" data-zh>{firstArchive.tagline.zh}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   </section>
 
-  <!-- Interactive Contact Strip with Burst Particle Say Hi -->
-  <section class="mx-auto max-w-6xl px-5 pt-6 pb-4 sm:px-8">
-    <div class="reveal-up relative flex flex-col gap-5 rounded-3xl border border-[#BFD4F2] bg-[#EDF3F9]/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#1D4ED8]">
-          <Bi en="Let's Connect" zh="欢迎打声招呼" />
-        </p>
-        <h2 class="mt-1.5 font-display text-2xl font-semibold text-[#0F172A] sm:text-3xl">
-          <Bi en="Let's build something " zh="期待与你一起打造" /><span class="font-art text-[1.18em] font-normal text-[#1D4ED8]"><Bi en="thoughtful" zh="有灵感的" /></span><Bi en="." zh="好产品。" />
-        </h2>
-      </div>
-      <div class="relative flex flex-wrap items-center gap-3">
-        <a
-          href="mailto:qw1ko.mua@gmail.com"
-          data-magnetic
-          class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#1E40AF]"
-        >
-          qw1ko.mua@gmail.com
-        </a>
-        <button
-          type="button"
-          data-copy-email="qw1ko.mua@gmail.com"
-          class="rounded-full border border-[#DCE5F0] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-        >
-          <Bi en="Copy Email" zh="复制邮箱" />
-        </button>
-        <div class="relative inline-flex">
-          <button
-            id="poke-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD4F2] bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-all hover:-translate-y-0.5 hover:bg-[#E8F1FC] active:scale-95"
-          >
-            <span>👋</span>
-            <Bi en="Say Hi" zh="戳我一下" />
-            <span id="poke-count" class="rounded-full bg-[#E8F1FC] px-1.5 py-0.5 text-[10px] text-[#1D4ED8]"></span>
-          </button>
-          <div id="poke-particles" class="pointer-events-none absolute inset-0 overflow-visible"></div>
+  <!-- Bold Editorial Contact Strip -->
+  <section class="mx-auto max-w-6xl px-5 pt-4 pb-6 sm:px-8">
+    <div class="reveal-up relative overflow-hidden rounded-3xl border border-[#BFD4F2] bg-white p-8 shadow-2xs sm:p-11">
+      <div class="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-lg">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-[#1D4ED8]">
+            <Bi en="Say Hello" zh="保持联系" />
+          </p>
+          <h2 class="mt-2.5 font-display text-3xl leading-[1.1] font-bold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.75rem]">
+            <Bi en="Let's build something " zh="期待与你一起做" /><span class="font-art text-[1.15em] font-normal text-[#1D4ED8]"><Bi en="thoughtful" zh="真正舒适的" /></span><Bi en="." zh="好产品。" />
+          </h2>
         </div>
-        <div id="poke-toast-slot" class="pointer-events-none absolute -top-10 right-0"></div>
+
+        <div class="relative flex flex-wrap items-center gap-2.5 lg:shrink-0">
+          <a
+            href="mailto:qw1ko.mua@gmail.com"
+            data-magnetic
+            class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+          >
+            qw1ko.mua@gmail.com
+          </a>
+          <button
+            type="button"
+            data-copy-email="qw1ko.mua@gmail.com"
+            class="rounded-full border border-[#DCE5F0] bg-[#F6F9FC] px-4 py-2.5 font-mono text-xs font-medium text-[#334155] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+          >
+            <Bi en="Copy Email" zh="复制邮箱" />
+          </button>
+          <div class="relative inline-flex">
+            <button
+              id="poke-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD4F2] bg-[#EDF3F9] px-4 py-2.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-all hover:bg-[#E0ECFF] active:scale-95"
+            >
+              <span>👋</span>
+              <Bi en="Say Hi" zh="戳我一下" />
+              <span id="poke-count" class="rounded-full bg-white px-1.5 py-0.5 text-[10px] text-[#1D4ED8]"></span>
+            </button>
+            <div id="poke-particles" class="pointer-events-none absolute inset-0 overflow-visible"></div>
+          </div>
+          <div id="poke-toast-slot" class="pointer-events-none absolute -top-10 right-0"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -241,7 +490,7 @@ const craftItems = [
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 1b. Clickable cycling mood/status chip
+    // 2. Clickable cycling mood chip
     const moods = [
       { en: '☕ Hunting Sydney Brunch', zh: '☕ 寻找悉尼好吃的 Brunch 中' },
       { en: '🎨 Polishing Figma Flows', zh: '🎨 正在微调 Figma 交互原型' },
@@ -257,100 +506,80 @@ const craftItems = [
       if (moodZh) moodZh.textContent = moods[moodIdx].zh;
     });
 
-    // 2. Kinetic scramble settle on load (EN heading text only)
-    const h1 = document.querySelector('[data-scramble]');
-    if (!reducedMotion && h1) {
-      const enSpan = h1.querySelector('[data-en]') as HTMLElement | null;
-      if (enSpan && document.documentElement.dataset.lang !== 'zh') {
-        const finalTxt = enSpan.textContent || '';
-        const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-        let frame = 0;
-        const total = 14;
-        const timer = setInterval(() => {
-          frame++;
-          const revealed = Math.floor((frame / total) * finalTxt.length);
-          let out = '';
-          for (let i = 0; i < finalTxt.length; i++) {
-            const ch = finalTxt[i];
-            if (i < revealed || ch === ' ' || ch === '(' || ch === ')') {
-              out += ch;
-            } else {
-              out += glyphs[Math.floor(Math.random() * glyphs.length)];
-            }
-          }
-          enSpan.textContent = out;
-          if (frame >= total) {
-            enSpan.textContent = finalTxt;
-            clearInterval(timer);
-          }
-        }, 32);
-      }
+    // 3. Inline Headline Portrait Switcher (Mia Courtyard Portrait <-> Golden Sunrise Mountain)
+    const heroPhotos = [
+      {
+        src: '/images/mia-portrait.webp',
+        pos: '50% 52%',
+        counter: '01/02',
+        labelEn: 'Mia · Sydney ↻',
+        labelZh: '悉尼午后 ↻',
+        alt: 'Mia Wang portrait',
+      },
+      {
+        src: '/images/mia-mountain.webp',
+        pos: '54% 72%',
+        counter: '02/02',
+        labelEn: 'Sunrise Mountain ↻',
+        labelZh: '日照金山 ↻',
+        alt: 'Mia smiling in front of golden sunrise mountain and lake',
+      },
+    ];
+    let photoIdx = 0;
+    const heroPhotoImgs = document.querySelectorAll<HTMLImageElement>('[data-hero-photo-img]');
+    const heroPhotoCounter = document.getElementById('hero-photo-counter');
+    const heroLabelEn = document.getElementById('hero-photo-label-en');
+    const heroLabelZh = document.getElementById('hero-photo-label-zh');
+
+    function syncHeroPhoto() {
+      const p = heroPhotos[photoIdx];
+      heroPhotoImgs.forEach((img) => {
+        img.src = p.src;
+        img.alt = p.alt;
+        img.style.objectPosition = p.pos;
+      });
+      if (heroPhotoCounter) heroPhotoCounter.textContent = p.counter;
+      if (heroLabelEn) heroLabelEn.textContent = p.labelEn;
+      if (heroLabelZh) heroLabelZh.textContent = p.labelZh;
     }
 
-    // 3. Ambient dot-matrix canvas responding gently to pointer
-    const canvas = document.getElementById('hero-dots') as HTMLCanvasElement | null;
-    if (canvas && !reducedMotion) {
-      const ctx = canvas.getContext('2d');
-      let mouse = { x: -9999, y: -9999 };
-      let raf = 0;
-
-      function resizeCanvas() {
-        if (!canvas || !ctx) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drawDots();
-      }
-
-      function drawDots() {
-        if (!canvas || !ctx) return;
-        const rect = canvas.getBoundingClientRect();
-        ctx.clearRect(0, 0, rect.width, rect.height);
-        const gap = 28;
-        const radiusMax = 140;
-
-        for (let x = gap / 2; x < rect.width; x += gap) {
-          for (let y = gap / 2; y < rect.height; y += gap) {
-            const dx = x - mouse.x;
-            const dy = y - mouse.y;
-            const dist = Math.hypot(dx, dy);
-            const t = Math.max(0, 1 - dist / radiusMax);
-            const r = 1.15 + t * 2.1;
-            ctx.beginPath();
-            ctx.arc(x, y, r, 0, Math.PI * 2);
-            ctx.fillStyle =
-              t > 0.05
-                ? `rgba(29, 78, 216, ${(0.18 + t * 0.45).toFixed(2)})`
-                : 'rgba(148, 163, 184, 0.28)';
-            ctx.fill();
-          }
-        }
-      }
-
-      const heroSection = canvas.parentElement;
-      heroSection?.addEventListener('pointermove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        if (!raf) {
-          raf = requestAnimationFrame(() => {
-            drawDots();
-            raf = 0;
-          });
-        }
+    document.querySelectorAll('[data-hero-photo-pill], [data-cycle-hero-photo]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        photoIdx = (photoIdx + 1) % heroPhotos.length;
+        syncHeroPhoto();
       });
-      heroSection?.addEventListener('pointerleave', () => {
-        mouse = { x: -9999, y: -9999 };
-        drawDots();
-      });
+    });
 
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
+    // 4. Interactive All-Works Archive Hover Preview
+    const archiveRows = document.querySelectorAll<HTMLElement>('[data-archive-row]');
+    const previewImg = document.getElementById('archive-preview-img') as HTMLImageElement | null;
+    const previewMeta = document.getElementById('archive-preview-meta');
+    const previewTagEn = document.getElementById('archive-preview-tag-en');
+    const previewTagZh = document.getElementById('archive-preview-tag-zh');
+
+    function activateArchiveRow(row: HTMLElement) {
+      const src = row.getAttribute('data-src') || '';
+      const alt = row.getAttribute('data-alt') || '';
+      const meta = row.getAttribute('data-meta') || '';
+      const tagEn = row.getAttribute('data-tag-en') || '';
+      const tagZh = row.getAttribute('data-tag-zh') || '';
+
+      archiveRows.forEach((r) => r.setAttribute('data-active', r === row ? 'true' : 'false'));
+      if (previewImg && src) {
+        previewImg.src = src;
+        previewImg.alt = alt;
+      }
+      if (previewMeta) previewMeta.textContent = meta;
+      if (previewTagEn) previewTagEn.textContent = tagEn;
+      if (previewTagZh) previewTagZh.textContent = tagZh;
     }
 
-    // 4. Copy email
+    archiveRows.forEach((row) => {
+      row.addEventListener('mouseenter', () => activateArchiveRow(row));
+      row.addEventListener('focus', () => activateArchiveRow(row));
+    });
+
+    // 5. Copy email
     document.querySelectorAll('[data-copy-email]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const email = btn.getAttribute('data-copy-email') || '';
@@ -366,7 +595,7 @@ const craftItems = [
       });
     });
 
-    // 5. Playful Say Hi / Poke interaction with particle burst
+    // 6. Playful Say Hi / Poke interaction with particle burst
     const pokeBtn = document.getElementById('poke-btn');
     const pokeCountEl = document.getElementById('poke-count');
     const pokeSlot = document.getElementById('poke-toast-slot');
