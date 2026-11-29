@@ -192,6 +192,65 @@ span.hero-line-inner {
   will-change: transform;
 }
 
+@keyframes botanicalFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(1deg);
+  }
+}
+
+.botanical-float {
+  animation: botanicalFloat 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes lanyardSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.lanyard-rig {
+  transform-origin: top center;
+  animation: lanyardSway 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lanyard-rig:hover,
+.lanyard-rig:focus-within {
+  animation-play-state: paused;
+}
+
+.badge-scene {
+  perspective: 1200px;
+}
+
+.badge-card-3d {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-card-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.badge-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+
+.badge-face-back {
+  transform: rotateY(180deg);
+}
+
 @keyframes floatParticle {
   0% {
     opacity: 1;
@@ -245,11 +304,14 @@ span.hero-line-inner {
   .animate-toast-pop,
   .animate-particle,
   .aura-blob,
-  .aura-blob-alt {
+  .aura-blob-alt,
+  .botanical-float,
+  .lanyard-rig {
     animation: none !important;
   }
   .polaroid-card,
-  .project-card {
+  .project-card,
+  .badge-card-3d {
     transition: none !important;
   }
 }

@@ -17,22 +17,24 @@ const isPortrait = project.heroOrientation === 'portrait';
 const standardShowcase = project.showcase.filter((g) => g.span !== 'phone');
 const phoneShowcase = project.showcase.filter((g) => g.span === 'phone');
 
-const sec04Label = project.downloadUrl
-  ? { en: '04 · Interactive Demo & Download', zh: '04 · 交互演示与实机下载' }
+const sec06Label = project.downloadUrl
+  ? { en: '06 · Interactive Demo & Download', zh: '06 · 交互演示与实机下载' }
   : project.liveDemoUrl
-    ? { en: '04 · Live Web Demo', zh: '04 · 在线交互演示' }
-    : { en: '04 · Prototype & Exhibition', zh: '04 · 交互原型与展览' };
+    ? { en: '06 · Live Web Demo', zh: '06 · 在线交互演示' }
+    : { en: '06 · Prototype & Exhibition', zh: '06 · 交互原型与展览' };
 
-const hasSec04 = Boolean(
+const hasSec06 = Boolean(
   project.videoUrl || project.liveDemoUrl || project.figmaUrl || project.downloadUrl || project.exhibition
 );
 
 const tocItems = [
-  { id: 'problem', en: '01 · The Problem', zh: '01 · 背景与痛点' },
-  { id: 'insights', en: '02 · Key Insights', zh: '02 · 核心洞察' },
-  { id: 'made', en: '03 · What We Made', zh: '03 · 核心方案与界面' },
-  ...(hasSec04 ? [{ id: 'prototype', en: '04 · Prototype & Demo', zh: '04 · 原型与体验' }] : []),
-  { id: 'process-link', en: 'Process Archive ↗', zh: '迭代与流程档案 ↗' },
+  { id: 'problem', en: '01 · Problem & HMW', zh: '01 · 背景与痛点' },
+  { id: 'insights', en: '02 · Approach & Insights', zh: '02 · 调研与洞察' },
+  { id: 'made', en: '03 · What We Made', zh: '03 · 核心方案' },
+  { id: 'decisions', en: '04 · Design Decisions', zh: '04 · 决策与权衡' },
+  { id: 'reflection', en: '05 · Reflection', zh: '05 · 复盘与反思' },
+  ...(hasSec06 ? [{ id: 'prototype', en: '06 · Prototype & Demo', zh: '06 · 原型与体验' }] : []),
+  { id: 'process-link', en: 'Process Archive ↗', zh: '迭代档案 ↗' },
 ];
 ---
 
@@ -296,8 +298,8 @@ const tocItems = [
         </div>
       </aside>
 
-      <div class="space-y-14">
-        <!-- 01 The Problem -->
+      <div class="space-y-16">
+        <!-- 01 The Problem & HMW -->
         <section id="problem" class="scroll-mt-24">
           <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
             <Bi en="01 · The Problem" zh="01 · 背景与痛点" />
@@ -305,6 +307,16 @@ const tocItems = [
           <p class="mt-3 text-base leading-relaxed text-[#334155] sm:text-lg">
             <Bi en={project.problem.en} zh={project.problem.zh} />
           </p>
+
+          <!-- How Might We Statement Callout -->
+          <blockquote class="mt-6 rounded-r-2xl border-l-4 border-[#1D4ED8] bg-[#EDF3F9]/80 px-6 py-5">
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1D4ED8]">
+              <Bi en="How Might We" zh="核心设计命题（HMW）" />
+            </p>
+            <p class="mt-2 font-display text-lg leading-snug font-medium text-[#0F172A] sm:text-xl">
+              <Bi en={project.hmw.en} zh={project.hmw.zh} />
+            </p>
+          </blockquote>
 
           <div class="mt-6 grid gap-4 sm:grid-cols-3">
             {project.metrics.map((m) => (
@@ -318,14 +330,23 @@ const tocItems = [
           </div>
         </section>
 
-        <!-- 02 Key Insights -->
+        <!-- 02 Approach, Key Insights & Pain Bridges -->
         <section id="insights" class="scroll-mt-24">
           <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-            <Bi en="02 · Key Insights" zh="02 · 核心洞察" />
+            <Bi en="02 · Approach & Key Insights" zh="02 · 调研方法与核心洞察" />
           </p>
 
+          <div class="mt-4 rounded-2xl border border-[#DCE5F0] bg-white p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+              <Bi en="Our Approach" zh="调研与推进路径" />
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[#334155] sm:text-base">
+              <Bi en={project.approach.en} zh={project.approach.zh} />
+            </p>
+          </div>
+
           {project.artisticVoices && (
-            <div class="mt-4 rounded-3xl border border-[#C7D2FE]/80 bg-gradient-to-br from-[#F5F7FF] via-[#EEF2FF]/70 to-[#F6F9FC] p-6 sm:p-8">
+            <div class="mt-5 rounded-3xl border border-[#C7D2FE]/80 bg-gradient-to-br from-[#F5F7FF] via-[#EEF2FF]/70 to-[#F6F9FC] p-6 sm:p-8">
               <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4338CA]">
                 <Bi en="Lived Metaphors · Workshop Voices" zh="情绪共创 · 参与者手绘与真实心声" />
               </p>
@@ -358,7 +379,7 @@ const tocItems = [
             </div>
           )}
 
-          <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          <div class="mt-5 grid gap-4 sm:grid-cols-3">
             {project.insights.map((ins) => (
               <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
                 <h3 class="font-display text-sm font-bold text-[#0F172A]">
@@ -367,6 +388,33 @@ const tocItems = [
                 <p class="mt-2 text-sm leading-relaxed text-[#334155]">
                   <Bi en={ins.detail.en} zh={ins.detail.zh} />
                 </p>
+              </div>
+            ))}
+          </div>
+
+          <!-- User Pain -> Design Response Bridges -->
+          <div class="mt-6 space-y-3">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+              <Bi en="From User Friction to Solution" zh="从测试摩擦到方案回应" />
+            </p>
+            {project.painBridges.map((pb) => (
+              <div class="grid gap-4 rounded-2xl border border-[#DCE5F0] bg-white p-4 sm:p-5 md:grid-cols-2 md:items-center">
+                <div class="border-l-2 border-[#CBD5E1] pl-3.5">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+                    <Bi en="User Friction" zh="测试者真实疑虑" />
+                  </p>
+                  <p class="mt-1 text-sm italic text-[#334155]">
+                    <Bi en={pb.userSays.en} zh={pb.userSays.zh} />
+                  </p>
+                </div>
+                <div class="rounded-xl bg-[#EDF3F9]/75 px-4 py-3">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                    <Bi en="Design Response →" zh="方案回应 →" />
+                  </p>
+                  <p class="mt-1 text-sm font-medium text-[#0F172A]">
+                    <Bi en={pb.response.en} zh={pb.response.zh} />
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -446,11 +494,73 @@ const tocItems = [
           )}
         </section>
 
-        <!-- 04 Try the Prototype / Download / Exhibition -->
-        {hasSec04 && (
+        <!-- 04 Design Decisions & Trade-offs -->
+        <section id="decisions" class="scroll-mt-24">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
+            <Bi en="04 · Design Decisions & Trade-offs" zh="04 · 关键设计决策与权衡" />
+          </p>
+          <p class="mt-2 text-sm text-[#64748B]">
+            <Bi
+              en="The rationale behind pivotal choices—and the intentional compromises each decision required."
+              zh="每个重要交互与结构决定背后的依据，以及随之承担的主动取舍。"
+            />
+          </p>
+
+          <div class="mt-5 space-y-4">
+            {project.decisions.map((dec, idx) => (
+              <div class="overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white">
+                <div class="p-5 sm:p-6">
+                  <div class="flex items-baseline gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#1D4ED8]">0{idx + 1}</span>
+                    <h3 class="font-display text-base font-bold text-[#0F172A] sm:text-lg">
+                      <Bi en={dec.title.en} zh={dec.title.zh} />
+                    </h3>
+                  </div>
+                  <p class="mt-2 text-sm leading-relaxed text-[#334155]">
+                    <Bi en={dec.detail.en} zh={dec.detail.zh} />
+                  </p>
+                </div>
+                <div class="border-t border-[#DCE5F0]/80 bg-[#F6F9FC] px-5 py-3 text-xs leading-relaxed text-[#334155] sm:px-6">
+                  <span class="mr-2 font-mono font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                    <Bi en="Trade-off:" zh="设计权衡：" />
+                  </span>
+                  <Bi en={dec.tradeoff.en} zh={dec.tradeoff.zh} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 05 Reflection & What I'd Do Differently -->
+        <section id="reflection" class="scroll-mt-24">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
+            <Bi en="05 · Reflection" zh="05 · 复盘与反思" />
+          </p>
+          <div class="mt-4 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6">
+              <h3 class="font-display text-base font-bold text-[#0F172A]">
+                <Bi en="What I Took Away" zh="我的核心收获" />
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+                <Bi en={project.reflection.takeaway.en} zh={project.reflection.takeaway.zh} />
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9]/60 p-6">
+              <h3 class="font-display text-base font-bold text-[#0F172A]">
+                <Bi en="What I’d Do Differently" zh="如果继续深化，我会怎么做" />
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+                <Bi en={project.reflection.differently.en} zh={project.reflection.differently.zh} />
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 Try the Prototype / Download / Exhibition -->
+        {hasSec06 && (
           <section id="prototype" class="scroll-mt-24 space-y-6">
             <p class="font-mono text-xs uppercase tracking-wider text-[#0284C7]">
-              <Bi en={sec04Label.en} zh={sec04Label.zh} />
+              <Bi en={sec06Label.en} zh={sec06Label.zh} />
             </p>
 
             {project.exhibition && (

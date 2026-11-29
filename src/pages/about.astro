@@ -3,31 +3,121 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
 import PhotoDeck from '../components/PhotoDeck.astro';
 
-const highlights = [
+const principles = [
   {
-    period: '2023 – 2026',
-    titleEn: 'The University of Sydney — Bachelor of Design (Interaction Design)',
-    titleZh: '悉尼大学（The University of Sydney）· 交互设计学士',
-    detailEn: 'Interaction systems, usability research, and playful hands-on prototyping.',
-    detailZh: '专注交互设计、用户体验调研与动手实践。',
+    num: '01',
+    titleEn: 'Curiosity-Driven Tinkering',
+    titleZh: '好奇心驱动的动手折腾',
+    detailEn:
+      'I rarely stop at static mockups. When a sensor dashboard needs live CSV telemetry in D3.js or a fire-escape concept needs real Unity collider tuning, I open the hood and build it to test how it actually feels.',
+    detailZh:
+      '我不太满足于只画静态高保真图。当数据看板需要用 D3.js 跑通真 CSV 日志、或 VR 救援需要调通 Unity 物理碰撞盒时，我会直接动手写出来测真实手感。',
   },
+  {
+    num: '02',
+    titleEn: 'Comfort Over Endless Hooks',
+    titleZh: '做让人觉得舒服的软件，而非制造粘性',
+    detailEn:
+      'Whether designing budgets for solo-parenting mothers (MuMate) or boundaries for AI wellness chatbots (MoonPhase), knowing what to remove—or when software should quietly step back—matters most.',
+    detailZh:
+      '无论是面向单亲妈妈的财务梳理（MuMate），还是带有 AI 过量对话提醒的情绪陪伴（MoonPhase），我觉得克制地做减法、知道软件何时该温柔退场，远比留存率重要。',
+  },
+  {
+    num: '03',
+    titleEn: 'Listen First, Draw Second',
+    titleZh: '先听懂真实的人，再动笔画图',
+    detailEn:
+      'From metaphor-drawing co-design workshops to usability audits with office cleaners and drivers, empirical observations constantly overturn my assumptions before a single button gets styled.',
+    detailZh:
+      '从带着参与者手绘情绪隐喻，到请一线保洁员和司机出声挑刺，一线测试里的困惑往往会推翻我最初的审美预设，也让方案真正站在真实生活里。',
+  },
+];
+
+const personalNotes = [
+  {
+    emoji: '☕',
+    labelEn: 'Brunch Hunter · Sydney',
+    labelZh: '悉尼 Brunch 挖掘机',
+    detailEn:
+      'Spend weekends hunting sunny neighborhood cafés across Surry Hills, Newtown, and Glebe—good lighting and thoughtful menu layouts always end up in my notes.',
+    detailZh:
+      '周末最爱在悉尼大街小巷找采光舒服、好吃不踩雷的 Brunch 店；顺便也会偷偷观察小店菜单排版和动线是否让人自在。',
+  },
+  {
+    emoji: '🏔️',
+    labelEn: 'Light & Calm Palettes',
+    labelZh: '偏爱清透浅色与自然光影',
+    detailEn:
+      'Drawn to misty morning blues, warm sunlight over mountain peaks, and open porcelain whitespace rather than loud neon gradients.',
+    detailZh:
+      '比起霓虹渐变或压抑暗黑界面，我日常更迷恋日照金山般的清澈日光、庭院绿荫和干净留白带来的呼吸感。',
+  },
+  {
+    emoji: '🧩',
+    labelEn: 'Research × Prototype Bridge',
+    labelZh: '用研思考与代码落地的桥梁感',
+    detailEn:
+      'Happiest switching between qualitative interviewing, WCAG contrast auditing, Figma token architecture, and hands-on front-end debugging.',
+    detailZh:
+      '很享受在用户访谈洞察、WCAG 对比度校准、Figma 变量体系与前端实作 Debug 之间自由切换的过程。',
+  },
+  {
+    emoji: '🌏',
+    labelEn: 'Bilingual Perspective',
+    labelZh: '中英双语语境敏感度',
+    detailEn:
+      'Working fluidly across English and Mandarin makes me especially attentive to tone, cultural phrasing, and micro-copy that respects users’ dignity.',
+    detailZh:
+      '日常在中文与英文语境间穿行，让我对文案语气、提示分寸感与跨文化措辞上的微小不适特别敏感。',
+  },
+];
+
+const highlights = [
   {
     period: '2025',
     titleEn: 'USyd ADP Graduate Exhibition ("New Ground") — MuMate',
     titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展 · MuMate',
-    detailEn: 'Featured solo-parenting financial transition app exhibited at Carriageworks.',
-    detailZh: '代表团队参展作品：面向单亲妈妈转型期的轻量化财务陪伴应用。',
+    detailEn:
+      'Presented MuMate at Carriageworks—our privacy-transparent budgeting app supporting single mothers during solo-parenting transition.',
+    detailZh:
+      '代表团队在 Carriageworks 展出 MuMate：围绕单亲妈妈转型期的财务梳理与前置隐私透明化展开交互设计。',
+  },
+  {
+    period: '2023 – 2026',
+    titleEn: 'The University of Sydney — Bachelor of Design (Interaction Design)',
+    titleZh: '悉尼大学（The University of Sydney）· 交互设计学士',
+    detailEn:
+      'Studied interaction architecture, usability testing, participatory co-design, interactive D3.js visualization, and spatial VR prototyping.',
+    detailZh:
+      '系统修习交互架构、出声思考评估、参与式共创工作坊、D3.js 数据可视化与 Unity VR 空间原型开发。',
+  },
+  {
+    period: '2023',
+    titleEn: 'Foundations in Multi-Device UX & Standalone Unity VR',
+    titleZh: '跨端协同与 Unity 实机交互探索起点',
+    detailEn:
+      'Architected a 1194×834 Landscape iPad companion around NSW L/P road rules (PARKIO) and compiled my first downloadable SteamVR build.',
+    detailZh:
+      '结合新州 L/P 牌交规重构横屏 iPad 车载驾驶伴侣（PARKIO），并独立编译发布首款可运行校园火场 VR 安装包。',
   },
 ];
 
-const skills = [
-  'Figma (Variables & Auto Layout)',
-  'Think-Aloud Testing',
-  'Participatory Workshops',
-  'D3.js & Chart.js',
-  'HTML / CSS / JS / Astro',
-  'Unity & SteamVR',
-  'Bilingual (EN / 中文)',
+const toolboxGroups = [
+  {
+    titleEn: 'Design & Systems',
+    titleZh: '界面与设计系统',
+    items: ['Figma (Variables & Auto Layout)', 'Design Tokens', 'WCAG AAA Contrast', 'Multi-Device Flows', 'Visual Storytelling'],
+  },
+  {
+    titleEn: 'Research & Evaluation',
+    titleZh: '用研与可用性测试',
+    items: ['Think-Aloud Testing', 'Heuristic Evaluation', 'Participatory Workshops', 'SUS & Task Benchmarks', 'Ethics Cards'],
+  },
+  {
+    titleEn: 'Code & Prototyping',
+    titleZh: '前端与空间交互开发',
+    items: ['HTML / CSS / JS', 'Astro & Tailwind CSS', 'D3.js & Chart.js', 'Unity & SteamVR', 'Bilingual UX (EN / 中文)'],
+  },
 ];
 ---
 
@@ -37,6 +127,7 @@ const skills = [
   activeNav="about"
 >
   <section class="mx-auto max-w-5xl px-5 pt-14 pb-16 sm:px-8">
+    <!-- Top Verbatim Intro + Interactive Polaroid Deck -->
     <div class="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
       <div>
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
@@ -73,10 +164,58 @@ const skills = [
       </div>
     </div>
 
-    <!-- Highlights -->
-    <div class="mt-12">
+    <!-- How I Think & Design -->
+    <div class="mt-16 border-t border-[#DCE5F0] pt-12">
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Background" zh="教育与展览" />
+        <Bi en="How I Think & Work" zh="我的设计与处事习惯" />
+      </h2>
+      <p class="mt-2 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+        <Bi en="A few beliefs behind my work" zh="做设计时我在意的几件事" />
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        {principles.map((p) => (
+          <div class="rounded-2xl border border-[#DCE5F0] bg-white p-6">
+            <span class="font-mono text-xs font-semibold text-[#1D4ED8]">{p.num}</span>
+            <h3 class="mt-2 font-display text-lg font-bold text-[#0F172A]">
+              <Bi en={p.titleEn} zh={p.titleZh} />
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#334155]">
+              <Bi en={p.detailEn} zh={p.detailZh} />
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Personal Snapshots Beyond the Screen -->
+    <div class="mt-14">
+      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <Bi en="Beyond the Screen" zh="屏幕之外的日常切片" />
+      </h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {personalNotes.map((note) => (
+          <div class="flex gap-4 rounded-2xl border border-[#DCE5F0] bg-white/95 p-5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF3F9] text-lg">
+              {note.emoji}
+            </span>
+            <div>
+              <h3 class="font-display text-base font-bold text-[#0F172A]">
+                <Bi en={note.labelEn} zh={note.labelZh} />
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#334155]">
+                <Bi en={note.detailEn} zh={note.detailZh} />
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Highlights (Chronological) -->
+    <div class="mt-14">
+      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <Bi en="Education & Exhibition Milestones" zh="学习与参展足迹" />
       </h2>
       <div class="mt-4 divide-y divide-[#DCE5F0] rounded-2xl border border-[#DCE5F0] bg-white">
         {highlights.map((item) => (
@@ -85,7 +224,7 @@ const skills = [
               <h3 class="font-display text-lg font-semibold text-[#0F172A]">
                 <Bi en={item.titleEn} zh={item.titleZh} />
               </h3>
-              <p class="mt-1 text-sm text-[#64748B]">
+              <p class="mt-1.5 text-sm leading-relaxed text-[#334155]">
                 <Bi en={item.detailEn} zh={item.detailZh} />
               </p>
             </div>
@@ -95,16 +234,25 @@ const skills = [
       </div>
     </div>
 
-    <!-- Tools -->
-    <div class="mt-10">
+    <!-- Categorized Toolbox -->
+    <div class="mt-12">
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Toolbox" zh="常用工具" />
+        <Bi en="Toolbox & Craft" zh="常用工具与跨学科能力" />
       </h2>
-      <div class="mt-3 flex flex-wrap gap-2">
-        {skills.map((s) => (
-          <span class="rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs text-[#334155]">
-            {s}
-          </span>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        {toolboxGroups.map((grp) => (
+          <div class="rounded-2xl border border-[#DCE5F0] bg-white p-5">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
+              <Bi en={grp.titleEn} zh={grp.titleZh} />
+            </h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {grp.items.map((item) => (
+                <span class="rounded-full border border-[#DCE5F0] bg-[#F6F9FC] px-3 py-1 font-mono text-[11px] text-[#334155]">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </div>

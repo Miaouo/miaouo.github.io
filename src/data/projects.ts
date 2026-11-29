@@ -57,6 +57,8 @@ export interface CaseStudy {
   deliverables: BiText;
   tools: string[];
   problem: BiText;
+  hmw: BiText;
+  approach: BiText;
   metrics: ProjectMetric[];
   liveDemoUrl?: string;
   liveDemoDashboardUrl?: string;
@@ -70,7 +72,10 @@ export interface CaseStudy {
   videoPoster?: string;
   insights: { title: BiText; detail: BiText }[];
   artisticVoices?: ArtisticVoice[];
+  painBridges: { userSays: BiText; response: BiText }[];
   features: { title: BiText; detail: BiText }[];
+  decisions: { title: BiText; detail: BiText; tradeoff: BiText }[];
+  reflection: { takeaway: BiText; differently: BiText };
   showcase: GalleryItem[];
   processTitle?: BiText;
   processIntro?: BiText;
@@ -121,6 +126,14 @@ export const PROJECTS: CaseStudy[] = [
       { value: '79.8%', label: { en: 'Single-Parent Households Led by Mothers (ABS)', zh: '澳洲统计局单亲家庭中女性占比' } },
       { value: '3 Flows', label: { en: 'Budget Overview, Child Goals & Reflection', zh: '预算概览、子女目标与月度复盘三核心流' } },
     ],
+    hmw: {
+      en: 'How might we help newly solo-parenting mothers see upcoming expenses clearly and plan for their children’s needs—without jargon or opaque bank requests that heighten anxiety?',
+      zh: '我们如何帮助刚进入单亲抚养期的妈妈清晰掌握即将到来的账单与子女开支规划，同时避免晦涩术语与毫无解释的隐私索取进一步加剧焦虑？',
+    },
+    approach: {
+      en: 'We grounded the problem in Australian Bureau of Statistics solo-parent data, synthesized a focused persona (Kathryn Darcy), and used a weighted Decision Matrix to choose calm budgeting over social-heavy clutter. Mid-fidelity moderated think-aloud tests directly drove the consolidation of scattered budgets and the addition of transparent bank-consent explainers.',
+      zh: '团队立足澳洲统计局（ABS）单亲家庭客观数据，凝练核心人物画像 Kathryn Darcy，并通过决策矩阵确定“低压力预算陪伴”而非泛社交的方向。随后通过中保真出声思考测试定位路径干扰与隐私疑虑，砍掉拼团社交模块并补入清晰的前置授权解释。',
+    },
     figmaUrl:
       'https://www.figma.com/proto/EQpfY7KowL6Ldi8EEs1kQd/DECO3200-Prototype?node-id=5789-10784&t=vQRR7LQoiZdARVjx-1&scaling=min-zoom&content-scaling=fixed&page-id=5789%3A2960&starting-point-node-id=5789%3A10784&show-proto-sidebar=1',
     figmaLabel: { en: 'Play Figma Prototype', zh: '体验 Figma 交互原型' },
@@ -165,6 +178,20 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    painBridges: [
+      {
+        userSays: { en: '“Uploading my bank statement without knowing why feels intrusive.”', zh: '“还没告诉我拿去干嘛就让传银行流水，太没有安全感了。”' },
+        response: { en: 'Added dedicated “Why Bank Statement” onboarding slides and per-toggle privacy switches inside Profile.', zh: '前置独立的“为何需要银行流水”安全说明页，并在个人中心开放细粒度权限开关。' },
+      },
+      {
+        userSays: { en: '“Switching between household and personal budgets exhausts me.”', zh: '“家庭预算和个人预算拆成两张表，每天记账心好累。”' },
+        response: { en: 'Unified total balance, Upcoming Bills, and child-specific bars into one calm Home overview.', zh: '合并散落预算视图，在首页集中展示可用余钱、临近账单与子女专项开支条。' },
+      },
+      {
+        userSays: { en: '“Group-buying posts distract me when I just need to pay water bills.”', zh: '“我只是想搞清楚下周水电费够不够，社区拼团信息太吵了。”' },
+        response: { en: 'Stripped out peripheral social bloat so core transitions focus purely on financial breathing room.', zh: '在终版果断移除偏离主线的社区拼团内容，把视觉空间全留给预算核心任务。' },
+      },
+    ],
     features: [
       {
         title: { en: 'Budget Overview & Child Profiles', zh: '家庭预算概览与子女专项档案' },
@@ -188,6 +215,51 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    decisions: [
+      {
+        title: { en: 'Concrete Dollars Over Dense Ratios', zh: '具象可用金额优先于抽象比例饼图' },
+        detail: {
+          en: 'Showing remaining dollars and Upcoming Bills on Home lets exhausted parents check affordability in under five seconds.',
+          zh: '在首页直接高亮“剩余可支配金额”和具体账单日，让疲惫的妈妈五秒内心里有底。',
+        },
+        tradeoff: {
+          en: 'Gives up multi-axis analytics on the first screen—moving detailed category charts one level deeper into Analysis.',
+          zh: '牺牲了首屏展示复杂多维统计图表的空间，将其下沉至二级分析页以换取零负担初印象。',
+        },
+      },
+      {
+        title: { en: 'Consent Explainers Before Financial Input', zh: '先讲清加密与可控权，再谈数据导入' },
+        detail: {
+          en: 'Placed “Why Bank Statement” and sole-caregiver context slides ahead of bank upload requests.',
+          zh: '把流水用途声明与独抚照护引导卡片前置到授权动作之前。',
+        },
+        tradeoff: {
+          en: 'Adds two extra steps during onboarding, trading raw signup speed for crucial early trust.',
+          zh: '增加两步新手引导页，主动用一点点路径长度换取理财场景最珍贵的信任基础。',
+        },
+      },
+      {
+        title: { en: 'Supportive Milestones Over Urgent Red Warnings', zh: '温和正向复盘替代红色超支警报' },
+        detail: {
+          en: 'Reflection Reports frame progress around milestones (“80% of set goals achieved”) to encourage rather than shame.',
+          zh: '月度复盘突出“已完成目标进度”和真实留存金额，而非满屏刺眼的红色超标提示。',
+        },
+        tradeoff: {
+          en: 'Softer warnings rely on user habit reflection rather than aggressive push alerts.',
+          zh: '弱化强迫式弹窗警告，依赖柔和复盘节奏建立长期安心的记账习惯。',
+        },
+      },
+    ],
+    reflection: {
+      takeaway: {
+        en: 'Exhibiting MuMate at the 2025 USyd ADP Grad Show proved that restraint is harder than addition: cutting our noisy community feed felt risky mid-semester, yet testers immediately felt calmer once Home focused strictly on children’s goals and bills.',
+        zh: '带着 MuMate 站上 2025 ADP 毕业展让我深刻体会到：做减法比堆功能更难。学期中下决心砍掉拼团社交模块时一度犹豫，但实际测试里，新手妈妈们看到专注水电账单与孩子储蓄条的首屏后明显松了一口气。',
+      },
+      differently: {
+        en: 'If expanding further, I would recruit single mothers outside university networks earlier in mid-fidelity testing and evaluate how payday cadences (weekly vs. fortnightly vs. Centrelink cycles) affect Upcoming Bills timing.',
+        zh: '若继续深化项目，我会在中保真阶段尽早邀请校外不同收入周期（周薪、双周薪或补贴周期）的真实单亲妈妈实测，校验临期账单提醒在复杂发薪节奏下的贴合度。',
+      },
+    },
     showcase: [
       {
         src: '/images/projects/mumate/poster-1.webp',
@@ -367,6 +439,14 @@ export const PROJECTS: CaseStudy[] = [
       { value: '10 Users', label: { en: 'Tested with 8 Cleaners & 2 Managers', zh: '8 位清洁员与 2 位经理出声测试' } },
       { value: '4 Zones', label: { en: 'Research Lab, Innovation Center, Hub & Collab', zh: '涵盖实验室、创新中心等四大办公区' } },
     ],
+    hmw: {
+      en: 'How might we translate dense building CO₂, sound, and light telemetry into zero-scroll scheduling signals that both cleaners and managers interpret accurately?',
+      zh: '我们如何把建筑内密密麻麻的 CO₂、声压与光照传感器日志，转化为零滚动、一眼看懂且一线清洁员与经理都不会误读的排班决策信号？',
+    },
+    approach: {
+      en: 'Began by exploring raw 5-minute CSV sensor feeds across four office spaces, pivoted away from generic A1 comfort bubbles toward operational scheduling, verified usability with 10 users (8 cleaners + 2 facility managers), and manually fixed 11 visualization errors introduced during AI-assisted development.',
+      zh: '项目从四大办公区每 5 分钟一条的真实传感 CSV 数据起步，依据工作室评审走出早期泛舒适度气泡图，面向 8 位保洁员与 2 位经理展开 10 人出声思考验证，并对 AI 辅助前端生成阶段出现的 11 处图表与逻辑偏差进行了逐行人工审计修正。',
+    },
     liveDemoUrl: '/demos/cleanzone/landing.html',
     liveDemoDashboardUrl: '/demos/cleanzone/index.html',
     insights: [
@@ -392,6 +472,20 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    painBridges: [
+      {
+        userSays: { en: '“Why does this large pie slice make our complaints look like 75% satisfaction?”', zh: '“为什么这张大饼图看着像是大家对清洁工作特别满意（其实是投诉占比）？”' },
+        response: { en: 'Deleted pie percentage charts completely and switched to horizontal ranked bars showing raw weekly complaint counts.', zh: '彻底删除误导性的百分比饼图，改用各区域每周真实投诉次数的横向排序柱状图。' },
+      },
+      {
+        userSays: { en: '“Scrolling down tiny popups slows me down right before my morning shift.”', zh: '“窄弹窗里只能上下使劲滑着找时段，开工前看着特别急。”' },
+        response: { en: 'Refactored the D3.js weekly roster into a full-width Monday–Friday horizontal matrix visible at a glance.', zh: '将 D3.js 排班热力图重构为周一至周五免滚动全宽横向矩阵，开工前一秒看全周窗口。' },
+      },
+      {
+        userSays: { en: '“Are empty weekend slots clean rooms or just missing sensor logs?”', zh: '“周末这里空白一片，是因为没人用很干净，还是系统根本没数据？”' },
+        response: { en: 'Added explicit data-boundary captions and overlaid a 4th Cleaning Suitability curve on Chart.js historical lines.', zh: '在页面显式标注缺失周期边界说明，并在历史趋势图中加入第四条清洁适宜度曲线供核验。' },
+      },
+    ],
     features: [
       {
         title: { en: 'Smart Cleaning Recommendation Cards', zh: '实时环境匹配与进场建议卡片' },
@@ -415,6 +509,51 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    decisions: [
+      {
+        title: { en: 'Dual Entry Surfaces for Two Roles', zh: '拆分经理价值主页与清洁一线排班看板' },
+        detail: {
+          en: 'Created a calm manager-facing Landing Page framing organizational ROI separately from the operational D3 workspace.',
+          zh: '把向管理层汇报降本增效成果的 Landing Page 与清洁员日常操作看板彻底解耦。',
+        },
+        tradeoff: {
+          en: 'Maintaining two routes adds navigation handoff, yet keeps daily cleaner dashboards free from strategic pitch clutter.',
+          zh: '增加了一层入口切换，却保证了一线员工打开看板时零废话、无推广信息干扰。',
+        },
+      },
+      {
+        title: { en: 'Ranked Raw Counts Over Share Pies', zh: '宁用原始投诉次数排名，放弃百分比饼图' },
+        detail: {
+          en: '10-user tests proved percentage slices were repeatedly misread as high satisfaction scores.',
+          zh: '实测多人将高占比切片正向误读后，坚定改回可直观对比的原始次数条形排序。',
+        },
+        tradeoff: {
+          en: 'Loses quick relative share-of-whole proportions in favor of unmistakable severity magnitude.',
+          zh: '放弃一眼看相对比例的视觉习惯，换取管理优先级绝对不会搞反的严谨度。',
+        },
+      },
+      {
+        title: { en: 'Adding the 4th Suitability Line for Trust', zh: '在历史曲线中叠加第四条“适宜度验证线”' },
+        detail: {
+          en: 'Cleaners questioned “High Suitability” ratings until they could cross-check how CO₂ and noise dips produced that score.',
+          zh: '用户拿到推荐卡片后常追问“凭什么说这会儿适合清理”，第四条曲线直接展示计算由来。',
+        },
+        tradeoff: {
+          en: 'Slightly raises line density on Chart.js trends to build algorithmic transparency.',
+          zh: '多出一条曲线略微增加图表信息密度，但显著打消了对推荐黑盒的怀疑。',
+        },
+      },
+    ],
+    reflection: {
+      takeaway: {
+        en: 'Coding the D3.js and Chart.js app from live CSV data taught me never to take chart library defaults—or AI-generated dashboard code—on faith. Fixing those 11 misreadings turned raw telemetry into software cleaners could actually act on.',
+        zh: '从零用 D3.js 与 Chart.js 跑通 CSV 真数据让我学会：绝不能轻信默认图表组件或 AI 写的统计脚本。人工抠出并修好那 11 处偏差后，整套看板才真正具备指导保洁进场的可信度。',
+      },
+      differently: {
+        en: 'With direct smart-building webhook access, I would add live badge-swipe or door occupancy triggers so “Just Left” states confirm a room truly cleared out before cleaners knock.',
+        zh: '如果能接入真实大楼门禁或红外人体感应流，我会补充“人员刚刚撤离满 5 分钟”的即时回执状态，让推荐不仅依赖历史规律也能精准避让临时拖堂会议。',
+      },
+    },
     showcase: [
       {
         src: '/images/projects/cleanzone/smart-recommendations.webp',
@@ -497,8 +636,533 @@ export const PROJECTS: CaseStudy[] = [
     ],
   },
   {
-    slug: 'parkio',
+    slug: 'moonphase',
     order: '03',
+    featured: true,
+    filterGroup: 'experience',
+    title: {
+      en: 'MoonPhase (LUNE) — Trauma-Informed Co-Design for PMDD',
+      zh: 'MoonPhase (LUNE) — 经前烦躁障碍协同关怀共创设计',
+    },
+    shortTitle: 'MoonPhase',
+    tagline: {
+      en: 'Re-iterating from emotional metaphors and ethical boundaries into an empathetic, non-surveillant v2.0 concept.',
+      zh: '从真实隐喻手绘与伦理反思出发，迭代为兼具自我调适、共助社区与自主边界的 MoonPhase 2.0 方案。',
+    },
+    category: {
+      en: 'Participatory Co-Design · Health & Care',
+      zh: '参与式共创 · 情绪关怀设计',
+    },
+    year: '2025',
+    heroImage: '/images/projects/moonphase/cover-art.webp',
+    heroAlt: 'Poetic cool-toned watercolor artwork of lunar crescent phases over serene porcelain horizons',
+    role: {
+      en: 'Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
+      zh: '工作坊主引导师（Facilitator A）与伦理方案迭代',
+    },
+    timeline: 'Mar – Jun 2025',
+    deliverables: {
+      en: 'Campus Pop-Up Probe, 2 Co-Design Workshops, MoonPhase v2.0 Ethical Iteration',
+      zh: '校园快闪调研、两轮共创工坊、MoonPhase 2.0 伦理重构设计',
+    },
+    tools: ['Metaphor Drawing', 'Ethical Cards ("The Siren")', 'Reflective Analysis', 'UI Iteration'],
+    problem: {
+      en: 'Premenstrual Dysphoric Disorder (PMDD) causes sudden depressive dips and relational isolation, yet conventional cycle apps feel clinical, judgmental, or overly intrusive. Even our own early v1 ideas risked gamified sharing pressure and passive monitoring until ethical card reflections sparked a deep v2.0 redesign.',
+      zh: '经前烦躁障碍（PMDD）带来骤降的情绪低谷与人际疏离，但市面周期应用往往冰冷病理化或伴随侵入感；甚至我们初版共创方案也曾包含积分分享与高频提醒，经过深度伦理审视才彻底演化至 2.0 版本。',
+    },
+    metrics: [
+      { value: '25 Visitors', label: { en: 'Campus Pop-Up Wall (20 Notes · 10 Interviews)', zh: '校园快闪墙（20 条便签·8 幅画·10 次访谈）' } },
+      { value: '2 Workshops', label: { en: '7 Co-Designers (Lived PMDD & Caregivers)', zh: '两场共创工坊（患者与亲友照护者）' } },
+      { value: 'v2.0 Ethics', label: { en: 'AI Healthy Boundaries & Anti-Stigma Defaults', zh: '建立 AI 倾诉健康边界与去标签个性化设置' } },
+    ],
+    hmw: {
+      en: 'How might we craft a trauma-informed companion for PMDD that helps users recognize mood patterns without clinical stigma, social sharing pressure, or isolated AI dependence?',
+      zh: '我们如何打造一套兼顾伦理安全与去标签化的 PMDD 情绪陪伴工具，帮助经历者温柔觉察波动规律，同时避免病耻感、社交捆绑与过度 AI 情感替代？',
+    },
+    approach: {
+      en: 'Started with an anonymous Campus Pop-Up Wall (25 visitors, 20 notes, 8 drawings, 10 interviews), then facilitated two participatory metaphor workshops with 7 co-designers (lived PMDD experience & caregivers). Audited v1 prototypes against “The Siren” and “The Forgotten” ethical cards to architect MoonPhase v2.0.',
+      zh: '从校园匿名快闪墙收集 25 位路人反馈与隐喻草图切入，随后亲自主持两场面向 PMDD 亲历者与亲友的参与式手绘工作坊，并对照“The Siren（产品诱瘾警示）”与“The Forgotten（边缘排斥自查）”伦理卡推翻初版缺陷，最终重构为 MoonPhase 2.0。',
+    },
+    insights: [
+      {
+        title: { en: 'AI Should Bridge Human Connection, Not Replace It', zh: 'AI 是陪伴的过渡桥，而非取代现实连结' },
+        detail: {
+          en: 'Triggered by "The Siren" ethics card, v2.0 added gentle chatbot limit prompts ("You talk a lot with Chatbot today... maybe ask a friend to talk?") and daily small connection tasks.',
+          zh: '受“The Siren”伦理卡启发，2.0 新增 AI 过量依赖温和提醒（引导回归现实朋友倾诉），并搭配轻量“今日现实连结”微任务。',
+        },
+      },
+      {
+        title: { en: 'Anonymous Community Without Forced Labels', zh: '不贴标签、零炫耀压力的匿名共鸣社区' },
+        detail: {
+          en: 'Co-designers hated public sharing points that threatened stigma; Community v2.0 centers quiet anonymous storytelling and practical coping ideas ("How I Flow").',
+          zh: '取消用“外部分享赚积分徽章”的社交绑架设计，聚焦匿名树洞共鸣与实用日常调适方法交流。',
+        },
+      },
+      {
+        title: { en: 'Full Agency Over Language, Pronouns & Gentle Modes', zh: '将称呼、偏好与低刺激退出权交还本人' },
+        detail: {
+          en: 'Replaced biased gender defaults and medical "patient" wording with customizable user pronouns, voice tone selectors, and opt-in Low Energy sleep calm.',
+          zh: '在 Personalization Settings 中全面开放姓名/代词/关怀方式自选，并配套深夜低耗能无压力模式。',
+        },
+      },
+    ],
+    artisticVoices: [
+      {
+        quote: {
+          en: '“On the surface, the rabbit looks like it’s smiling—but its ears are being pulled tight in pain, pretending it’s fine.”',
+          zh: '“表面上看，这只兔子似乎在微笑——但其实它的耳朵正被紧紧拽着，痛苦却只能坐着假装没事。”',
+        },
+        context: {
+          en: 'Workshop 1 Metaphor · Masking inner distress behind polite social expectations',
+          zh: '工作坊 1 情绪隐喻画 · 戴着微笑面具承受激素与外界期待的双重拉扯',
+        },
+        img: '/images/projects/moonphase/metaphor-rabbit.webp',
+      },
+      {
+        quote: {
+          en: '“If I understand when my mood usually dips, I won’t be caught off guard by sudden plunges.”',
+          zh: '“如果能提前知道情绪低谷大概什么时候来临，我至少不会在坠落时那么措手不及。”',
+        },
+        context: {
+          en: 'Workshop Metaphor · Unstoppable emotional roller coaster leading to pattern awareness',
+          zh: '工作坊情绪隐喻画 · 像刹车失灵的过山车，催生温柔的周期预警日历',
+        },
+        img: '/images/projects/moonphase/metaphor-rollercoaster.webp',
+      },
+      {
+        quote: {
+          en: '“I don’t want to be labeled—being treated differently is itself a form of bias for those with PMDD.”',
+          zh: '“我不想被贴上特殊标签——有时看似特殊的照料，本身就是一种带着距离感的偏见。”',
+        },
+        context: {
+          en: 'Workshop Metaphor · Hedgehog curled inside a maze, afraid of hurting loved ones',
+          zh: '工作坊情绪隐喻画 · 躲在迷宫里的刺猬：竖起尖刺其实只因害怕伤害亲近之人',
+        },
+        img: '/images/projects/moonphase/metaphor-hedgehog.webp',
+      },
+    ],
+    painBridges: [
+      {
+        userSays: { en: '“On the surface the rabbit smiles, while its ears are pulled tight in pain.”', zh: '“兔子表面上还在微笑，可其实它的耳朵被紧紧拽疼，却只能硬撑。”' },
+        response: { en: 'Built “Resonant Voices” in Community v2.0 as an anonymous quiet refuge with zero sharing badges.', zh: '构建彻底去掉积分炫耀与外部分享压迫的匿名树洞墙 Resonant Voices，允许不必伪装情绪。' },
+      },
+      {
+        userSays: { en: '“Treating me gently like a fragile patient only reinforces being labeled.”', zh: '“过度刻板粉嫩或把我当成脆弱病患对待，本身就是另一种带距离的标签。”' },
+        response: { en: 'Opened pronoun, nickname, tone, and Low-Energy sleep controls inside Personalization v2.0.', zh: '在 2.0 个性化设置开放代词、称呼语气、触发预警与夜间低刺激模式全自主控制。' },
+      },
+      {
+        userSays: { en: '“Chatbot listens anytime, yet relying only on AI deepens isolation.”', zh: '“AI 随时都能秒回，但整晚只跟机器倾诉反而会让我更加与现实脱节。”' },
+        response: { en: 'Added gentle AI conversation boundary cues paired with tiny, low-effort offline Connection Tasks.', zh: '新增不生硬的 AI 过量对话温和提醒，并搭配“和信得过的朋友简单打声招呼”微型现实连结。' },
+      },
+    ],
+    features: [
+      {
+        title: { en: 'Community v2.0 & "How I Flow"', zh: 'Community v2.0 共助社区与经验卡片' },
+        detail: {
+          en: 'Curates practical lived strategies (diet, light movement, quiet hobbies) alongside anonymous peer stories ("First time sharing my story here—it feels comforting knowing others get it").',
+          zh: '支持按心情与标签筛选同路人的温和建议与匿名心声，彻底取消外部分享打卡积分压迫。',
+        },
+      },
+      {
+        title: { en: 'Chatbot Boundary Prompts & Daily Connection', zh: 'AI 过量对话提示与“今日连结微任务”' },
+        detail: {
+          en: 'Encourages gentle emotional venting while nudging users toward healthy offline rest and low-pressure human connection ("Say hello to a trusted friend or neighbor").',
+          zh: '允许用户零负担倾诉，同时在连续依赖对话时温柔提示休息，并推荐轻松可控的现实微型连结任务。',
+        },
+      },
+      {
+        title: { en: 'Inclusive Personalization & Low-Energy Exit', zh: '去刻板印象个性化设置与低能耗开关' },
+        detail: {
+          en: 'Rebuilt personalization settings letting users choose gender identity, preferred nickname, trigger warnings, and calming low-energy night modes.',
+          zh: '由内而外消除单一女性刻板设定与病理标签，允许随时切换极简低耗能安抚视图。',
+        },
+      },
+    ],
+    decisions: [
+      {
+        title: { en: 'Erase External Sharing Badges in v2.0', zh: '砍掉初版“转发社交平台赚积分徽章”' },
+        detail: {
+          en: 'Following “The Forgotten” critique, rewarding external shares risked outing vulnerable users to unsupportive social feeds.',
+          zh: '对照伦理卡片自查后，意识到打卡转发激励极易让敏感群体承受隐私暴露风险。',
+        },
+        tradeoff: {
+          en: 'Removes traditional viral retention mechanics to guarantee zero social-performance pressure.',
+          zh: '彻底舍弃常规社交裂变留存指标，确保社区始终保持纯粹私密与零攀比负担。',
+        },
+      },
+      {
+        title: { en: 'Proactive Ethical AI Interrupts', zh: '让 AI 在用户过量依赖时主动劝休' },
+        detail: {
+          en: 'Triggered by “The Siren” card, Chatbot softly suggests resting or messaging a real friend after heavy venting.',
+          zh: '受“The Siren”警惕黏性伦理卡启发，聊天窗口会在长对话后提醒用户适度放下屏幕走向真实生活。',
+        },
+        tradeoff: {
+          en: 'Intentionally caps in-app session length instead of maximizing screen time.',
+          zh: '主动缩短单次在应用内的停留时长，逆反主流消费软件拼命留住用户的商业逻辑。',
+        },
+      },
+      {
+        title: { en: 'Two Cognitive States: Awareness Day vs. High-Emotion', zh: '区分“平稳认知日”与“高波动低耗能模式”' },
+        detail: {
+          en: 'Calm days support journaling and coping tags (“How I Flow”); overwhelmed nights fold down into quiet sensory minimal screens.',
+          zh: '平日可记录心情与参考同路人调适技巧，而在情绪低谷夜晚一键切换为低对比安抚界面。',
+        },
+        tradeoff: {
+          en: 'Requires designing dual interaction densities for the same core workflows.',
+          zh: '需要维护两套信息密度方案，但尊重了 PMDD 用户跨周期完全不同的信息耐受力。',
+        },
+      },
+    ],
+    reflection: {
+      takeaway: {
+        en: 'Facilitating metaphor drawing taught me that people don’t always have neat bullet points for invisible distress—when a participant drew a rabbit masking pain, every button choice afterward became clear.',
+        zh: '主持情绪隐喻手绘坊让我深刻意识到，难言的心理压力往往说不出口——当参与者画出那只被拽紧耳朵却强颜欢笑的兔子时，后续每一条交互克制规则瞬间就立住了。',
+      },
+      differently: {
+        en: 'I would collaborate closely with PMDD clinical counselors to validate crisis-escalation wording and test two-cycle usability longitudinally with non-text voice journal inputs.',
+        zh: '未来若深化落实，我会携手专业心理顾问严密审校危机引导措辞，并补入免打字的语音轻日记交互，用跨两个完整生理周期的跟踪评估验证边界机制的真实成效。',
+      },
+    },
+    showcase: [
+      {
+        src: '/images/projects/moonphase/v2-personalization.webp',
+        caption: {
+          en: 'Personalization v2.0 — Inclusive pronoun/preference controls without clinical or pink stereotypes',
+          zh: '个性化设置 v2.0 — 开放代词、称呼与关怀方式自主设定，告别刻板视觉预设',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-connection-task.webp',
+        caption: {
+          en: 'Today’s Connection Task — Low-pressure offline human touchpoints replacing isolated overuse',
+          zh: '今日现实连结微任务 — 以轻柔无压力的微互动帮助用户温和走回现实支持圈',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-community.webp',
+        caption: {
+          en: 'Community v2.0 — Anonymous "Resonant Voices" safe space free of public stigma',
+          zh: '匿名共鸣社区 v2.0 — 倾听真实同路人心声的安全角落',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-feed.webp',
+        caption: {
+          en: 'Community Feed — Topic discovery across mindfulness, shared experiences & practical self-care',
+          zh: '社区信息流 — 围绕正念疏导、日常调适与同伴经验共享',
+        },
+      },
+      {
+        src: '/images/projects/moonphase/v2-ai-boundary.webp',
+        caption: {
+          en: 'Ethical AI Guardrail — Gentle reminder when chatbot turns replace real-world balance',
+          zh: 'AI 健康边界提示 — 察觉用户过度依赖聊天机器人时，温柔提醒回归现实透气与沟通',
+        },
+      },
+    ],
+    processTitle: {
+      en: 'PMDD Journey Mapping & Ethical Re-Iteration Archive',
+      zh: 'PMDD 情绪旅程图与“The Siren”伦理重构全过程',
+    },
+    processIntro: {
+      en: 'Translating tarot/ethics cards ("The Siren" & "The Forgotten") into concrete safeguards across MoonPhase v1 to v2.0.',
+      zh: '依据伦理检视卡片（"The Siren" 警惕产品过量黏性、"The Forgotten" 检视被排斥边缘群体），从初版重塑至 2.0。',
+    },
+    iterations: [
+      {
+        label: { en: '01 · Gamified Sharing Badges → Quiet Anonymous Solidarity', zh: '01 · 移除“转发集赞赢徽章”，重塑无压力社区' },
+        problem: {
+          en: 'v1 prototypes incentivized users to share posts onto external social media for bonus badges—risking outing and privacy stress.',
+          zh: '早期概念通过对外平台转发帖子奖励徽章点数，反而增加 PMDD 群体被公开误解的心理风险。',
+        },
+        solution: {
+          en: 'Removed all external sharing rewards in v2.0, shifting focus to anonymous empathy ("Resonant Voices") and pressure-free daily connection prompts.',
+          zh: '2.0 彻底剔除外部分享奖励机制，改为低门槛匿名共鸣墙与线下微小连结引导。',
+        },
+      },
+      {
+        label: { en: '02 · Unbounded AI Chat → Ethical Disconnect Nudges', zh: '02 · 从无上限 AI 陪聊进化到温柔自主退出机制' },
+        problem: {
+          en: '"The Siren" ethical audit revealed unlimited chatbot venting could accidentally trap lonely users inside emotional AI bubbles.',
+          zh: '通过伦理自查反思，无限度共情对话可能造成情感替代与社交退缩。',
+        },
+        solution: {
+          en: 'Designed empathetic gentle boundary cues ("Talk too much with Chatbot today?") alongside soft night calm and inclusive personalization.',
+          zh: '在 AI 对话内增设不生硬的中断提醒，引导有节制地停下屏幕转向真实关怀。',
+        },
+      },
+    ],
+    processGallery: [
+      {
+        src: '/images/projects/moonphase/v2-journey.webp',
+        caption: {
+          en: 'Emotional Phase Journey — Contrast between Awareness Day calm vs. High-Emotion low-energy paths',
+          zh: '双阶段使用旅程图 — 对比平稳认知日与高情绪波动期的低负荷引导差异',
+        },
+        span: 'tall',
+      },
+      {
+        src: '/images/projects/moonphase/v2-reiterate-1.webp',
+        caption: {
+          en: 'Ethical Re-Iteration Matrix (Part 1) — Mapping Personalization & Connection modifications',
+          zh: '伦理重构对比（上）— 个性化设置包容性重塑与现实连结任务拆解',
+        },
+        span: 'tall',
+      },
+      {
+        src: '/images/projects/moonphase/v2-reiterate-2.webp',
+        caption: {
+          en: 'Ethical Re-Iteration Matrix (Part 2) — Community v2.0 moderation and AI boundary guardrails',
+          zh: '伦理重构对比（下）— 社区去标签化规范与 AI 防沉迷安全护栏设计',
+        },
+        span: 'tall',
+      },
+    ],
+  },
+  {
+    slug: 'fitrealm',
+    order: '04',
+    featured: false,
+    filterGroup: 'mobile',
+    title: {
+      en: 'FitRealm — Privacy-Aware AR Virtual Try-On App',
+      zh: 'FitRealm — 兼顾隐私授权的 AR 虚拟试衣应用',
+    },
+    shortTitle: 'FitRealm',
+    tagline: {
+      en: 'Solving surprise-camera distrust and buried model management with a cool WCAG AAA redesign.',
+      zh: '用前置相机授权弹窗、清晰身形模型库与冷调 WCAG AAA 视觉规范重构虚拟试衣体验。',
+    },
+    category: {
+      en: 'AR Fashion · Solo UI Redesign',
+      zh: 'AR 试衣 · 个人 UI 重构',
+    },
+    year: '2024',
+    heroImage: '/images/projects/fitrealm/mockup-home.webp',
+    heroAlt: 'FitRealm smartphone mockup showcasing minimalist cool-toned e-commerce storefront and AR entry',
+    role: {
+      en: 'Solo Product Designer & Researcher',
+      zh: '独立产品设计师与调研',
+    },
+    timeline: '2024 + 2026 Portfolio Polish',
+    deliverables: {
+      en: 'Survey Study (n=33), Usability Report (n=4), Auto-Layout Figma System',
+      zh: '33 人消费问卷、出声思考评估报告与重构版 Figma 组件原型',
+    },
+    tools: ['Figma Variables & Auto Layout', 'WCAG Checker', 'Survey (n=33)', 'Think-Aloud (n=4)'],
+    problem: {
+      en: 'Online apparel faces a 15.2% return rate—triple physical stores—primarily because 50% of returned garments do not fit and 42% look different from expectations. However, AR try-on tools fail users when they launch device cameras unexpectedly or hide saved body-model controls.',
+      zh: '线上购衣退货率高达 15.2%（线下实体店三倍），半数源于尺码不符。然而试衣应用若突兀打开摄像头或把“管理已上传模型”藏得过深，会让试穿中断。',
+    },
+    metrics: [
+      { value: '33 + 4', label: { en: 'Surveys & In-Depth User Interviews', zh: '33 份调研问卷与 4 位深度访谈' } },
+      { value: '71.9 SUS', label: { en: 'Usability Baseline Pinpointing 50% Bottleneck', zh: 'SUS 基线精准定位 50% 路径卡点' } },
+      { value: 'WCAG AAA', label: { en: '60/30/10 Cool Periwinkle System (7.2–16.0)', zh: '通过高对比校验的 60/30/10 冷灰蓝系统' } },
+    ],
+    hmw: {
+      en: 'How might we deliver trustworthy virtual apparel fitting that eases return anxiety without ambush camera permissions, buried body models, or color-distorting UI?',
+      zh: '我们如何通过合乎直觉的虚拟试衣流程减轻网购尺码焦虑，同时规避突兀拉起相机、身形模型隐藏过深以及高饱和界面干扰服饰色准等问题？',
+    },
+    approach: {
+      en: 'Combined 33 shopper questionnaires (diagnosing why online garment returns triple physical stores) with 4 moderated think-aloud sessions scoring 71.9 SUS—pinpointing a stark 50% success cliff on managing uploaded body models before rebuilding the Figma system to WCAG AAA ratios.',
+      zh: '将 33 份消费者网购调研问卷与 4 位用户出声思考评估（SUS 均值 71.9）相结合，精准锁定“创建模型 90% 成功率但查找管理旧模型跌至 50%”的结构卡点，随后依 WCAG AAA 标准使用 Figma 变量与 Auto Layout 重构系统。',
+    },
+    figmaUrl:
+      'https://www.figma.com/proto/bxX1Luwh3IeEjKxXVKCbrt?node-id=2-13&starting-point-node-id=2%3A13&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1',
+    figmaLabel: { en: 'Play Figma Prototype', zh: '体验 Figma 交互原型' },
+    insights: [
+      {
+        title: { en: 'Sudden Camera Launch Felt Intrusive (H1 & H5)', zh: '未预告开启相机引发即时隐私不安' },
+        detail: {
+          en: 'Both test participants and heuristic evaluators flagged direct live-camera entry as startling, requesting upfront consent and manual sliders.',
+          zh: '可用性测试和专家评审均指出，点击后直接拉起摄像头缺乏掌控感，用户希望先确认或手动填参数。',
+        },
+      },
+      {
+        title: { en: 'Manage Uploaded Models Dropped to 50% Success', zh: '管理既往身材模型任务成功率跌至 50%' },
+        detail: {
+          en: 'Creating a model reached 90% success, yet half of testers failed to locate saved body models hidden behind nested upload screens.',
+          zh: '创建新模型成功率为 90%，但“查找并切换旧模型”因入口隐藏太深导致一半人失败（5 次操作失误）。',
+        },
+      },
+      {
+        title: { en: 'Bright Warm Accents Clashed with Garments', zh: '高饱和暖色界面干扰服饰真实观感' },
+        detail: {
+          en: 'Swapping warm orange buttons for a calm 60/30/10 cool slate-periwinkle hierarchy preserved apparel color accuracy and passed WCAG AAA.',
+          zh: '采用浅雾紫灰与藏蓝 60/30/10 克制比例，既避免界面色彩抢夺衣物焦点，又达到 AAA 级可读标准。',
+        },
+      },
+    ],
+    painBridges: [
+      {
+        userSays: { en: '“Why did my live front camera launch abruptly without warning?”', zh: '“我只是点了一下试穿按钮，怎么一声不吭就把摄像头直接打开了？”' },
+        response: { en: 'Inserted an upfront “Hold on there!” privacy explainer plus camera-free height/weight/silhouette sliders.', zh: '进入拍摄前增设透明隐私说明弹层，并始终保留无需拍照的手动调节身材通道。' },
+      },
+      {
+        userSays: { en: '“I already saved my body scan—where do I switch back to it?”', zh: '“我明明保存过自己的身形模型，换衣服时到底要去哪儿找回来？”' },
+        response: { en: 'Elevated Saved Body Models to top-level selection cards and paired abstract icons with plain labels.', zh: '将“已保存模型管理卡片”提到一级视窗，并为五类体型图标补齐直白文字标签。' },
+      },
+      {
+        userSays: { en: '“Does un-hearting remove an outfit from my saved closet forever?”', zh: '“取消点爱心和垃圾桶删除是一个意思吗？会不会一不小心删光记录？”' },
+        response: { en: 'Decoupled Try-On History vs. Favourites tabs and paired delete actions with non-ambiguous undo toasts.', zh: '明确分离“历史试穿记录”与“心愿收藏夹”，为移除行为配上澄清图标和撤回恢复提示。' },
+      },
+    ],
+    features: [
+      {
+        title: { en: 'Upfront Camera Consent & Parametric Body Controls', zh: '前置知情弹窗与无相机身材自定义' },
+        detail: {
+          en: 'Inserts a "Hold on there!" privacy explainer before camera use alongside editable height, weight, skin tone, and labeled 5-silhouette controls.',
+          zh: '进入 AR 前先阐明本地网格加密处理，并支持无摄像头手动调节身高、肤色及带文字注释的体型选择。',
+        },
+      },
+      {
+        title: { en: 'Side-by-Side Upload Guide + Dedicated Model Manager', zh: '正误拍照对比示范与独立模型管理卡' },
+        detail: {
+          en: 'Prevents blurry scans with clear "Good vs. Wrong" posture illustrations while promoting Saved Models to a prominent selection step.',
+          zh: '上传前提供清晰的正反例姿态参考降低识别误差，并将已存模型提升至显眼的一级卡片。',
+        },
+      },
+      {
+        title: { en: 'Try-On History vs. Favourites with Undo Recovery', zh: '区分“试穿记录/收藏夹”与误删撤回提示' },
+        detail: {
+          en: 'Eliminates icon ambiguity between "unlike" hearts and permanent trash delete icons with tabbed views and explicit feedback banners.',
+          zh: '解耦取消点赞与彻底删除两个混用按钮，为移除操作增加明确 Loading 与撤回恢复机制。',
+        },
+      },
+    ],
+    decisions: [
+      {
+        title: { en: 'Camera Scan Alongside Parametric Sliders', zh: '相机拍照扫描与无相机手动参数并行' },
+        detail: {
+          en: 'Gives privacy-concerned shoppers full agency to enter measurements and tune 5 labeled silhouettes manually.',
+          zh: '拒绝强迫上传全身照，让注重隐私的用户一样可以通过拉杆微调身形。',
+        },
+        tradeoff: {
+          en: 'Manual sliders yield coarser garment drape fidelity than multi-angle camera captures, yet eliminate dead-end drop-offs.',
+          zh: '手动预设的贴合精度略逊于多角度实拍建模，却保住了高隐私敏感受众的使用资格。',
+        },
+      },
+      {
+        title: { en: '60/30/10 Cool Slate-Periwinkle Over Warm Accents', zh: '舍弃暖色改用低饱和 WCAG AAA 冷雾蓝灰' },
+        detail: {
+          en: 'Warm vibrant orange highlights warped shoppers’ color perception of clothing photos; calm periwinkle let fabrics take center stage.',
+          zh: '早版高饱和橙色按键极易误导服饰布料观感，重构为通过 7.19–16.02 AAA 级对比检验的冷调配色。',
+        },
+        tradeoff: {
+          en: 'Lower promotional loudness on buttons in favor of visual shopping accuracy and eye comfort.',
+          zh: '降低了促单按钮的强冲击力，全面让位于更像精品画报般的服饰真实显色体验。',
+        },
+      },
+      {
+        title: { en: 'Good vs. Wrong Pose Reference Card', zh: '拍摄建模前置“正误姿态并列示范”' },
+        detail: {
+          en: 'Side-by-side posture examples catch baggy hoodies and dim lighting before faulty scans ruin fit predictions.',
+          zh: '把常见的宽松遮挡和逆光错误直观标在拍摄卡里，减少拍废重录的烦躁感。',
+        },
+        tradeoff: {
+          en: 'Adds a short visual check before shutter capture to save minutes of failed mesh processing.',
+          zh: '多一步 3 秒浏览示范，省去建模失真后反覆重拍的时间成本。',
+        },
+      },
+    ],
+    reflection: {
+      takeaway: {
+        en: 'Watch-and-score testing taught me that averages lie: our 90% model-creation score masked a 50% usability cliff on finding previously uploaded models—only separating tasks exposed where users actually stalled.',
+        zh: '分任务指标测试让我学到均值很容易掩盖断点：新建模型高达 90% 的成功率一度让人放心，但拆分到“管理旧模型”一下子跌到 50%，正是这次定位直接改变了我的导航层级观。',
+      },
+      differently: {
+        en: 'Next, I would test fabric elasticity overlays (structured wool vs. relaxed jersey) and validate whether manual body sliders produce realistic chest/shoulder sizing alignment.',
+        zh: '下一步我想进一步探索不同布料垂坠质感（例如硬挺西装毛呢与松软针织）的叠穿可视化提示，并实地校准手动调参在肩宽胸围尺码推荐上的准确度。',
+      },
+    },
+    showcase: [
+      {
+        src: '/images/projects/fitrealm/mockup-home.webp',
+        caption: {
+          en: 'Storefront Mockup — Restrained cool slate-periwinkle palette spotlighting clothing items',
+          zh: '重构商城首页效果 — 以高留白冷色调衬托服装饰物视觉',
+        },
+      },
+      {
+        src: '/images/projects/fitrealm/mockup-upload.webp',
+        caption: {
+          en: 'Model Creation Screen — Explicit Good vs. Wrong photo guidance minimizing scan failures',
+          zh: '建模上传界面 — 正误示范并列呈现，从源头减少拍摄失误',
+        },
+      },
+    ],
+    processTitle: {
+      en: 'Early Sketches, WCAG Palette & Heuristic Testing',
+      zh: '早期草图、WCAG AAA 配色体系与启发式测试迭代',
+    },
+    processIntro: {
+      en: 'From initial body-customization wireframes and quantitative task benchmarks to contrast-checked privacy improvements.',
+      zh: '记录问卷洞察、任务成功率图表定位与针对试穿弹窗/模型入口的系统迭代。',
+    },
+    iterations: [
+      {
+        label: { en: '01 · Sudden Camera → Upfront Consent Modal & Search Clarity', zh: '01 · 由突兀拉起摄像头改版为前置授权引导' },
+        problem: {
+          en: 'Direct camera entry startled testers, while search pills and heart-unlike icons caused confusion.',
+          zh: '原有首版缺少权限预告、首页检索与收藏态反馈模糊。',
+        },
+        solution: {
+          en: 'Added explicit camera consent gates, unified typography scale (Inter), and responsive interaction states.',
+          zh: '增加醒目前置隐私声明、统一字体阶梯与清晰选中微状态。',
+        },
+        beforeImg: '/images/projects/fitrealm/iter-privacy-ar.webp',
+        afterImg: '/images/projects/fitrealm/iter-home.webp',
+      },
+      {
+        label: { en: '02 · 50% Manage-Model Drop → Labeled Silhouettes & Manager Hub', zh: '02 · 解决 50% 失败率的模型入口与体型标注重构' },
+        problem: {
+          en: 'Task 2 (Manage Model) scored 50% success due to deep nesting and unlabeled body-shape graphics.',
+          zh: 'Task 2 成功率显著低于其余流程（90%–95%），且身形剪影缺文字标签。',
+        },
+        solution: {
+          en: 'Surfaced Saved Models directly and paired every body silhouette icon with clear labels and editable pills.',
+          zh: '上提既往模型列表，并为五类身形图标补齐易懂文字说明。',
+        },
+        beforeImg: '/images/projects/fitrealm/task-success-chart.webp',
+        afterImg: '/images/projects/fitrealm/iter-body-shape.webp',
+      },
+    ],
+    processGallery: [
+      {
+        src: '/images/projects/fitrealm/sketches-lofi.webp',
+        caption: {
+          en: 'Early Paper Sketches — Exploring custom AI body sliders and favourites flows',
+          zh: '早期手绘线框 — 构思体型参数滑动条与试穿对比流程',
+        },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/fitrealm/wcag-golden-ratio.webp',
+        caption: {
+          en: '60/30/10 Color Specification — Validated WCAG AAA contrast ratios (7.19 / 7.21 / 16.02)',
+          zh: '色彩比例与可读性校验 — 经 WCAG AAA 测试的冷色调参数方案',
+        },
+        span: 'wide',
+      },
+      {
+        src: '/images/projects/fitrealm/task-success-chart.webp',
+        caption: {
+          en: 'Task Completion Benchmark — Empirical chart diagnosing the 50% Manage Model dip',
+          zh: '各任务成功率统计图 — 定量定位 Task 2 寻路痛点',
+        },
+      },
+      {
+        src: '/images/projects/fitrealm/iter-body-shape.webp',
+        caption: {
+          en: 'Body Studio Iteration — Adding explicit labels under five silhouette states',
+          zh: '身材选择迭代 — 为抽象体型剪影增加清晰标签与参数输入框',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'parkio',
+    order: '05',
     featured: true,
     filterGroup: 'mobile',
     title: {
@@ -536,6 +1200,14 @@ export const PROJECTS: CaseStudy[] = [
       { value: '6 Experts', label: { en: 'Sequential Heuristic Evaluations', zh: '6 位设计专家启发式评估迭代' } },
       { value: '70.25%', label: { en: 'Mean SUS Across V3 Prototypes (n=7)', zh: 'V3 最终版本 SUS 测试均值 70.25%' } },
     ],
+    hmw: {
+      en: 'How might we split parking lookup, live bay booking, and routing cleanly across iPhone, passenger iPad, and CarPlay—respecting NSW bans on drivers touching phones?',
+      zh: '在严格遵守新州 L/P 牌禁止驾驶途中触碰手机法规的前提下，我们如何将寻位、选位付款与导航合理分工给手机、副驾横屏 iPad 与车载 CarPlay？',
+    },
+    approach: {
+      en: 'Mapped Sydney CBD parking scarcity and signage complexity, scored multi-device ecosystem architecture highest (54 pts) in a group Decision Matrix, and owned the 1194×834 Landscape iPad experience through 6 sequential expert heuristic walkthroughs and V1→V3 user tests (70.25% mean SUS across n=7).',
+      zh: '结合悉尼 CBD 车位极度稀缺与路牌规则痛点，在团队决策矩阵中确定“多端接力生态（54 分）”优于单一终端；我重点主导 1194×834 横屏 iPad 交互重塑与文案叙事，协同全组在 6 位专家启发式评审与 V1→V3（7 人 SUS 均值 70.25%）测验中打磨终版。',
+    },
     figmaUrl:
       'https://www.figma.com/proto/CCUTJtK5qL3hbOL6wpR6F8/2200-CAR?node-id=1-20701&t=H8AweLk0oUWalfBr-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A25914&show-proto-sidebar=1',
     figmaLabel: { en: 'Play Figma Prototype', zh: '体验 Figma 交互原型' },
@@ -562,6 +1234,20 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    painBridges: [
+      {
+        userSays: { en: '“P-plate rules bar me from checking mobile maps while moving in traffic.”', zh: '“在悉尼挂着红/绿 P 牌开车，路途中哪怕瞥手机选车位都算违规。”' },
+        response: { en: 'Phone handles pre-drive comparison & sign decoding; passenger iPad and glanceable CarPlay carry active routing.', zh: '手机专注出发前比价和路牌翻译，一旦出发便交棒高对比度 CarPlay 导航与副驾大屏选位。' },
+      },
+      {
+        userSays: { en: '“Stretching phone tabs sideways onto my car-mounted iPad wastes the screen.”', zh: '“只是把手机竖版等比撑大挂车里，底下栏又宽又丑，还得不停上下滑。”' },
+        response: { en: 'Engineered a persistent left navigation rail with split map-and-bay booking inside 1194×834 Landscape iPad.', zh: '按车载横屏人体工学彻底改为左侧固定导航栏 + 右侧地图/车位并列分栏视图。' },
+      },
+      {
+        userSays: { en: '“What if I accidentally tap ‘End Parking’ before picking up my ticket?”', zh: '“停车计费界面要是手滑误点一下提前结束计时，会不会直接算我违停或白付钱？”' },
+        response: { en: 'Replaced single-tap buttons with a deliberate Slide-to-End bar paired with a live rising liquid timer ring.', zh: '用“右滑确认结束（Slide-to-End）”替代单点按钮，并加入直观的液位倒计时环防误操作。' },
+      },
+    ],
     features: [
       {
         title: { en: 'Mobile Hub & Road-Sign Decoder', zh: '手机端停车场检索与澳洲路牌解码' },
@@ -585,6 +1271,51 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    decisions: [
+      {
+        title: { en: 'Bespoke Landscape iPad Architecture vs. Simple Scaling', zh: '重新构建横屏 iPad 系统而非简单拉伸' },
+        detail: {
+          en: 'Redesigned multi-pane horizontal layouts matching dashboard mount ergonomics instead of stretching portrait phone sheets.',
+          zh: '拒绝走捷径拉大手机框，围绕车载横屏右手够触舒适区重写多栏布局。',
+        },
+        tradeoff: {
+          en: 'Required synchronizing separate tablet design tokens during fast team iterations.',
+          zh: '增加跨设备协同维护组件的时间成本，但使平板端真正像为车内环境而生的硬件助手。',
+        },
+      },
+      {
+        title: { en: 'Slide-to-End Safeguard for Active Sessions', zh: '行进与计费中采用防误触滑动结束机制' },
+        detail: {
+          en: 'Prevents pocket or bumpy-road stray taps from prematurely terminating paid bays or triggering fines.',
+          zh: '在正在进行计费界面，将高风险结束指令改为横向滑动手势。',
+        },
+        tradeoff: {
+          en: 'Takes ~1 second longer than tapping a button, a worthwhile tax against stressful premature cancellations.',
+          zh: '退出计时比普通点击慢一秒，却能大幅免除误操作导致超时罚单的后顾之忧。',
+        },
+      },
+      {
+        title: { en: 'Anonymous Neutral Greetings Over Personalized Names', zh: '去除无谓的开屏“Welcome Back, Jack”称呼' },
+        detail: {
+          en: 'Expert evaluation showed unsolicited first-name greetings triggered unease in public car-park apps; replaced with calm vehicle selection.',
+          zh: '首点击与专家评审指出开屏强叫名字让人感到被跟踪，随后更换为清爽中性的用户/车辆卡片。',
+        },
+        tradeoff: {
+          en: 'Feels slightly less conversational on splash screens to signal clean privacy boundaries.',
+          zh: '少了点寒暄感，换取更踏实的工具型隐私安全感。',
+        },
+      },
+    ],
+    reflection: {
+      takeaway: {
+        en: 'Taking ownership of the Landscape iPad pillar in a multi-device squad showed me how legal regulations and cockpit mount angles become creative catalysts rather than dry constraints.',
+        zh: '在三人跨端小组里主导横屏 iPad 端架构让我切实体会：交规限制（L/P 禁手机）与车载支架视野角度从来不是设计的枷锁，而是帮你划分端与端责任边界的最好线索。',
+      },
+      differently: {
+        en: 'Next time I would prototype voice confirmation between phone and CarPlay handoffs and evaluate glare contrast under real midday dashboard lighting.',
+        zh: '如果进一步打磨，我会验证手机预选同步至 CarPlay 时的无屏幕语音确认闭环，并在真实午间车内反光条件下测试界面配色与字体穿透度。',
+      },
+    },
     showcase: [
       {
         src: '/images/projects/parkio/screen-welcome.webp',
@@ -715,397 +1446,6 @@ export const PROJECTS: CaseStudy[] = [
     ],
   },
   {
-    slug: 'moonphase',
-    order: '04',
-    featured: true,
-    filterGroup: 'experience',
-    title: {
-      en: 'MoonPhase (LUNE) — Trauma-Informed Co-Design for PMDD',
-      zh: 'MoonPhase (LUNE) — 经前烦躁障碍协同关怀共创设计',
-    },
-    shortTitle: 'MoonPhase',
-    tagline: {
-      en: 'Re-iterating from emotional metaphors and ethical boundaries into an empathetic, non-surveillant v2.0 concept.',
-      zh: '从真实隐喻手绘与伦理反思出发，迭代为兼具自我调适、共助社区与自主边界的 MoonPhase 2.0 方案。',
-    },
-    category: {
-      en: 'Participatory Co-Design · Health & Care',
-      zh: '参与式共创 · 情绪关怀设计',
-    },
-    year: '2025',
-    heroImage: '/images/projects/moonphase/cover-art.webp',
-    heroAlt: 'Poetic cool-toned watercolor artwork of lunar crescent phases over serene porcelain horizons',
-    role: {
-      en: 'Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
-      zh: '工作坊主引导师（Facilitator A）与伦理方案迭代',
-    },
-    timeline: 'Mar – Jun 2025',
-    deliverables: {
-      en: 'Campus Pop-Up Probe, 2 Co-Design Workshops, MoonPhase v2.0 Ethical Iteration',
-      zh: '校园快闪调研、两轮共创工坊、MoonPhase 2.0 伦理重构设计',
-    },
-    tools: ['Metaphor Drawing', 'Ethical Cards ("The Siren")', 'Reflective Analysis', 'UI Iteration'],
-    problem: {
-      en: 'Premenstrual Dysphoric Disorder (PMDD) causes sudden depressive dips and relational isolation, yet conventional cycle apps feel clinical, judgmental, or overly intrusive. Even our own early v1 ideas risked gamified sharing pressure and passive monitoring until ethical card reflections sparked a deep v2.0 redesign.',
-      zh: '经前烦躁障碍（PMDD）带来骤降的情绪低谷与人际疏离，但市面周期应用往往冰冷病理化或伴随侵入感；甚至我们初版共创方案也曾包含积分分享与高频提醒，经过深度伦理审视才彻底演化至 2.0 版本。',
-    },
-    metrics: [
-      { value: '25 Visitors', label: { en: 'Campus Pop-Up Wall (20 Notes · 10 Interviews)', zh: '校园快闪墙（20 条便签·8 幅画·10 次访谈）' } },
-      { value: '2 Workshops', label: { en: '7 Co-Designers (Lived PMDD & Caregivers)', zh: '两场共创工坊（患者与亲友照护者）' } },
-      { value: 'v2.0 Ethics', label: { en: 'AI Healthy Boundaries & Anti-Stigma Defaults', zh: '建立 AI 倾诉健康边界与去标签个性化设置' } },
-    ],
-    insights: [
-      {
-        title: { en: 'AI Should Bridge Human Connection, Not Replace It', zh: 'AI 是陪伴的过渡桥，而非取代现实连结' },
-        detail: {
-          en: 'Triggered by "The Siren" ethics card, v2.0 added gentle chatbot limit prompts ("You talk a lot with Chatbot today... maybe ask a friend to talk?") and daily small connection tasks.',
-          zh: '受“The Siren”伦理卡启发，2.0 新增 AI 过量依赖温和提醒（引导回归现实朋友倾诉），并搭配轻量“今日现实连结”微任务。',
-        },
-      },
-      {
-        title: { en: 'Anonymous Community Without Forced Labels', zh: '不贴标签、零炫耀压力的匿名共鸣社区' },
-        detail: {
-          en: 'Co-designers hated public sharing points that threatened stigma; Community v2.0 centers quiet anonymous storytelling and practical coping ideas ("How I Flow").',
-          zh: '取消用“外部分享赚积分徽章”的社交绑架设计，聚焦匿名树洞共鸣与实用日常调适方法交流。',
-        },
-      },
-      {
-        title: { en: 'Full Agency Over Language, Pronouns & Gentle Modes', zh: '将称呼、偏好与低刺激退出权交还本人' },
-        detail: {
-          en: 'Replaced biased gender defaults and medical "patient" wording with customizable user pronouns, voice tone selectors, and opt-in Low Energy sleep calm.',
-          zh: '在 Personalization Settings 中全面开放姓名/代词/关怀方式自选，并配套深夜低耗能无压力模式。',
-        },
-      },
-    ],
-    artisticVoices: [
-      {
-        quote: {
-          en: '“On the surface, the rabbit looks like it’s smiling—but its ears are being pulled tight in pain, pretending it’s fine.”',
-          zh: '“表面上看，这只兔子似乎在微笑——但其实它的耳朵正被紧紧拽着，痛苦却只能坐着假装没事。”',
-        },
-        context: {
-          en: 'Workshop 1 Metaphor · Masking inner distress behind polite social expectations',
-          zh: '工作坊 1 情绪隐喻画 · 戴着微笑面具承受激素与外界期待的双重拉扯',
-        },
-        img: '/images/projects/moonphase/metaphor-rabbit.webp',
-      },
-      {
-        quote: {
-          en: '“If I understand when my mood usually dips, I won’t be caught off guard by sudden plunges.”',
-          zh: '“如果能提前知道情绪低谷大概什么时候来临，我至少不会在坠落时那么措手不及。”',
-        },
-        context: {
-          en: 'Workshop Metaphor · Unstoppable emotional roller coaster leading to pattern awareness',
-          zh: '工作坊情绪隐喻画 · 像刹车失灵的过山车，催生温柔的周期预警日历',
-        },
-        img: '/images/projects/moonphase/metaphor-rollercoaster.webp',
-      },
-      {
-        quote: {
-          en: '“I don’t want to be labeled—being treated differently is itself a form of bias for those with PMDD.”',
-          zh: '“我不想被贴上特殊标签——有时看似特殊的照料，本身就是一种带着距离感的偏见。”',
-        },
-        context: {
-          en: 'Workshop Metaphor · Hedgehog curled inside a maze, afraid of hurting loved ones',
-          zh: '工作坊情绪隐喻画 · 躲在迷宫里的刺猬：竖起尖刺其实只因害怕伤害亲近之人',
-        },
-        img: '/images/projects/moonphase/metaphor-hedgehog.webp',
-      },
-    ],
-    features: [
-      {
-        title: { en: 'Community v2.0 & "How I Flow"', zh: 'Community v2.0 共助社区与经验卡片' },
-        detail: {
-          en: 'Curates practical lived strategies (diet, light movement, quiet hobbies) alongside anonymous peer stories ("First time sharing my story here—it feels comforting knowing others get it").',
-          zh: '支持按心情与标签筛选同路人的温和建议与匿名心声，彻底取消外部分享打卡积分压迫。',
-        },
-      },
-      {
-        title: { en: 'Chatbot Boundary Prompts & Daily Connection', zh: 'AI 过量对话提示与“今日连结微任务”' },
-        detail: {
-          en: 'Encourages gentle emotional venting while nudging users toward healthy offline rest and low-pressure human connection ("Say hello to a trusted friend or neighbor").',
-          zh: '允许用户零负担倾诉，同时在连续依赖对话时温柔提示休息，并推荐轻松可控的现实微型连结任务。',
-        },
-      },
-      {
-        title: { en: 'Inclusive Personalization & Low-Energy Exit', zh: '去刻板印象个性化设置与低能耗开关' },
-        detail: {
-          en: 'Rebuilt personalization settings letting users choose gender identity, preferred nickname, trigger warnings, and calming low-energy night modes.',
-          zh: '由内而外消除单一女性刻板设定与病理标签，允许随时切换极简低耗能安抚视图。',
-        },
-      },
-    ],
-    showcase: [
-      {
-        src: '/images/projects/moonphase/v2-personalization.webp',
-        caption: {
-          en: 'Personalization v2.0 — Inclusive pronoun/preference controls without clinical or pink stereotypes',
-          zh: '个性化设置 v2.0 — 开放代词、称呼与关怀方式自主设定，告别刻板视觉预设',
-        },
-      },
-      {
-        src: '/images/projects/moonphase/v2-connection-task.webp',
-        caption: {
-          en: 'Today’s Connection Task — Low-pressure offline human touchpoints replacing isolated overuse',
-          zh: '今日现实连结微任务 — 以轻柔无压力的微互动帮助用户温和走回现实支持圈',
-        },
-      },
-      {
-        src: '/images/projects/moonphase/v2-community.webp',
-        caption: {
-          en: 'Community v2.0 — Anonymous "Resonant Voices" safe space free of public stigma',
-          zh: '匿名共鸣社区 v2.0 — 倾听真实同路人心声的安全角落',
-        },
-      },
-      {
-        src: '/images/projects/moonphase/v2-feed.webp',
-        caption: {
-          en: 'Community Feed — Topic discovery across mindfulness, shared experiences & practical self-care',
-          zh: '社区信息流 — 围绕正念疏导、日常调适与同伴经验共享',
-        },
-      },
-      {
-        src: '/images/projects/moonphase/v2-ai-boundary.webp',
-        caption: {
-          en: 'Ethical AI Guardrail — Gentle reminder when chatbot turns replace real-world balance',
-          zh: 'AI 健康边界提示 — 察觉用户过度依赖聊天机器人时，温柔提醒回归现实透气与沟通',
-        },
-      },
-    ],
-    processTitle: {
-      en: 'PMDD Journey Mapping & Ethical Re-Iteration Archive',
-      zh: 'PMDD 情绪旅程图与“The Siren”伦理重构全过程',
-    },
-    processIntro: {
-      en: 'Translating tarot/ethics cards ("The Siren" & "The Forgotten") into concrete safeguards across MoonPhase v1 to v2.0.',
-      zh: '依据伦理检视卡片（"The Siren" 警惕产品过量黏性、"The Forgotten" 检视被排斥边缘群体），从初版重塑至 2.0。',
-    },
-    iterations: [
-      {
-        label: { en: '01 · Gamified Sharing Badges → Quiet Anonymous Solidarity', zh: '01 · 移除“转发集赞赢徽章”，重塑无压力社区' },
-        problem: {
-          en: 'v1 prototypes incentivized users to share posts onto external social media for bonus badges—risking outing and privacy stress.',
-          zh: '早期概念通过对外平台转发帖子奖励徽章点数，反而增加 PMDD 群体被公开误解的心理风险。',
-        },
-        solution: {
-          en: 'Removed all external sharing rewards in v2.0, shifting focus to anonymous empathy ("Resonant Voices") and pressure-free daily connection prompts.',
-          zh: '2.0 彻底剔除外部分享奖励机制，改为低门槛匿名共鸣墙与线下微小连结引导。',
-        },
-      },
-      {
-        label: { en: '02 · Unbounded AI Chat → Ethical Disconnect Nudges', zh: '02 · 从无上限 AI 陪聊进化到温柔自主退出机制' },
-        problem: {
-          en: '"The Siren" ethical audit revealed unlimited chatbot venting could accidentally trap lonely users inside emotional AI bubbles.',
-          zh: '通过伦理自查反思，无限度共情对话可能造成情感替代与社交退缩。',
-        },
-        solution: {
-          en: 'Designed empathetic gentle boundary cues ("Talk too much with Chatbot today?") alongside soft night calm and inclusive personalization.',
-          zh: '在 AI 对话内增设不生硬的中断提醒，引导有节制地停下屏幕转向真实关怀。',
-        },
-      },
-    ],
-    processGallery: [
-      {
-        src: '/images/projects/moonphase/v2-journey.webp',
-        caption: {
-          en: 'Emotional Phase Journey — Contrast between Awareness Day calm vs. High-Emotion low-energy paths',
-          zh: '双阶段使用旅程图 — 对比平稳认知日与高情绪波动期的低负荷引导差异',
-        },
-        span: 'tall',
-      },
-      {
-        src: '/images/projects/moonphase/v2-reiterate-1.webp',
-        caption: {
-          en: 'Ethical Re-Iteration Matrix (Part 1) — Mapping Personalization & Connection modifications',
-          zh: '伦理重构对比（上）— 个性化设置包容性重塑与现实连结任务拆解',
-        },
-        span: 'tall',
-      },
-      {
-        src: '/images/projects/moonphase/v2-reiterate-2.webp',
-        caption: {
-          en: 'Ethical Re-Iteration Matrix (Part 2) — Community v2.0 moderation and AI boundary guardrails',
-          zh: '伦理重构对比（下）— 社区去标签化规范与 AI 防沉迷安全护栏设计',
-        },
-        span: 'tall',
-      },
-    ],
-  },
-  {
-    slug: 'fitrealm',
-    order: '05',
-    featured: false,
-    filterGroup: 'mobile',
-    title: {
-      en: 'FitRealm — Privacy-Aware AR Virtual Try-On App',
-      zh: 'FitRealm — 兼顾隐私授权的 AR 虚拟试衣应用',
-    },
-    shortTitle: 'FitRealm',
-    tagline: {
-      en: 'Solving surprise-camera distrust and buried model management with a cool WCAG AAA redesign.',
-      zh: '用前置相机授权弹窗、清晰身形模型库与冷调 WCAG AAA 视觉规范重构虚拟试衣体验。',
-    },
-    category: {
-      en: 'AR Fashion · Solo UI Redesign',
-      zh: 'AR 试衣 · 个人 UI 重构',
-    },
-    year: '2024–2026',
-    heroImage: '/images/projects/fitrealm/mockup-home.webp',
-    heroAlt: 'FitRealm smartphone mockup showcasing minimalist cool-toned e-commerce storefront and AR entry',
-    role: {
-      en: 'Solo Product Designer & Researcher',
-      zh: '独立产品设计师与调研',
-    },
-    timeline: '2024 + 2026 Portfolio Polish',
-    deliverables: {
-      en: 'Survey Study (n=33), Usability Report (n=4), Auto-Layout Figma System',
-      zh: '33 人消费问卷、出声思考评估报告与重构版 Figma 组件原型',
-    },
-    tools: ['Figma Variables & Auto Layout', 'WCAG Checker', 'Survey (n=33)', 'Think-Aloud (n=4)'],
-    problem: {
-      en: 'Online apparel faces a 15.2% return rate—triple physical stores—primarily because 50% of returned garments do not fit and 42% look different from expectations. However, AR try-on tools fail users when they launch device cameras unexpectedly or hide saved body-model controls.',
-      zh: '线上购衣退货率高达 15.2%（线下实体店三倍），半数源于尺码不符。然而试衣应用若突兀打开摄像头或把“管理已上传模型”藏得过深，会让试穿中断。',
-    },
-    metrics: [
-      { value: '33 + 4', label: { en: 'Surveys & In-Depth User Interviews', zh: '33 份调研问卷与 4 位深度访谈' } },
-      { value: '71.9 SUS', label: { en: 'Usability Baseline Pinpointing 50% Bottleneck', zh: 'SUS 基线精准定位 50% 路径卡点' } },
-      { value: 'WCAG AAA', label: { en: '60/30/10 Cool Periwinkle System (7.2–16.0)', zh: '通过高对比校验的 60/30/10 冷灰蓝系统' } },
-    ],
-    figmaUrl:
-      'https://www.figma.com/proto/bxX1Luwh3IeEjKxXVKCbrt?node-id=2-13&starting-point-node-id=2%3A13&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1',
-    figmaLabel: { en: 'Play Figma Prototype', zh: '体验 Figma 交互原型' },
-    insights: [
-      {
-        title: { en: 'Sudden Camera Launch Felt Intrusive (H1 & H5)', zh: '未预告开启相机引发即时隐私不安' },
-        detail: {
-          en: 'Both test participants and heuristic evaluators flagged direct live-camera entry as startling, requesting upfront consent and manual sliders.',
-          zh: '可用性测试和专家评审均指出，点击后直接拉起摄像头缺乏掌控感，用户希望先确认或手动填参数。',
-        },
-      },
-      {
-        title: { en: 'Manage Uploaded Models Dropped to 50% Success', zh: '管理既往身材模型任务成功率跌至 50%' },
-        detail: {
-          en: 'Creating a model reached 90% success, yet half of testers failed to locate saved body models hidden behind nested upload screens.',
-          zh: '创建新模型成功率为 90%，但“查找并切换旧模型”因入口隐藏太深导致一半人失败（5 次操作失误）。',
-        },
-      },
-      {
-        title: { en: 'Bright Warm Accents Clashed with Garments', zh: '高饱和暖色界面干扰服饰真实观感' },
-        detail: {
-          en: 'Swapping warm orange buttons for a calm 60/30/10 cool slate-periwinkle hierarchy preserved apparel color accuracy and passed WCAG AAA.',
-          zh: '采用浅雾紫灰与藏蓝 60/30/10 克制比例，既避免界面色彩抢夺衣物焦点，又达到 AAA 级可读标准。',
-        },
-      },
-    ],
-    features: [
-      {
-        title: { en: 'Upfront Camera Consent & Parametric Body Controls', zh: '前置知情弹窗与无相机身材自定义' },
-        detail: {
-          en: 'Inserts a "Hold on there!" privacy explainer before camera use alongside editable height, weight, skin tone, and labeled 5-silhouette controls.',
-          zh: '进入 AR 前先阐明本地网格加密处理，并支持无摄像头手动调节身高、肤色及带文字注释的体型选择。',
-        },
-      },
-      {
-        title: { en: 'Side-by-Side Upload Guide + Dedicated Model Manager', zh: '正误拍照对比示范与独立模型管理卡' },
-        detail: {
-          en: 'Prevents blurry scans with clear "Good vs. Wrong" posture illustrations while promoting Saved Models to a prominent selection step.',
-          zh: '上传前提供清晰的正反例姿态参考降低识别误差，并将已存模型提升至显眼的一级卡片。',
-        },
-      },
-      {
-        title: { en: 'Try-On History vs. Favourites with Undo Recovery', zh: '区分“试穿记录/收藏夹”与误删撤回提示' },
-        detail: {
-          en: 'Eliminates icon ambiguity between "unlike" hearts and permanent trash delete icons with tabbed views and explicit feedback banners.',
-          zh: '解耦取消点赞与彻底删除两个混用按钮，为移除操作增加明确 Loading 与撤回恢复机制。',
-        },
-      },
-    ],
-    showcase: [
-      {
-        src: '/images/projects/fitrealm/mockup-home.webp',
-        caption: {
-          en: 'Storefront Mockup — Restrained cool slate-periwinkle palette spotlighting clothing items',
-          zh: '重构商城首页效果 — 以高留白冷色调衬托服装饰物视觉',
-        },
-      },
-      {
-        src: '/images/projects/fitrealm/mockup-upload.webp',
-        caption: {
-          en: 'Model Creation Screen — Explicit Good vs. Wrong photo guidance minimizing scan failures',
-          zh: '建模上传界面 — 正误示范并列呈现，从源头减少拍摄失误',
-        },
-      },
-    ],
-    processTitle: {
-      en: 'Early Sketches, WCAG Palette & Heuristic Testing',
-      zh: '早期草图、WCAG AAA 配色体系与启发式测试迭代',
-    },
-    processIntro: {
-      en: 'From initial body-customization wireframes and quantitative task benchmarks to contrast-checked privacy improvements.',
-      zh: '记录问卷洞察、任务成功率图表定位与针对试穿弹窗/模型入口的系统迭代。',
-    },
-    iterations: [
-      {
-        label: { en: '01 · Sudden Camera → Upfront Consent Modal & Search Clarity', zh: '01 · 由突兀拉起摄像头改版为前置授权引导' },
-        problem: {
-          en: 'Direct camera entry startled testers, while search pills and heart-unlike icons caused confusion.',
-          zh: '原有首版缺少权限预告、首页检索与收藏态反馈模糊。',
-        },
-        solution: {
-          en: 'Added explicit camera consent gates, unified typography scale (Inter), and responsive interaction states.',
-          zh: '增加醒目前置隐私声明、统一字体阶梯与清晰选中微状态。',
-        },
-        beforeImg: '/images/projects/fitrealm/iter-privacy-ar.webp',
-        afterImg: '/images/projects/fitrealm/iter-home.webp',
-      },
-      {
-        label: { en: '02 · 50% Manage-Model Drop → Labeled Silhouettes & Manager Hub', zh: '02 · 解决 50% 失败率的模型入口与体型标注重构' },
-        problem: {
-          en: 'Task 2 (Manage Model) scored 50% success due to deep nesting and unlabeled body-shape graphics.',
-          zh: 'Task 2 成功率显著低于其余流程（90%–95%），且身形剪影缺文字标签。',
-        },
-        solution: {
-          en: 'Surfaced Saved Models directly and paired every body silhouette icon with clear labels and editable pills.',
-          zh: '上提既往模型列表，并为五类身形图标补齐易懂文字说明。',
-        },
-        beforeImg: '/images/projects/fitrealm/task-success-chart.webp',
-        afterImg: '/images/projects/fitrealm/iter-body-shape.webp',
-      },
-    ],
-    processGallery: [
-      {
-        src: '/images/projects/fitrealm/sketches-lofi.webp',
-        caption: {
-          en: 'Early Paper Sketches — Exploring custom AI body sliders and favourites flows',
-          zh: '早期手绘线框 — 构思体型参数滑动条与试穿对比流程',
-        },
-        span: 'wide',
-      },
-      {
-        src: '/images/projects/fitrealm/wcag-golden-ratio.webp',
-        caption: {
-          en: '60/30/10 Color Specification — Validated WCAG AAA contrast ratios (7.19 / 7.21 / 16.02)',
-          zh: '色彩比例与可读性校验 — 经 WCAG AAA 测试的冷色调参数方案',
-        },
-        span: 'wide',
-      },
-      {
-        src: '/images/projects/fitrealm/task-success-chart.webp',
-        caption: {
-          en: 'Task Completion Benchmark — Empirical chart diagnosing the 50% Manage Model dip',
-          zh: '各任务成功率统计图 — 定量定位 Task 2 寻路痛点',
-        },
-      },
-      {
-        src: '/images/projects/fitrealm/iter-body-shape.webp',
-        caption: {
-          en: 'Body Studio Iteration — Adding explicit labels under five silhouette states',
-          zh: '身材选择迭代 — 为抽象体型剪影增加清晰标签与参数输入框',
-        },
-      },
-    ],
-  },
-  {
     slug: 'campus-fire-vr',
     order: '06',
     featured: false,
@@ -1145,6 +1485,14 @@ export const PROJECTS: CaseStudy[] = [
       { value: '54.1%', label: { en: 'Lacked Skill Judging Fire Size & Origin', zh: '过半受访者难以准确判断火势与方位' } },
       { value: 'Demo.exe', label: { en: 'Playable Windows + SteamVR Build Included', zh: '提供完整 Windows + SteamVR 原型安装包' } },
     ],
+    hmw: {
+      en: 'How might we replace passive campus fire slideshows with structured Unity VR practice—teaching tool use calmly before challenging students under realistic smoke urgency?',
+      zh: '我们如何用兼顾节奏分层的 Unity VR 实训替代枯燥消防展板——先无压力练熟器材与路线判断，再在逼真的烟雾倒计时里练就真实求生抉择力？',
+    },
+    approach: {
+      en: 'Surveyed 37 university students uncovering a sharp “confidence vs. competence” gap (91.9% requested practical training despite reading standard handbooks), ran A/B testing on emergency option tags, and compiled a standalone Windows Unity + SteamVR executable resolving live avatar collider bugs.',
+      zh: '针对 37 名大学生的问卷揭露了惊人的“懂条文却不会判断火势/逃生路线”反差（91.9% 期盼实战体验）。随后结合选择题微标注 A/B 对比实验，在 Unity + SteamVR 中亲手调通物理粒子与碰撞体防穿墙，编译输出了完整可运行桌面端安装包。',
+    },
     downloadUrl: 'https://github.com/Miaouo/miaouo.github.io/releases/download/v1.0-vr-demo/Campus-Fire-VR-Windows-Demo.zip',
     downloadLabel: { en: 'Download Playable Windows Build (.zip)', zh: '下载 Windows 可运行版本 (.zip)' },
     downloadNote: {
@@ -1174,6 +1522,20 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    painBridges: [
+      {
+        userSays: { en: '“Tossing me straight into thick timed smoke before teaching extinguishers made me fail blindly.”', zh: '“开局连灭火器在哪边、该不该俯身都还没摸清就被丢进倒计时火场，全凭蒙猜。”' },
+        response: { en: 'Separated an untimed Study Model (video, diagrams, interactive quiz) ahead of the 4 timed rescue stages.', zh: '剥离出无倒计时 Study Model（视频、图解与器材小测），练好基础后再进入限时实战关。' },
+      },
+      {
+        userSays: { en: '“Text choices feel too vague when flames spread every ten seconds.”', zh: '“火场十万火急，选项只写字不带任何方位或耗时代价提醒，读起来像纯粹考试选择题。”' },
+        response: { en: 'Added crisp time-cost and location cues (“-10s”, “near stairs (-5s)”) verified in A/B study.', zh: '通过 A/B 测验验证“（-10秒）/ 楼梯方向”微提示能保留紧张抉择同时大幅加速判定。' },
+      },
+      {
+        userSays: { en: '“Walking fast pushed me right through classroom walls without triggering warnings.”', zh: '“在教室里一急跑快起来直接穿墙了，结果警报区触发直接没弹出来。”' },
+        response: { en: 'Re-tuned Unity avatar collider boxes and capped locomotion velocity in A2 builds.', zh: '在 Unity 实机编译阶段重构人物碰撞包围盒并限制最高行进速率，彻底消除穿墙跳触发 Bug。' },
+      },
+    ],
     features: [
       {
         title: { en: 'Study Model (Video · Picture · Interactive Quiz)', zh: 'Study Model · 视频、图解与器材交互测验' },
@@ -1197,6 +1559,51 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
     ],
+    decisions: [
+      {
+        title: { en: 'Split Study Model From Timed Rescue Scenarios', zh: '拆分为零压力前序学习区 + 四大限时实战关' },
+        detail: {
+          en: 'Lets newcomers learn extinguisher handling and campus exit logic calmly before facing library, lab, classroom, and dorm fires.',
+          zh: '先通过非计时学习掌握基础与最佳路线地图，再进入图书馆、实验室等真实四关场景实战。',
+        },
+        tradeoff: {
+          en: 'Adds a preparatory stage before action gameplay, sharply cutting panic-driven trial failures.',
+          zh: '拉长了进入刺激火场前的上手前序，换来显著更高的逃生原则掌握率。',
+        },
+      },
+      {
+        title: { en: 'Spatial & Time-Cost Hint Tags on Choices', zh: '逃生选项附加轻量耗时与位置注解' },
+        detail: {
+          en: 'Short markers like “-5s · East Stairs” train directional judgment under time pressure without spoiling answers.',
+          zh: '如“-5秒 · 靠东侧步梯”之类简洁提示帮助训练时间成本概念而不直接剧透答案。',
+        },
+        tradeoff: {
+          en: 'Offers slightly more scaffolding than completely raw emergency scenarios for pedagogical clarity.',
+          zh: '比完全无提示的盲测难度稍柔和，更符合教学实训定位。',
+        },
+      },
+      {
+        title: { en: 'Pre-Run Comfort, Brightness & Trigger Notice', zh: '开场增设烟火敏感预警与护眼亮度调节' },
+        detail: {
+          en: 'Protects photosensitive or motion-sensitive students inside stereoscopic headsets prior to particle-heavy smoke scenes.',
+          zh: '考虑到部分同学对闪烁强光、浓烟及 VR 眩晕敏感，提供开屏提示与亮度调节入口。',
+        },
+        tradeoff: {
+          en: 'Adds quick setup friction while prioritizing VR safety and accessibility.',
+          zh: '多出一步设置选项，全面守住 VR 交互眩晕舒适底线。',
+        },
+      },
+    ],
+    reflection: {
+      takeaway: {
+        en: 'Compiling a real Unity + SteamVR executable showed me how tightly UX storytelling ties to engine physics: fixing collider clipping wasn’t just engineering polish—it kept our emergency narrative working reliably.',
+        zh: '独立在 Unity 中完成可下载运行的 Demo.exe 让我切身感受到：交互体验与底层引擎物理密不可分——调试碰撞盒防穿墙不仅是修技术 Bug，更决定了危急时刻反馈能否如期触发。',
+      },
+      differently: {
+        en: 'Moving forward, I would layer 3D spatial audio evacuation beacons through dense smoke and pair SteamVR runs with lightweight automated choice-latency telemetry.',
+        zh: '如果继续迭代，我会引入模拟真实浓烟零能见度下的 3D 空间语音疏散信标引导，并在本地加入每个抉择节点的耗时统计以便教学复盘。',
+      },
+    },
     showcase: [],
     processTitle: {
       en: 'System Architecture & Technical Build Notes',
@@ -1240,7 +1647,7 @@ export const PROJECTS: CaseStudy[] = [
         span: 'wide',
       },
     ],
-  },
+  }
 ];
 
 export function getProjectBySlug(slug: string): CaseStudy | undefined {

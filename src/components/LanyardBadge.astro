@@ -1,0 +1,186 @@
+---
+import Bi from './Bi.astro';
+---
+
+<div class="relative flex flex-col items-center select-none">
+  <!-- Swinging Lanyard Assembly anchored at top center -->
+  <div class="lanyard-rig flex flex-col items-center">
+    <!-- Woven Cobalt Lanyard Strap -->
+    <div class="relative flex h-14 w-8 flex-col items-center justify-center overflow-hidden rounded-b-sm bg-gradient-to-b from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] shadow-md sm:h-16 sm:w-9">
+      <div class="pointer-events-none absolute inset-y-0 left-1 w-px bg-white/15"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-1 w-px bg-white/15"></div>
+      <span class="font-mono text-[8px] font-semibold tracking-[0.22em] text-blue-100/90 [writing-mode:vertical-rl]">
+        MIA·UX
+      </span>
+    </div>
+
+    <!-- Brushed Silver Metallic Clasp + Clip -->
+    <div class="relative z-20 -mt-1 flex flex-col items-center">
+      <div class="h-3 w-5 rounded-sm border border-slate-400/70 bg-gradient-to-b from-slate-100 via-slate-300 to-slate-400 shadow-xs"></div>
+      <div class="-mt-0.5 h-3.5 w-7 rounded-b-md border border-slate-400/80 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 shadow-sm"></div>
+    </div>
+
+    <!-- 3D Perspective Container -->
+    <div class="badge-scene -mt-1.5" data-badge-tilt>
+      <div
+        id="lanyard-badge-card"
+        role="button"
+        tabindex="0"
+        aria-label="Flip Mia Designer ID Badge"
+        class="badge-card-3d relative w-[274px] cursor-pointer sm:w-[296px]"
+      >
+        <!-- FRONT FACE: Official Designer Pass -->
+        <div class="badge-face relative overflow-hidden rounded-[24px] border border-[#BFD4F2] bg-white/95 p-4 pt-3.5 shadow-2xl shadow-blue-950/12">
+          <!-- Die-cut Lanyard Slot Hole -->
+          <div class="mx-auto mb-3 h-2 w-11 rounded-full border border-[#CBD5E1] bg-[#F1F5F9] shadow-inner"></div>
+
+          <!-- Top Pass Header -->
+          <div class="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+            <span class="inline-flex items-center gap-1.5 text-[#1D4ED8]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]"></span>
+              <span>DESIGNER PASS</span>
+            </span>
+            <span>SYD · 25/26</span>
+          </div>
+
+          <!-- Clean Framed Editorial Portrait -->
+          <div class="mt-2.5 overflow-hidden rounded-2xl border border-[#DCE5F0] bg-[#EDF3F9]">
+            <img
+              src="/images/mia-portrait.webp"
+              alt="Mia Wang portrait"
+              loading="eager"
+              class="aspect-[4/4.6] w-full object-cover object-top"
+            />
+          </div>
+
+          <!-- Identity Block -->
+          <div class="mt-3.5">
+            <p class="font-display text-lg font-bold tracking-tight text-[#0F172A]">
+              <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 · Mia" />
+            </p>
+            <p class="mt-0.5 font-mono text-[11px] font-medium text-[#0284C7]">
+              <Bi en="Interaction & Product Designer" zh="交互与产品设计师" />
+            </p>
+          </div>
+
+          <!-- Bottom Credential Bar + Minimalist Barcode -->
+          <div class="mt-3.5 flex items-center justify-between border-t border-[#EDF3F9] pt-2.5">
+            <div class="font-mono text-[9px] uppercase tracking-wider text-[#64748B]">
+              <p>USYD · B.DES IXD</p>
+              <p class="mt-0.5 text-[#1D4ED8]">
+                <Bi en="Click to flip ↻" zh="点击翻转背面 ↻" />
+              </p>
+            </div>
+            <!-- Decorative Minimalist Barcode SVG -->
+            <svg class="h-6 w-14 text-[#0F172A]/80" viewBox="0 0 64 24" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="2" width="2" height="20" />
+              <rect x="4" y="2" width="1" height="20" />
+              <rect x="7" y="2" width="3" height="20" />
+              <rect x="12" y="2" width="1" height="20" />
+              <rect x="15" y="2" width="2" height="20" />
+              <rect x="19" y="2" width="4" height="20" />
+              <rect x="25" y="2" width="1" height="20" />
+              <rect x="28" y="2" width="2" height="20" />
+              <rect x="32" y="2" width="1" height="20" />
+              <rect x="35" y="2" width="3" height="20" />
+              <rect x="40" y="2" width="2" height="20" />
+              <rect x="44" y="2" width="1" height="20" />
+              <rect x="47" y="2" width="3" height="20" />
+              <rect x="52" y="2" width="1" height="20" />
+              <rect x="55" y="2" width="2" height="20" />
+              <rect x="59" y="2" width="3" height="20" />
+            </svg>
+          </div>
+
+          <!-- Subtle Diagonal Gloss Sheen -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-white/30"></div>
+        </div>
+
+        <!-- BACK FACE: Off-Duty Personal Side -->
+        <div class="badge-face badge-face-back relative overflow-hidden rounded-[24px] border border-[#BFD4F2] bg-[#F8FBFF] p-4 pt-3.5 shadow-2xl shadow-blue-950/12">
+          <!-- Die-cut Slot Hole -->
+          <div class="mx-auto mb-3 h-2 w-11 rounded-full border border-[#CBD5E1] bg-[#E2E8F0] shadow-inner"></div>
+
+          <div class="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+            <span class="text-[#1D4ED8]">
+              <Bi en="OFF DUTY · SYDNEY" zh="日常片段 · 悉尼" />
+            </span>
+            <span>02 / 02</span>
+          </div>
+
+          <div class="mt-2.5 overflow-hidden rounded-2xl border border-[#DCE5F0] bg-[#EDF3F9]">
+            <img
+              src="/images/mia-mountain.webp"
+              alt="Mia smiling in front of golden sunrise mountain"
+              loading="eager"
+              class="aspect-[4/4.6] w-full object-cover object-center"
+            />
+          </div>
+
+          <div class="mt-3.5">
+            <p class="font-display text-base font-bold text-[#0F172A]">
+              <Bi en="Curiosity & Brunch Hunter" zh="好奇心折腾派 · Brunch 雷达" />
+            </p>
+            <p class="mt-0.5 text-xs leading-relaxed text-[#64748B]">
+              <Bi
+                en="Making calm, comfortable software & exploring Sydney cafés."
+                zh="偏爱做让人觉得舒服的软件，闲着就在找好吃的 Brunch。"
+              />
+            </p>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between border-t border-[#DCE5F0] pt-2.5 font-mono text-[10px]">
+            <span class="text-[#64748B]">qw1ko.mua@gmail.com</span>
+            <span class="font-semibold text-[#1D4ED8]">
+              <Bi en="Flip back ↻" zh="翻回正面 ↻" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean External Flip Pill Trigger -->
+  <button
+    type="button"
+    data-badge-flip-btn
+    class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#334155] shadow-2xs transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+  >
+    <Bi en="Flip ID Badge ↻" zh="翻转工牌背面 ↻" />
+  </button>
+</div>
+
+<script>
+  const card = document.getElementById('lanyard-badge-card');
+  const flipBtn = document.querySelector('[data-badge-flip-btn]');
+  const tiltWrap = document.querySelector<HTMLElement>('[data-badge-tilt]');
+  const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  function toggleBadgeFlip() {
+    card?.classList.toggle('is-flipped');
+  }
+
+  card?.addEventListener('click', toggleBadgeFlip);
+  flipBtn?.addEventListener('click', toggleBadgeFlip);
+  card?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleBadgeFlip();
+    }
+  });
+
+  if (tiltWrap && allowMotion && finePointer) {
+    tiltWrap.addEventListener('pointermove', (e) => {
+      const rect = tiltWrap.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltWrap.style.transition = 'transform 120ms cubic-bezier(0.22, 1, 0.36, 1)';
+      tiltWrap.style.transform = `rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
+    });
+    tiltWrap.addEventListener('pointerleave', () => {
+      tiltWrap.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+      tiltWrap.style.transform = '';
+    });
+  }
+</script>
