@@ -21,7 +21,7 @@ export interface ProjectIteration {
 export interface GalleryItem {
   src: string;
   caption: BiText;
-  span?: 'wide' | 'normal' | 'tall';
+  span?: 'wide' | 'normal' | 'tall' | 'phone';
 }
 
 export interface ExhibitionInfo {
@@ -134,14 +134,14 @@ export const PROJECTS: CaseStudy[] = [
         zh: '悉尼大学建筑、设计与规划学院年度毕业生设计展入选作品',
       },
       description: {
-        en: 'Mumate is a financial planning app designed for single mothers during solo-parenting transition, featuring Budget Analysis, Reflection Report, and Goals with child profiles, bill reminders, and privacy-first support.',
-        zh: 'Mumate 在毕业展中完整呈现：围绕预算分析（Budget Analysis）、月度复盘报告（Reflection Report）、储蓄目标（Goals）与子女档案构建低压力体验，并突出隐私保护与情感关怀。',
+        en: 'MuMate is a financial planning app designed for single mothers during solo-parenting transition, featuring Budget Analysis, Reflection Report, and Goals with child profiles, bill reminders, and privacy-first support.',
+        zh: 'MuMate 在毕业展中完整呈现：围绕预算分析（Budget Analysis）、月度复盘报告（Reflection Report）、储蓄目标（Goals）与子女档案构建低压力体验，并突出隐私保护与情感关怀。',
       },
       team: 'Mabel Chi · Hellen Hu · Mia Wang · Kevin Huang · Daisy Ding',
       url: 'https://2025.adpgradshow.com/project/R_9wt5k53mtSbPIWx',
     },
     videoUrl: '/videos/mumate-promo.mp4',
-    videoPoster: '/images/projects/mumate/poster-3.webp',
+    videoPoster: '/images/projects/mumate/card-cover.webp',
     insights: [
       {
         title: { en: 'Time Poverty Demands Simplicity', zh: '时间匮乏要求极简结构' },
@@ -209,6 +209,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Home — Family budget overview, upcoming bill alert & child profiles',
           zh: '首页仪表盘 — 可用预算、待办账单与子女开支概览',
         },
+        span: 'phone',
       },
       {
         src: '/images/projects/mumate/screen-analysis.webp',
@@ -216,6 +217,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Budget Analysis — Dollar-anchored category breakdown',
           zh: '收支分析 — 基于具体金额的分类预算统计',
         },
+        span: 'phone',
       },
       {
         src: '/images/projects/mumate/screen-goal.webp',
@@ -223,6 +225,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Goals — Emergency buffer and children’s tuition progress tracking',
           zh: '储蓄目标 — 应急储蓄与子女学费进度追踪',
         },
+        span: 'phone',
       },
       {
         src: '/images/projects/mumate/screen-report.webp',
@@ -230,6 +233,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Reflection Report — Supportive monthly progress summary',
           zh: '月度复盘 — 温和正向的储蓄进度反馈总结',
         },
+        span: 'phone',
       },
       {
         src: '/images/projects/mumate/screen-why-bank-statement.webp',
@@ -237,6 +241,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Transparent Consent — "Why Bank Statement" onboarding explanation',
           zh: '透明引导 — 上传银行流水前的安全用途说明页',
         },
+        span: 'phone',
       },
       {
         src: '/images/projects/mumate/screen-privacy.webp',
@@ -244,6 +249,7 @@ export const PROJECTS: CaseStudy[] = [
           en: 'Privacy Controls — Direct user permissions inside Profile settings',
           zh: '隐私控制 — 个人中心内可自由调整的数据权限管理',
         },
+        span: 'phone',
       },
     ],
     processTitle: {

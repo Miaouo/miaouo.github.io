@@ -5,6 +5,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { PROJECTS } from '../data/projects';
 
 const featuredProjects = PROJECTS.filter((p) => p.featured);
+
+const craftItems = [
+  'Figma Variables & Auto Layout',
+  'Interaction & Product UX',
+  'D3.js & Chart.js',
+  'Multi-Device Systems',
+  'Participatory Co-Design',
+  'Think-Aloud Testing',
+  'Unity & SteamVR',
+  'Bilingual Craft (EN / 中文)',
+];
 ---
 
 <BaseLayout activeNav="home">
@@ -18,17 +29,29 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
 
     <div class="relative mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-16">
       <div class="max-w-3xl">
-        <!-- Live Sydney Clock & Role Pill -->
-        <div class="inline-flex items-center gap-2.5 rounded-full border border-[#BFD4F2] bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#1D4ED8] shadow-2xs backdrop-blur-xs">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-          </span>
-          <Bi en="Sydney" zh="悉尼" />
-          <span class="text-[#94A3B8]">·</span>
-          <span id="sydney-clock" class="tabular-nums text-[#0F172A]">--:--:--</span>
-          <span class="text-[#94A3B8]">·</span>
-          <Bi en="Interaction & Product Designer" zh="交互与产品设计师" />
+        <!-- Live Sydney Clock + Clickable Status Chip -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-[#BFD4F2] bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#1D4ED8] shadow-2xs backdrop-blur-xs">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <Bi en="Sydney" zh="悉尼" />
+            <span class="text-[#94A3B8]">·</span>
+            <span id="sydney-clock" class="tabular-nums text-[#0F172A]">--:--:--</span>
+            <span class="text-[#94A3B8]">·</span>
+            <Bi en="Interaction & Product Designer" zh="交互与产品设计师" />
+          </div>
+
+          <button
+            id="mood-chip"
+            type="button"
+            title="Click to cycle current focus"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-white/90 px-3 py-1.5 font-mono text-[11px] font-medium text-[#334155] shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:text-[#1D4ED8] active:scale-95"
+          >
+            <span id="mood-text-en" data-en>☕ Hunting Sydney Brunch</span>
+            <span id="mood-text-zh" data-zh>☕ 寻找悉尼好吃的 Brunch 中</span>
+          </button>
         </div>
 
         <h1
@@ -38,8 +61,8 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
           <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 · Mia Wang" />
         </h1>
 
-        <p class="mt-3.5 font-display text-2xl leading-snug font-medium text-[#0F172A] sm:text-3xl">
-          <Bi en="Designing clear, " zh="打造清晰、" /><span class="font-art text-[1.22em] font-normal text-[#1D4ED8]"><Bi en="human-centered" zh="有温度的" /></span><Bi en=" digital products." zh="数字产品与交互体验。" />
+        <p class="mt-3.5 text-balance font-display text-2xl leading-snug font-medium text-[#0F172A] sm:text-3xl">
+          <Bi en="Designing clear, " zh="打造清晰、" /><span class="font-art text-[1.2em] font-normal text-[#1D4ED8]"><Bi en="human-centered" zh="有温度的" /></span><Bi en=" digital products." zh="数字产品与交互体验。" />
         </p>
 
         <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
@@ -89,14 +112,26 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
           <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">03 · <Bi en="Research & Testing" zh="用户研究与可用性测试" /></p>
           <p class="mt-2 text-sm leading-relaxed text-[#334155]">
             <Bi
-              en="Validating decisions through think-aloud sessions, SUS benchmarking, and participatory co-design."
-              zh="以出声思考测试、SUS 可用性评估与参与式共创持续驱动方案精准迭代。"
+              en="Validating decisions through think-aloud sessions, UX benchmarking, and participatory co-design."
+              zh="以出声思考测试、启发式评审与参与式共创持续驱动方案精准迭代。"
             />
           </p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Subtle Infinite Craft Ticker Ribbon (pause on hover) -->
+  <div class="marquee-wrap overflow-hidden border-b border-[#DCE5F0]/80 bg-white/75 py-3.5" aria-hidden="true">
+    <div class="marquee-track flex items-center gap-4">
+      {[...craftItems, ...craftItems].map((item) => (
+        <span class="inline-flex items-center gap-3 whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0284C7]/60"></span>
+          <span>{item}</span>
+        </span>
+      ))}
+    </div>
+  </div>
 
   <!-- Selected Projects (Featured 4) -->
   <section id="selected-projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-12 sm:px-8">
@@ -130,7 +165,7 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
     </div>
   </section>
 
-  <!-- Interactive Contact Strip with Say Hi Micro-Interaction -->
+  <!-- Interactive Contact Strip with Burst Particle Say Hi -->
   <section class="mx-auto max-w-6xl px-5 pt-6 pb-4 sm:px-8">
     <div class="reveal-up relative flex flex-col gap-5 rounded-3xl border border-[#BFD4F2] bg-[#EDF3F9]/85 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
       <div>
@@ -155,16 +190,19 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
         >
           <Bi en="Copy Email" zh="复制邮箱" />
         </button>
-        <button
-          id="poke-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD4F2] bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-all hover:-translate-y-0.5 hover:bg-[#E8F1FC] active:scale-95"
-        >
-          <span>👋</span>
-          <Bi en="Say Hi" zh="戳我一下" />
-          <span id="poke-count" class="rounded-full bg-[#E8F1FC] px-1.5 py-0.5 text-[10px] text-[#1D4ED8]"></span>
-        </button>
-        <div id="poke-toast-slot" class="pointer-events-none absolute -top-9 right-0"></div>
+        <div class="relative inline-flex">
+          <button
+            id="poke-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD4F2] bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#1D4ED8] transition-all hover:-translate-y-0.5 hover:bg-[#E8F1FC] active:scale-95"
+          >
+            <span>👋</span>
+            <Bi en="Say Hi" zh="戳我一下" />
+            <span id="poke-count" class="rounded-full bg-[#E8F1FC] px-1.5 py-0.5 text-[10px] text-[#1D4ED8]"></span>
+          </button>
+          <div id="poke-particles" class="pointer-events-none absolute inset-0 overflow-visible"></div>
+        </div>
+        <div id="poke-toast-slot" class="pointer-events-none absolute -top-10 right-0"></div>
       </div>
     </div>
   </section>
@@ -191,7 +229,23 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 2. Kinetic scramble settle on load (EN heading text only to keep CJK clean)
+    // 1b. Clickable cycling mood/status chip
+    const moods = [
+      { en: '☕ Hunting Sydney Brunch', zh: '☕ 寻找悉尼好吃的 Brunch 中' },
+      { en: '🎨 Polishing Figma Flows', zh: '🎨 正在微调 Figma 交互原型' },
+      { en: '✨ Open to Product & UX Roles', zh: '✨ 欢迎产品与交互设计交流' },
+    ];
+    let moodIdx = 0;
+    const moodChip = document.getElementById('mood-chip');
+    const moodEn = document.getElementById('mood-text-en');
+    const moodZh = document.getElementById('mood-text-zh');
+    moodChip?.addEventListener('click', () => {
+      moodIdx = (moodIdx + 1) % moods.length;
+      if (moodEn) moodEn.textContent = moods[moodIdx].en;
+      if (moodZh) moodZh.textContent = moods[moodIdx].zh;
+    });
+
+    // 2. Kinetic scramble settle on load (EN heading text only)
     const h1 = document.querySelector('[data-scramble]');
     if (!reducedMotion && h1) {
       const enSpan = h1.querySelector('[data-en]') as HTMLElement | null;
@@ -300,10 +354,12 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
       });
     });
 
-    // 5. Playful Say Hi / Poke interaction
+    // 5. Playful Say Hi / Poke interaction with particle burst
     const pokeBtn = document.getElementById('poke-btn');
     const pokeCountEl = document.getElementById('poke-count');
     const pokeSlot = document.getElementById('poke-toast-slot');
+    const pokeParticles = document.getElementById('poke-particles');
+    const sparks = ['👋', '✨', '☕', '💙'];
     let waves = 0;
     try {
       waves = Number(localStorage.getItem('mia_waves') || '0') || 0;
@@ -316,6 +372,21 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
         localStorage.setItem('mia_waves', String(waves));
       } catch {}
       if (pokeCountEl) pokeCountEl.textContent = `×${waves}`;
+
+      if (pokeParticles && !reducedMotion) {
+        sparks.forEach((glyph, idx) => {
+          const p = document.createElement('span');
+          p.textContent = glyph;
+          const dx = (idx - 1.5) * 26;
+          const dy = -(34 + idx * 8);
+          p.className = 'animate-particle absolute left-1/2 top-0 text-sm';
+          p.style.setProperty('--dx', `${dx}px`);
+          p.style.setProperty('--dy', `${dy}px`);
+          pokeParticles.appendChild(p);
+          setTimeout(() => p.remove(), 950);
+        });
+      }
+
       if (pokeSlot) {
         const toast = document.createElement('span');
         const isZh = document.documentElement.dataset.lang === 'zh';

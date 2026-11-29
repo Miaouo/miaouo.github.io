@@ -7,22 +7,15 @@ const highlights = [
     period: '2023 – 2026',
     titleEn: 'The University of Sydney — Bachelor of Design (Interaction Design)',
     titleZh: '悉尼大学（The University of Sydney）· 交互设计学士',
-    detailEn: 'Spent three years moving from shy first-year Unity prototypes to running usability rooms and exhibiting capstone work.',
-    detailZh: '从大一笨拙调试第一行 Unity 代码，到自己组织用户测试、毕业展向陌生人讲完整个设计故事。',
+    detailEn: 'Interaction systems, usability research, and playful hands-on prototyping.',
+    detailZh: '专注交互设计、用户体验调研与动手实践。',
   },
   {
     period: '2025',
     titleEn: 'USyd ADP Graduate Exhibition ("New Ground") — MuMate',
     titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展 · MuMate',
-    detailEn: 'Showcased our solo-parenting finance app publicly at Carriageworks.',
-    detailZh: '和团队一起在 Carriageworks 把做了十三周的单亲妈妈理财原型正式摆到了公开展览现场。',
-  },
-  {
-    period: '2023 – 2025',
-    titleEn: 'Things I Make & Break',
-    titleZh: '动手做的杂七杂八项目',
-    detailEn: 'Mobile & iPad apps in Figma, D3.js sensor dashboards, participatory workshops, and way too many SillyTavern prompt presets.',
-    detailZh: 'Figma 多端原型、能实时跑数据的 D3.js 看板、带人聊天的共创工坊，还有半夜调教的无数 AI 提示词预设。',
+    detailEn: 'Featured solo-parenting financial transition app exhibited at Carriageworks.',
+    detailZh: '代表团队参展作品：面向单亲妈妈转型期的轻量化财务陪伴应用。',
   },
 ];
 
@@ -33,14 +26,13 @@ const skills = [
   'D3.js & Chart.js',
   'HTML / CSS / JS / Astro',
   'Unity & SteamVR',
-  'AI Prompt Tweaking',
   'Bilingual (EN / 中文)',
 ];
 ---
 
 <BaseLayout
   title="About Me — Mengjiao (Mia) Wang"
-  description="Who Mengjiao (Mia) Wang is outside polished slides — curiosity, design habits, and how to say hi."
+  description="About Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate based in Sydney."
   activeNav="about"
 >
   <section class="mx-auto max-w-4xl px-5 pt-14 pb-16 sm:px-8">
@@ -48,26 +40,26 @@ const skills = [
       <Bi en="About Me" zh="关于我" />
     </p>
     <h1 class="mt-3 font-display text-4xl leading-tight font-bold text-[#0F172A] sm:text-5xl">
-      <Bi en="Hi, I'm Mia " zh="嗨，我是" /><span class="font-art text-[1.12em] text-[#1D4ED8]"><Bi en="— nice to meet you." zh="Mia（王梦娇）。" /></span>
+      <Bi en="Hi, I'm Mia " zh="嗨，我是 " /><span class="font-art text-[1.12em] text-[#1D4ED8]"><Bi en="(Mengjiao Wang)." zh="Mia。" /></span>
     </h1>
 
     <div class="mt-7 space-y-5 text-base leading-relaxed text-[#334155] sm:text-lg">
       <p>
         <Bi
-          en="I'm an interaction designer in Sydney who recently wrapped up my Bachelor of Design at the University of Sydney. If you catch me staring intensely at a screen, I'm probably either nagging myself over a 4px Auto Layout mismatch in Figma, writing little D3.js experiments until raw data makes sense, or rewatching usability test recordings wondering why everyone ignored the giant blue button I was so proud of."
-          zh="我是刚从悉尼大学交互设计专业毕业的 Mia。如果你看见我对着电脑发呆，大概率只有三种可能：在 Figma 里为了 4px 的对齐死磕、把冰冷传感器表格硬写成能点的网页图表，或者一边喝冰美式一边回看用户测试录像，纳闷大家为什么集体绕过了我最得意的那个蓝色大按钮。"
+          en="I’m Mia, a recent Interaction Design graduate from the University of Sydney."
+          zh="我是刚从悉尼大学交互设计专业毕业的 Mia。"
         />
       </p>
       <p>
         <Bi
-          en="A lot of my curiosity starts with small rabbit holes. Back in 2024, I spent way too many late nights tinkering with open-source LLM front-ends like SillyTavern—testing how tweaking one system rule changes how an AI responds. Another time, I ran two fresh blank accounts on Kuaishou and Xiaohongshu for seven straight days just to watch algorithms decide what gender I 'looked like' from my clicks. I love catching moments where software quietly nudges people—and designing interfaces that give that control back to humans."
-          zh="我挺多设计灵感其实都来自好奇心折腾。2024 年有段时间我天天半夜调 SillyTavern 的系统预设、触发词和上下文长度，着迷于观察改一行规则怎么彻底改变 AI 的反应；还有一次我特地开了两个白号连刷七天快手和小红书，看推荐算法怎样通过几次点击迅速给我贴标签。相比做出“让人滑到停不下来”的界面，我更喜欢做那些让人觉得舒服、知道自己在掌控什么的软件。"
+          en="Most of my design ideas come from pure curiosity and tinkering. Instead of building interfaces that keep people endlessly scrolling, I prefer making software that simply feels comfortable to use."
+          zh="我挺多设计灵感其实都来自好奇心折腾。相比做出“让人滑到停不下来”的界面，我更喜欢做那些让人觉得舒服的软件。"
         />
       </p>
       <p>
         <Bi
-          en="Off-screen, I'm usually hunting for a good eggs benedict around Sydney, organizing playlists and Notion boards I optimistically promise to keep tidy forever, or picking up random skills like hacking together a campus fire escape VR game in my very first semester just to see if it could actually run."
-          zh="平时不画图不写代码的时候，我喜欢在悉尼到处找好吃的 Brunch，建一堆信誓旦旦要长期维护（虽然偶尔还是会弃坑）的 Notion 表格，或者像大一刚入学时那样一时兴起去折腾一个居然真跑通了的 Unity 火场 VR 小游戏。"
+          en="When I’m not sketching or coding, you’ll probably find me hunting for good brunch around Sydney. Nice to meet you!"
+          zh="平时不画图不写代码的时候，我喜欢在悉尼到处找好吃的 Brunch，很高兴认识你！"
         />
       </p>
     </div>
@@ -75,7 +67,7 @@ const skills = [
     <!-- Highlights -->
     <div class="mt-12">
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Quick Timeline" zh="近三年经历碎片" />
+        <Bi en="Background" zh="教育与展览" />
       </h2>
       <div class="mt-4 divide-y divide-[#DCE5F0] rounded-2xl border border-[#DCE5F0] bg-white">
         {highlights.map((item) => (
@@ -97,7 +89,7 @@ const skills = [
     <!-- Tools -->
     <div class="mt-10">
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Toolbox & Habits" zh="常用工具箱" />
+        <Bi en="Toolbox" zh="常用工具" />
       </h2>
       <div class="mt-3 flex flex-wrap gap-2">
         {skills.map((s) => (
@@ -112,12 +104,12 @@ const skills = [
     <div class="mt-12 flex flex-col gap-5 rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9] p-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p class="font-display text-2xl font-semibold text-[#0F172A]">
-          <Bi en="Want the formal version?" zh="需要正式一点的简历或联系方式？" />
+          <Bi en="Resume & Contact" zh="简历与联系" />
         </p>
         <p class="mt-1 text-sm text-[#334155]">
           <Bi
-            en="Grab my bilingual web CV (ready for PDF print) or drop me an email anytime."
-            zh="可以直接点开中英双语在线简历（支持打印/存为 PDF），或者发封邮件聊聊。"
+            en="View my bilingual web CV (ready for PDF print) or say hi by email."
+            zh="点击查看中英双语简历（可直接打印或另存为 PDF），或者写邮件聊聊。"
           />
         </p>
       </div>
