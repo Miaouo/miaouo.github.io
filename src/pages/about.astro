@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
+import PhotoDeck from '../components/PhotoDeck.astro';
 
 const highlights = [
   {
@@ -35,33 +36,41 @@ const skills = [
   description="About Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate based in Sydney."
   activeNav="about"
 >
-  <section class="mx-auto max-w-4xl px-5 pt-14 pb-16 sm:px-8">
-    <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
-      <Bi en="About Me" zh="关于我" />
-    </p>
-    <h1 class="mt-3 font-display text-4xl leading-tight font-bold text-[#0F172A] sm:text-5xl">
-      <Bi en="Hi, I'm Mia " zh="嗨，我是 " /><span class="font-art text-[1.12em] text-[#1D4ED8]"><Bi en="(Mengjiao Wang)." zh="Mia。" /></span>
-    </h1>
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-16 sm:px-8">
+    <div class="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
+          <Bi en="About Me" zh="关于我" />
+        </p>
+        <h1 class="mt-3 font-display text-4xl leading-tight font-bold text-[#0F172A] sm:text-5xl">
+          <Bi en="Hi, I'm Mia " zh="嗨，我是 " /><span class="font-art text-[1.12em] text-[#1D4ED8]"><Bi en="(Mengjiao Wang)." zh="Mia。" /></span>
+        </h1>
 
-    <div class="mt-7 space-y-5 text-base leading-relaxed text-[#334155] sm:text-lg">
-      <p>
-        <Bi
-          en="I’m Mia, a recent Interaction Design graduate from the University of Sydney."
-          zh="我是刚从悉尼大学交互设计专业毕业的 Mia。"
-        />
-      </p>
-      <p>
-        <Bi
-          en="Most of my design ideas come from pure curiosity and tinkering. Instead of building interfaces that keep people endlessly scrolling, I prefer making software that simply feels comfortable to use."
-          zh="我挺多设计灵感其实都来自好奇心折腾。相比做出“让人滑到停不下来”的界面，我更喜欢做那些让人觉得舒服的软件。"
-        />
-      </p>
-      <p>
-        <Bi
-          en="When I’m not sketching or coding, you’ll probably find me hunting for good brunch around Sydney. Nice to meet you!"
-          zh="平时不画图不写代码的时候，我喜欢在悉尼到处找好吃的 Brunch，很高兴认识你！"
-        />
-      </p>
+        <div class="mt-7 space-y-5 text-base leading-relaxed text-[#334155] sm:text-lg">
+          <p>
+            <Bi
+              en="I’m Mia, a recent Interaction Design graduate from the University of Sydney."
+              zh="我是刚从悉尼大学交互设计专业毕业的 Mia。"
+            />
+          </p>
+          <p>
+            <Bi
+              en="Most of my design ideas come from pure curiosity and tinkering. Instead of building interfaces that keep people endlessly scrolling, I prefer making software that simply feels comfortable to use."
+              zh="我挺多设计灵感其实都来自好奇心折腾。相比做出“让人滑到停不下来”的界面，我更喜欢做那些让人觉得舒服的软件。"
+            />
+          </p>
+          <p>
+            <Bi
+              en="When I’m not sketching or coding, you’ll probably find me hunting for good brunch around Sydney. Nice to meet you!"
+              zh="平时不画图不写代码的时候，我喜欢在悉尼到处找好吃的 Brunch，很高兴认识你！"
+            />
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <PhotoDeck showStickers={false} deckId="about-photo-desk" />
+      </div>
     </div>
 
     <!-- Highlights -->
@@ -116,6 +125,7 @@ const skills = [
       <div class="flex flex-wrap items-center gap-3">
         <a
           href="/cv"
+          data-magnetic
           class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
         >
           <Bi en="View / Print CV →" zh="查看 / 打印双语简历 →" />

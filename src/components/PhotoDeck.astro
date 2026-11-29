@@ -1,0 +1,273 @@
+---
+import Bi from './Bi.astro';
+
+interface Props {
+  showStickers?: boolean;
+  deckId?: string;
+}
+
+const { showStickers = true, deckId = 'mia-photo-desk' } = Astro.props;
+
+const photos = [
+  {
+    src: '/images/mia-portrait.webp',
+    altEn: 'Mia touching fern leaves in sunlit courtyard',
+    altZh: 'Mia 在阳光庭院绿荫下的肖像',
+    captionEn: 'Mia · Sydney',
+    captionZh: '悉尼 · 午后光影',
+    num: '01',
+  },
+  {
+    src: '/images/mia-mountain.webp',
+    altEn: 'Mia smiling with peace sign in front of golden sunrise snow mountain and lake',
+    altZh: 'Mia 在日照金山与湖泊前的合影',
+    captionEn: 'Golden Sunrise ✌️',
+    captionZh: '日照金山 ✌️',
+    num: '02',
+  },
+];
+
+const stickers = [
+  {
+    en: '✦ Figma · 4px Grid',
+    zh: '✦ Figma · 4px 栅格',
+    posClass: 'left-2.5 top-11 sm:left-3.5 sm:top-12 -rotate-3 sticker-float',
+    toneClass: 'border-[#BFD4F2] bg-white/95 text-[#1D4ED8]',
+  },
+  {
+    en: '☕ Brunch Hunter',
+    zh: '☕ 悉尼 Brunch 雷达',
+    posClass: 'right-2.5 top-20 sm:right-3 sm:top-24 rotate-3 sticker-float-delay',
+    toneClass: 'border-[#93C5FD]/80 bg-[#EDF3F9]/95 text-[#0F172A]',
+  },
+  {
+    en: "🎓 ADP Grad Show '25",
+    zh: "🎓 ADP 毕业展 '25",
+    posClass: 'left-3 bottom-16 sm:left-4 sm:bottom-16 -rotate-2 sticker-float',
+    toneClass: 'border-[#0F172A] bg-[#0F172A] text-white',
+  },
+];
+---
+
+<div
+  id={deckId}
+  data-photo-desk
+  class="relative mx-auto w-full max-w-[356px] sm:max-w-[404px] select-none"
+>
+  <div class="relative rounded-3xl border border-dashed border-[#BFD4F2]/95 bg-white/60 p-4 sm:p-5 shadow-2xs backdrop-blur-xs">
+    <!-- Subtle Figma/artboard coordinate ruler header -->
+    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B]">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]"></span>
+        <span>FRAME · 4:5</span>
+      </span>
+      <span>4px GRID · AUTO</span>
+    </div>
+
+    <!-- Layered Polaroid Stack Stage -->
+    <div class="relative mx-auto mt-3 mb-2 h-[310px] w-[224px] sm:h-[346px] sm:w-[250px]">
+      {photos.map((photo, idx) => (
+        <div
+          data-polaroid={idx}
+          data-cursor-drag
+          role="button"
+          tabindex="0"
+          aria-label={photo.altEn}
+          style={
+            idx === 0
+              ? 'z-index: 20; translate: 8px 0px; rotate: 2.2deg; scale: 1;'
+              : 'z-index: 10; translate: -16px 12px; rotate: -6deg; scale: 0.94;'
+          }
+          class="polaroid-card group absolute inset-0 cursor-pointer rounded-2xl border border-[#DCE5F0] bg-white p-2.5 pb-3.5 shadow-lg shadow-slate-300/45 hover:border-[#93B4E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+        >
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#EDF3F9]">
+            <img
+              src={photo.src}
+              alt={photo.altEn}
+              draggable="false"
+              loading="eager"
+              class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div class="mt-2.5 flex items-center justify-between px-1 font-mono text-[11px] font-medium text-[#334155]">
+            <span><Bi en={photo.captionEn} zh={photo.captionZh} /></span>
+            <span class="text-[#94A3B8]">{photo.num}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* Optional Draggable Floating Stickers inside desktop/artboard bounds */}
+    {showStickers &&
+      stickers.map((s) => (
+        <div
+          data-sticker
+          data-cursor-drag
+          class={`z-30 hidden sm:inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-semibold shadow-sm backdrop-blur-xs cursor-grab active:cursor-grabbing absolute ${s.posClass} ${s.toneClass}`}
+        >
+          <Bi en={s.en} zh={s.zh} />
+        </div>
+      ))}
+
+    <!-- Controls Bar -->
+    <div class="mt-3 flex items-center justify-between gap-2 border-t border-[#DCE5F0]/80 pt-3">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-swap-photo
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#BFD4F2] bg-white px-3 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] shadow-2xs transition-all hover:border-[#1D4ED8] hover:bg-[#EDF3F9] active:scale-95"
+        >
+          <Bi en="Flip Photo ↻" zh="换一张 ↻" />
+        </button>
+        <button
+          type="button"
+          data-reset-desk
+          class="hidden items-center gap-1 rounded-full border border-[#DCE5F0] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[#64748B] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+        >
+          <Bi en="Reset ↺" zh="复位 ↺" />
+        </button>
+      </div>
+      <span class="font-mono text-[10px] text-[#64748B]">
+        <span class="hidden sm:inline"><Bi en="Click or drag ✥" zh="点击换图 · 可拖拽" /></span>
+        <span class="sm:hidden"><Bi en="Tap to flip ↻" zh="轻触切换 ↻" /></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const finePtr = window.matchMedia('(pointer: fine)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-photo-desk]').forEach((desk) => {
+    if (desk.dataset.deskBound) return;
+    desk.dataset.deskBound = '1';
+
+    const polaroids = Array.from(desk.querySelectorAll<HTMLElement>('[data-polaroid]'));
+    const stickers = Array.from(desk.querySelectorAll<HTMLElement>('[data-sticker]'));
+    const swapBtn = desk.querySelector<HTMLButtonElement>('[data-swap-photo]');
+    const resetBtn = desk.querySelector<HTMLButtonElement>('[data-reset-desk]');
+
+    let frontIdx = 0;
+    const dragOffsets = new Map<HTMLElement, { x: number; y: number }>();
+
+    function getBasePose(el: HTMLElement) {
+      const idx = el.getAttribute('data-polaroid');
+      if (idx === null) return { x: 0, y: 0, rotate: null as string | null, scale: null as string | null, z: null as string | null };
+      const isFront = Number(idx) === frontIdx;
+      return isFront
+        ? { x: 8, y: 0, rotate: '2.2deg', scale: '1', z: '20' }
+        : { x: -16, y: 12, rotate: '-6deg', scale: '0.94', z: '10' };
+    }
+
+    function applyElementPose(el: HTMLElement) {
+      const drag = dragOffsets.get(el) || { x: 0, y: 0 };
+      const base = getBasePose(el);
+      el.style.translate = `${base.x + drag.x}px ${base.y + drag.y}px`;
+      if (base.rotate !== null) el.style.rotate = base.rotate;
+      if (base.scale !== null) el.style.scale = base.scale;
+      if (base.z !== null) el.style.zIndex = base.z;
+    }
+
+    function updateResetVisibility() {
+      if (!resetBtn) return;
+      let moved = false;
+      dragOffsets.forEach((v) => {
+        if (Math.abs(v.x) > 1 || Math.abs(v.y) > 1) moved = true;
+      });
+      resetBtn.classList.toggle('hidden', !moved);
+      resetBtn.classList.toggle('inline-flex', moved);
+    }
+
+    function renderAll() {
+      polaroids.forEach(applyElementPose);
+      stickers.forEach(applyElementPose);
+      updateResetVisibility();
+    }
+
+    function toggleFront() {
+      frontIdx = (frontIdx + 1) % Math.max(1, polaroids.length);
+      renderAll();
+    }
+
+    swapBtn?.addEventListener('click', toggleFront);
+
+    resetBtn?.addEventListener('click', () => {
+      dragOffsets.clear();
+      frontIdx = 0;
+      renderAll();
+    });
+
+    polaroids.forEach((p) => {
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFront();
+        }
+      });
+    });
+
+    // Enable smooth drag on desktop/fine pointer; clicking without dragging flips the Polaroid!
+    const draggables = [...polaroids, ...stickers];
+    draggables.forEach((el) => {
+      const isPolaroid = el.hasAttribute('data-polaroid');
+
+      el.addEventListener('pointerdown', (e) => {
+        if (!finePtr && isPolaroid) return; // On touch mobile, let simple click listener swap cleanly without scroll lock
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const initOffset = dragOffsets.get(el) || { x: 0, y: 0 };
+        let hasDragged = false;
+
+        el.setPointerCapture(e.pointerId);
+
+        const onMove = (ev: PointerEvent) => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!hasDragged && Math.hypot(dx, dy) > 5) {
+            hasDragged = true;
+            el.classList.add('is-dragging');
+            if (isPolaroid) el.style.zIndex = '35';
+          }
+          if (hasDragged) {
+            // Clamp drag nicely within generous bounds so items aren't lost off-screen
+            const nextX = Math.max(-120, Math.min(120, initOffset.x + dx));
+            const nextY = Math.max(-90, Math.min(90, initOffset.y + dy));
+            dragOffsets.set(el, { x: nextX, y: nextY });
+            applyElementPose(el);
+          }
+        };
+
+        const onUp = (ev: PointerEvent) => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          try {
+            el.releasePointerCapture(ev.pointerId);
+          } catch {}
+          el.classList.remove('is-dragging');
+
+          if (!hasDragged && isPolaroid) {
+            toggleFront();
+          } else {
+            renderAll();
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+
+      // Fallback tap-to-swap on coarse/touch screens for Polaroids
+      if (isPolaroid) {
+        el.addEventListener('click', () => {
+          if (!finePtr) toggleFront();
+        });
+      }
+    });
+
+    renderAll();
+  });
+</script>

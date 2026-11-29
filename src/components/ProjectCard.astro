@@ -12,6 +12,7 @@ const delayMs = (index % 4) * 70;
 ---
 
 <article
+  data-cursor-label
   data-filter-group={project.filterGroup}
   style={`transition-delay: ${delayMs}ms;`}
   class="project-card spotlight-card reveal-up group relative flex flex-col overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#93B4E8] hover:shadow-xl hover:shadow-slate-200/70"
@@ -64,15 +65,38 @@ const delayMs = (index % 4) * 70;
 </article>
 
 <script>
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   document.querySelectorAll('.spotlight-card').forEach((card) => {
-    const glow = card.querySelector('.spotlight-glow') as HTMLElement | null;
-    if (!glow || card.getAttribute('data-spotlight-bound')) return;
-    card.setAttribute('data-spotlight-bound', '1');
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e as PointerEvent).clientX - rect.left;
-      const y = (e as PointerEvent).clientY - rect.top;
-      glow.style.background = `radial-gradient(380px circle at ${x}px ${y}px, rgba(29, 78, 216, 0.065), transparent 65%)`;
+    const cardEl = card as HTMLElement;
+    const glow = cardEl.querySelector('.spotlight-glow') as HTMLElement | null;
+    if (!glow || cardEl.getAttribute('data-spotlight-bound')) return;
+    cardEl.setAttribute('data-spotlight-bound', '1');
+
+    cardEl.addEventListener('pointermove', (e) => {
+      const rect = cardEl.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      glow.style.background = `radial-gradient(380px circle at ${px}px ${py}px, rgba(29, 78, 216, 0.075), transparent 65%)`;
+
+      if (finePointer && !reduceMotion && rect.width > 0 && rect.height > 0) {
+        const nx = (px / rect.width - 0.5) * 2;
+        const ny = (py / rect.height - 0.5) * 2;
+        const rotY = (nx * 2.8).toFixed(2);
+        const rotX = (-ny * 2.8).toFixed(2);
+        cardEl.style.transition =
+          'transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease';
+        cardEl.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+      }
+    });
+
+    cardEl.addEventListener('pointerleave', () => {
+      if (finePointer && !reduceMotion) {
+        cardEl.style.transition =
+          'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease';
+        cardEl.style.transform = '';
+      }
     });
   });
 </script>
