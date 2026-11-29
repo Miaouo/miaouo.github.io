@@ -9,7 +9,9 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.0.1",
+    "@react-three/fiber": "^9.8.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/three": "^0.187.0",
     "astro": "^7.3.8",
     "clsx": "^2.1.1",
     "embla-carousel": "^8.6.0",
@@ -22,7 +24,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/matter-js": "^0.20.2",

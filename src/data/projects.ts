@@ -968,9 +968,6 @@ export const PROJECTS: CaseStudy[] = [
       zh: '结合网购退货统计与 33 份调研问卷起步，随后围绕“开启 AR 拍照建模、管理上传过的模型、微调体型参数、查看试穿收藏与删除操作”五大任务邀请 4 位用户做了出声思考测验，并逐条排查 H1/H4/H5/H9 启发式问题。',
     },
     liveDemoUrl: '/demos/fitrealm/index.html',
-    figmaUrl:
-      'https://www.figma.com/proto/sWsCWonzYZsoUo3GMzuOMh/DECO2102?node-id=324-1992&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1',
-    figmaLabel: { en: 'Original DECO2102 Figma Prototype', zh: '查看原版 DECO2102 Figma 原型' },
     insights: [
       {
         title: { en: 'Sudden Camera Launch Felt Intrusive (H1 & H5)', zh: '未预告开启相机引发即时隐私不安' },

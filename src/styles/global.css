@@ -140,7 +140,7 @@ html[data-lang="zh"] .font-art {
 @keyframes heroSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(105%);
+    transform: translateY(16px);
   }
   100% {
     opacity: 1;
@@ -154,7 +154,7 @@ html[data-lang="zh"] .font-art {
 }
 
 .hero-line-inner {
-  animation: heroSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 span.hero-line-inner {
@@ -162,15 +162,15 @@ span.hero-line-inner {
 }
 
 .hero-delay-1 {
-  animation-delay: 80ms;
+  animation-delay: 40ms;
 }
 
 .hero-delay-2 {
-  animation-delay: 190ms;
+  animation-delay: 90ms;
 }
 
 .hero-delay-3 {
-  animation-delay: 300ms;
+  animation-delay: 140ms;
 }
 
 @keyframes auraDrift {

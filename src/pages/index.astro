@@ -3,8 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
 import LanyardBadge from '../components/LanyardBadge.astro';
 import { PROJECTS } from '../data/projects';
-import { OpeningCurtain } from '../components/interactive/OpeningCurtain';
-import { HeroDotField } from '../components/interactive/HeroDotField';
+import { R3FBlobHero } from '../components/interactive/R3FBlobHero';
 import { TechTextHero } from '../components/interactive/TechTextHero';
 import { VelocityMarquee } from '../components/interactive/VelocityMarquee';
 import { ParallaxBentoCard } from '../components/interactive/ParallaxBentoCard';
@@ -28,11 +27,10 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
 ---
 
 <BaseLayout activeNav="home">
-  <OpeningCurtain client:load />
-  <!-- Interactive DotGrid & Swinging Lanyard Editorial Hero -->
+  <!-- Interactive R3F Blob & Swinging Lanyard Editorial Hero -->
   <section id="hero-stage" class="relative overflow-hidden border-b border-[#DCE5F0]/80">
-    <!-- Interactive Physics DotGrid Background -->
-    <HeroDotField client:load />
+    <!-- UI Layouts 3D R3F Perlin Noise Blob Background -->
+    <R3FBlobHero client:load />
 
     <!-- Soft Atmospheric Cool Aura Washes -->
     <div

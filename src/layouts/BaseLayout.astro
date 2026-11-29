@@ -27,7 +27,8 @@ const {
     <meta property="og:type" content="website" />
     <script is:inline>
       try {
-        var savedLang = localStorage.getItem('portfolio_lang');
+        localStorage.removeItem('portfolio_lang');
+        var savedLang = sessionStorage.getItem('mia_session_lang');
         document.documentElement.dataset.lang = savedLang === 'zh' ? 'zh' : 'en';
       } catch (e) {
         document.documentElement.dataset.lang = 'en';
@@ -200,7 +201,7 @@ const {
         document.documentElement.dataset.lang = next;
         document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
         try {
-          localStorage.setItem('portfolio_lang', next);
+          sessionStorage.setItem('mia_session_lang', next);
         } catch {}
         langButtons.forEach((b) => {
           const isMatch = b.getAttribute('data-set-lang') === next;

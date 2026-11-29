@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
-import { AboutBounceGallery } from '../components/interactive/AboutBounceGallery';
+import { ImageRipplePhoto } from '../components/interactive/ImageRipplePhoto';
 import { AboutNotesGrid, AboutToolboxGrid } from '../components/interactive/AboutSpotlightSection';
 import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
 
@@ -130,7 +130,15 @@ const toolboxGroups = [
       </div>
 
       <div class="min-w-0">
-        <AboutBounceGallery client:load />
+        <ImageRipplePhoto
+          client:load
+          src="/images/mia-cafe.webp"
+          alt="Mia enjoying weekend brunch in Sydney"
+          captionEn="Weekend Brunch · Sydney"
+          captionZh="悉尼周末 Brunch 日常"
+          hintEn="Move cursor across photo for liquid ripple effect"
+          hintZh="滑动或点击照片可触发水波涟漪效果"
+        />
       </div>
     </div>
 
