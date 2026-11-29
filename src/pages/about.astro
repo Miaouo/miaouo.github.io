@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
 import PhotoDeck from '../components/PhotoDeck.astro';
+import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
 
 const personalNotes = [
   {
@@ -42,29 +43,39 @@ const personalNotes = [
   },
 ];
 
-const highlights = [
+const highlights: TimelineEntry[] = [
   {
+    badge: 'EXHIBITION',
     period: '2025',
     titleEn: 'USyd ADP Graduate Exhibition ("New Ground") — MuMate',
     titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展 · MuMate',
+    subtitleEn: 'Carriageworks · Sydney',
+    subtitleZh: 'Carriageworks 展馆 · 悉尼',
     detailEn:
       'Presented MuMate at Carriageworks—our financial companion supporting single mothers during solo-parenting transition.',
     detailZh:
       '代表团队在 Carriageworks 展出 MuMate：面向单亲妈妈转型期的轻量化财务梳理与陪伴应用。',
+    href: '/projects/mumate',
   },
   {
+    badge: 'DEGREE',
     period: '2023 – 2026',
     titleEn: 'The University of Sydney — Bachelor of Design (Interaction Design)',
     titleZh: '悉尼大学（The University of Sydney）· 交互设计学士',
+    subtitleEn: 'School of Architecture, Design and Planning',
+    subtitleZh: '建筑、设计与规划学院（ADP）',
     detailEn:
       'Studied interaction systems, usability testing, participatory co-design workshops, D3.js data visualization, and Unity VR.',
     detailZh:
       '系统学习交互架构、出声思考评估、参与式共创工作坊、D3.js 数据可视化与 Unity VR 实训开发。',
   },
   {
+    badge: 'FOUNDATION',
     period: '2023',
     titleEn: 'Early Multi-Device & Unity Spatial Projects',
     titleZh: '跨端协同与 Unity VR 起步项目',
+    subtitleEn: 'DECO2200 & DECO2300',
+    subtitleZh: 'DECO2200 车载跨端与 DECO2300 空间互动',
     detailEn:
       'Built a 1194×834 Landscape iPad companion around NSW L/P road laws (PARKIO) and compiled a standalone SteamVR campus rescue demo.',
     detailZh:
@@ -163,20 +174,8 @@ const toolboxGroups = [
       <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
         <Bi en="Education & Exhibition Milestones" zh="学习与参展经历" />
       </h2>
-      <div class="mt-4 divide-y divide-[#DCE5F0] rounded-2xl border border-[#DCE5F0] bg-white">
-        {highlights.map((item) => (
-          <div class="flex flex-col gap-1.5 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-            <div>
-              <h3 class="font-display text-lg font-semibold text-[#0F172A]">
-                <Bi en={item.titleEn} zh={item.titleZh} />
-              </h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-[#334155]">
-                <Bi en={item.detailEn} zh={item.detailZh} />
-              </p>
-            </div>
-            <span class="shrink-0 font-mono text-xs font-medium text-[#1D4ED8]">{item.period}</span>
-          </div>
-        ))}
+      <div class="mt-6">
+        <ChronologicalTimeline client:visible items={highlights} />
       </div>
     </div>
 

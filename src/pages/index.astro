@@ -3,6 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
 import LanyardBadge from '../components/LanyardBadge.astro';
 import { PROJECTS } from '../data/projects';
+import { OpeningCurtain } from '../components/interactive/OpeningCurtain';
+import { TechTextHero } from '../components/interactive/TechTextHero';
+import { ParallaxBentoCard } from '../components/interactive/ParallaxBentoCard';
+import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
+import { ProjectFolderDock } from '../components/interactive/ProjectFolderDock';
 
 // Strictly reverse-chronological (2025 -> 2025 -> 2025 -> 2023)
 const [firstFeatured, secondFeatured, thirdFeatured, fourthFeatured] = PROJECTS.filter((p) => p.featured);
@@ -18,10 +23,21 @@ const marqueeItems = [
   'SYDNEY',
 ];
 
-const firstArchive = PROJECTS[0];
+const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
+  badge: proj.order,
+  period: proj.year,
+  titleEn: proj.title.en,
+  titleZh: proj.title.zh,
+  subtitleEn: `${proj.category.en} · ${proj.role.en}`,
+  subtitleZh: `${proj.category.zh} · ${proj.role.zh}`,
+  detailEn: proj.tagline.en,
+  detailZh: proj.tagline.zh,
+  href: `/projects/${proj.slug}`,
+}));
 ---
 
 <BaseLayout activeNav="home">
+  <OpeningCurtain client:load />
   <!-- Fluid Silk-Wave & Swinging Lanyard Editorial Hero -->
   <section id="hero-stage" class="relative overflow-hidden border-b border-[#DCE5F0]/80">
     <!-- Fluid Interactive Silk-Wave Canvas -->
@@ -43,8 +59,8 @@ const firstArchive = PROJECTS[0];
 
     <div class="relative mx-auto max-w-6xl px-5 pt-0 pb-12 sm:px-8 sm:pb-16">
       <div class="grid items-start gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
-        <!-- Left Column: Live Bar, Unbroken Monumental Statement & CTAs -->
-        <div class="pt-7 sm:pt-12 lg:pt-14">
+        <!-- Left Column: Live Bar, Interactive Vector TechText, Statement & CTAs -->
+        <div class="min-w-0 pt-7 sm:pt-12 lg:pt-14">
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="inline-flex items-center gap-2 rounded-full border border-[#BFD4F2] bg-white/90 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#1D4ED8] shadow-2xs backdrop-blur-xs">
               <span class="relative flex h-2 w-2">
@@ -73,12 +89,13 @@ const firstArchive = PROJECTS[0];
             </p>
           </div>
 
-          <h1 class="mt-3.5 font-display font-bold tracking-[-0.035em] text-[#0F172A] leading-[1.06] text-4xl sm:text-6xl lg:text-[4.1rem] xl:text-[4.75rem]">
+          <div class="mt-4 sm:mt-5">
+            <TechTextHero client:load />
+          </div>
+
+          <h1 class="mt-2 font-display text-3xl leading-[1.1] font-bold tracking-[-0.03em] text-[#0F172A] sm:text-5xl lg:text-[3.1rem]">
             <span data-en>
               <span class="hero-line-mask">
-                <span class="hero-line-inner hero-delay-1">Hi, I&rsquo;m Mia.</span>
-              </span>
-              <span class="hero-line-mask mt-1">
                 <span class="hero-line-inner hero-delay-2">
                   Designing <span class="font-art text-[1.12em] font-normal text-[#1D4ED8]">thoughtful</span> digital products.
                 </span>
@@ -86,10 +103,7 @@ const firstArchive = PROJECTS[0];
             </span>
 
             <span data-zh>
-              <span class="hero-line-mask">
-                <span class="hero-line-inner hero-delay-1">你好，我是 Mia。</span>
-              </span>
-              <span class="hero-line-mask mt-1.5">
+              <span class="hero-line-mask mt-1">
                 <span class="hero-line-inner hero-delay-2">
                   做清晰、<span class="font-art text-[#1D4ED8]">让人觉得舒服的</span>数字产品。
                 </span>
@@ -160,157 +174,109 @@ const firstArchive = PROJECTS[0];
       </a>
     </div>
 
-    <!-- 01 · Flagship Full-Width Editorial Feature (2025 MuMate) -->
-    {firstFeatured && (
-      <article class="reveal-up group mt-10 overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:border-[#93B4E8] hover:shadow-2xl hover:shadow-slate-200/70">
-        <a href={`/projects/${firstFeatured.slug}`} class="grid lg:grid-cols-[0.92fr_1.08fr]">
-          <div class="flex flex-col justify-between p-7 sm:p-10 lg:p-11">
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="font-mono text-3xl font-light text-[#BFD4F2] sm:text-4xl">{firstFeatured.order}</span>
-                {firstFeatured.exhibition && (
-                  <span class="rounded-full border border-[#BFD4F2] bg-[#EDF3F9] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                    <Bi en="ADP Grad Show '25" zh="ADP 毕业展 '25" />
-                  </span>
-                )}
-              </div>
+    <!-- Aceternity-Inspired Dashed Blueprint Bento Grid · 3D Parallax Featured Cards -->
+    <div class="arch-grid-shell mt-10 grid grid-cols-1 md:grid-cols-12">
+      {firstFeatured && (
+        <div class="arch-grid-cell min-w-0 md:col-span-12">
+          <ParallaxBentoCard
+            client:visible
+            slug={firstFeatured.slug}
+            order={firstFeatured.order}
+            year={firstFeatured.year}
+            titleEn={firstFeatured.title.en}
+            titleZh={firstFeatured.title.zh}
+            taglineEn={firstFeatured.tagline.en}
+            taglineZh={firstFeatured.tagline.zh}
+            categoryEn={firstFeatured.category.en}
+            categoryZh={firstFeatured.category.zh}
+            roleEn={firstFeatured.role.en}
+            roleZh={firstFeatured.role.zh}
+            imgSrc={firstFeatured.cardImage || firstFeatured.heroImage}
+            imgAlt={firstFeatured.heroAlt}
+            badgeEn={firstFeatured.exhibition ? "ADP Grad Show '25" : undefined}
+            badgeZh={firstFeatured.exhibition ? "ADP 毕业展 '25" : undefined}
+            wide={true}
+          />
+        </div>
+      )}
 
-              <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
-                <Bi en={firstFeatured.category.en} zh={firstFeatured.category.zh} />
-              </p>
+      {secondFeatured && (
+        <div class="arch-grid-cell min-w-0 md:col-span-7">
+          <ParallaxBentoCard
+            client:visible
+            slug={secondFeatured.slug}
+            order={secondFeatured.order}
+            year={secondFeatured.year}
+            titleEn={secondFeatured.title.en}
+            titleZh={secondFeatured.title.zh}
+            taglineEn={secondFeatured.tagline.en}
+            taglineZh={secondFeatured.tagline.zh}
+            categoryEn={secondFeatured.category.en}
+            categoryZh={secondFeatured.category.zh}
+            roleEn={secondFeatured.role.en}
+            roleZh={secondFeatured.role.zh}
+            imgSrc={secondFeatured.cardImage || secondFeatured.heroImage}
+            imgAlt={secondFeatured.heroAlt}
+          />
+        </div>
+      )}
 
-              <h3 class="mt-2.5 font-display text-2xl leading-tight font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-4xl">
-                <Bi en={firstFeatured.title.en} zh={firstFeatured.title.zh} />
-              </h3>
+      {thirdFeatured && (
+        <div class="arch-grid-cell min-w-0 md:col-span-5">
+          <ParallaxBentoCard
+            client:visible
+            slug={thirdFeatured.slug}
+            order={thirdFeatured.order}
+            year={thirdFeatured.year}
+            titleEn={thirdFeatured.title.en}
+            titleZh={thirdFeatured.title.zh}
+            taglineEn={thirdFeatured.tagline.en}
+            taglineZh={thirdFeatured.tagline.zh}
+            categoryEn={thirdFeatured.category.en}
+            categoryZh={thirdFeatured.category.zh}
+            roleEn={thirdFeatured.role.en}
+            roleZh={thirdFeatured.role.zh}
+            imgSrc={thirdFeatured.cardImage || thirdFeatured.heroImage}
+            imgAlt={thirdFeatured.heroAlt}
+          />
+        </div>
+      )}
 
-              <p class="mt-4 text-sm leading-relaxed text-[#334155] sm:text-base">
-                <Bi en={firstFeatured.tagline.en} zh={firstFeatured.tagline.zh} />
-              </p>
-            </div>
-
-            <div class="mt-8 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-5">
-              <span class="font-mono text-xs text-[#64748B]">
-                <Bi en={firstFeatured.role.en} zh={firstFeatured.role.zh} /> · {firstFeatured.year}
-              </span>
-              <span class="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline">
-                <Bi en="Read Case Study →" zh="阅读完整案例 →" />
-              </span>
-            </div>
-          </div>
-
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#EDF3F9] lg:aspect-auto lg:min-h-[380px]">
-            <img
-              src={firstFeatured.cardImage || firstFeatured.heroImage}
-              alt={firstFeatured.heroAlt}
-              class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-          </div>
-        </a>
-      </article>
-    )}
-
-    <!-- 02 & 03 · Asymmetric Magazine Pair (2025 CleanZone Insight + 2025 MoonPhase) -->
-    <div class="mt-8 grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
-      {[secondFeatured, thirdFeatured].filter(Boolean).map((project, idx) => (
-        <article
-          style={`transition-delay: ${idx * 80}ms;`}
-          class="reveal-up group flex flex-col overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#93B4E8] hover:shadow-xl hover:shadow-slate-200/70"
-        >
-          <a href={`/projects/${project.slug}`} class="flex h-full flex-col">
-            <div class="aspect-[16/10] w-full overflow-hidden bg-[#EDF3F9]">
-              <img
-                src={project.cardImage || project.heroImage}
-                alt={project.heroAlt}
-                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-            </div>
-
-            <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-2xl font-light text-[#BFD4F2]">{project.order}</span>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                    <Bi en={project.category.en} zh={project.category.zh} />
-                  </span>
-                </div>
-
-                <h3 class="mt-3 font-display text-2xl font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8]">
-                  <Bi en={project.title.en} zh={project.title.zh} />
-                </h3>
-
-                <p class="mt-3 text-sm leading-relaxed text-[#334155]">
-                  <Bi en={project.tagline.en} zh={project.tagline.zh} />
-                </p>
-              </div>
-
-              <div class="mt-6 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-4">
-                <span class="font-mono text-[11px] text-[#64748B]">
-                  <Bi en={project.role.en} zh={project.role.zh} /> · {project.year}
-                </span>
-                <span class="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline">
-                  <Bi en="Explore →" zh="查看 →" />
-                </span>
-              </div>
-            </div>
-          </a>
-        </article>
-      ))}
+      {fourthFeatured && (
+        <div class="arch-grid-cell min-w-0 md:col-span-12">
+          <ParallaxBentoCard
+            client:visible
+            slug={fourthFeatured.slug}
+            order={fourthFeatured.order}
+            year={fourthFeatured.year}
+            titleEn={fourthFeatured.title.en}
+            titleZh={fourthFeatured.title.zh}
+            taglineEn={fourthFeatured.tagline.en}
+            taglineZh={fourthFeatured.tagline.zh}
+            categoryEn={fourthFeatured.category.en}
+            categoryZh={fourthFeatured.category.zh}
+            roleEn={fourthFeatured.role.en}
+            roleZh={fourthFeatured.role.zh}
+            imgSrc={fourthFeatured.cardImage || fourthFeatured.heroImage}
+            imgAlt={fourthFeatured.heroAlt}
+            wide={true}
+            reversed={true}
+          />
+        </div>
+      )}
     </div>
-
-    <!-- 05 · Reversed Full-Width Feature (2023 PARKIO) -->
-    {fourthFeatured && (
-      <article class="reveal-up group mt-8 overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white transition-all duration-300 hover:border-[#93B4E8] hover:shadow-2xl hover:shadow-slate-200/70">
-        <a href={`/projects/${fourthFeatured.slug}`} class="grid lg:grid-cols-[1.08fr_0.92fr]">
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#EDF3F9] lg:aspect-auto lg:min-h-[360px]">
-            <img
-              src={fourthFeatured.cardImage || fourthFeatured.heroImage}
-              alt={fourthFeatured.heroAlt}
-              class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-          </div>
-
-          <div class="flex flex-col justify-between p-7 sm:p-10 lg:p-11">
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="font-mono text-3xl font-light text-[#BFD4F2] sm:text-4xl">{fourthFeatured.order}</span>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                  <Bi en={fourthFeatured.category.en} zh={fourthFeatured.category.zh} />
-                </span>
-              </div>
-
-              <h3 class="mt-5 font-display text-2xl leading-tight font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-4xl">
-                <Bi en={fourthFeatured.title.en} zh={fourthFeatured.title.zh} />
-              </h3>
-
-              <p class="mt-4 text-sm leading-relaxed text-[#334155] sm:text-base">
-                <Bi en={fourthFeatured.tagline.en} zh={fourthFeatured.tagline.zh} />
-              </p>
-            </div>
-
-            <div class="mt-8 flex items-center justify-between gap-3 border-t border-[#EDF3F9] pt-5">
-              <span class="font-mono text-xs text-[#64748B]">
-                <Bi en={fourthFeatured.role.en} zh={fourthFeatured.role.zh} /> · {fourthFeatured.year}
-              </span>
-              <span class="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#1D4ED8] group-hover:underline">
-                <Bi en="Read Case Study →" zh="阅读完整案例 →" />
-              </span>
-            </div>
-          </div>
-        </a>
-      </article>
-    )}
   </section>
 
-  <!-- Interactive Editorial Archive Index (Strict Reverse Chronological 2025 -> 2024 -> 2023) -->
-  <section class="mx-auto max-w-6xl px-5 pt-10 pb-12 sm:px-8">
+  <!-- Chronological Timeline + Floating Physics Folder Archive (Strict Reverse Chronological 2025 -> 2023) -->
+  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-10 pb-12 sm:px-8">
     <div class="reveal-up border-t border-[#DCE5F0] pt-12">
-      <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-8">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.16em] text-[#0284C7]">
             <Bi en="Complete Archive · Chronological (2025 → 2023)" zh="全部 6 个作品索引 · 按时间倒序（2025 → 2023）" />
           </p>
           <h2 class="mt-1.5 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
-            <Bi en="All Works Index" zh="完整项目目录" />
+            <Bi en="All Works Index & Floating Dock" zh="完整项目时间轴与互动文件夹" />
           </h2>
         </div>
         <a href="/projects" class="font-mono text-xs font-semibold text-[#1D4ED8] hover:underline">
@@ -319,71 +285,25 @@ const firstArchive = PROJECTS[0];
       </div>
 
       <div class="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-        <div class="min-w-0 divide-y divide-[#DCE5F0] border-y border-[#DCE5F0]">
-          {PROJECTS.map((proj, idx) => (
-            <a
-              href={`/projects/${proj.slug}`}
-              data-archive-row
-              data-active={idx === 0 ? 'true' : 'false'}
-              data-src={proj.cardImage || proj.heroImage}
-              data-alt={proj.heroAlt}
-              data-meta={`${proj.order} · ${proj.year} · ${proj.timeline}`}
-              data-tag-en={proj.tagline.en}
-              data-tag-zh={proj.tagline.zh}
-              class="archive-row group flex min-w-0 items-center justify-between gap-4 px-2 py-4 transition-all hover:bg-white sm:px-4 sm:py-5"
-            >
-              <div class="flex min-w-0 flex-1 items-baseline gap-3.5 sm:gap-5">
-                <span class="shrink-0 font-mono text-xs font-medium text-[#64748B] group-hover:text-[#1D4ED8]">
-                  {proj.order}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <span class="block truncate font-display text-base font-semibold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] sm:text-xl">
-                    <Bi en={proj.title.en} zh={proj.title.zh} />
-                  </span>
-                  <span class="mt-0.5 block truncate font-mono text-[11px] text-[#64748B] sm:hidden">
-                    {proj.year} · <Bi en={proj.category.en} zh={proj.category.zh} />
-                  </span>
-                </div>
-              </div>
-
-              <div class="flex shrink-0 items-center gap-4">
-                <span class="hidden font-mono text-[11px] uppercase tracking-wider text-[#64748B] xl:inline">
-                  <Bi en={proj.category.en} zh={proj.category.zh} />
-                </span>
-                <span class="hidden font-mono text-xs font-medium text-[#1D4ED8] md:inline">{proj.year}</span>
-                <span class="font-mono text-sm text-[#64748B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1D4ED8]">
-                  ↗
-                </span>
-              </div>
-            </a>
-          ))}
+        <div class="min-w-0">
+          <ChronologicalTimeline client:visible items={archiveTimelineItems} />
         </div>
 
-        <!-- Sticky Interactive Hover Preview Card (Desktop) -->
-        {firstArchive && (
-          <div class="hidden min-w-0 lg:block sticky top-24">
-            <div class="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white p-4 shadow-sm">
-              <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#EDF3F9]">
-                <img
-                  id="archive-preview-img"
-                  loading="eager"
-                  src={firstArchive.cardImage || firstArchive.heroImage}
-                  alt={firstArchive.heroAlt}
-                  class="h-full w-full object-cover object-center transition-opacity duration-200"
-                />
+        <div class="min-w-0 lg:sticky lg:top-24">
+          <div class="arch-grid-shell overflow-hidden rounded-3xl bg-white/90">
+            <div class="arch-grid-cell">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0284C7]">
+                  <Bi en="Quick Launch · Folder Float" zh="快捷入口 · 物理悬浮文件夹" />
+                </span>
+                <span class="rounded-full border border-[#BFD4F2] bg-[#EDF3F9] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1D4ED8]">
+                  6 PROJECTS
+                </span>
               </div>
-              <div class="mt-4 px-1">
-                <p id="archive-preview-meta" class="font-mono text-[11px] uppercase tracking-wider text-[#1D4ED8]">
-                  {`${firstArchive.order} · ${firstArchive.year} · ${firstArchive.timeline}`}
-                </p>
-                <p class="mt-1.5 text-sm leading-relaxed text-[#334155]">
-                  <span id="archive-preview-tag-en" data-en>{firstArchive.tagline.en}</span>
-                  <span id="archive-preview-tag-zh" data-zh>{firstArchive.tagline.zh}</span>
-                </p>
-              </div>
+              <ProjectFolderDock client:visible />
             </div>
           </div>
-        )}
+        </div>
       </div>
     </div>
   </section>
@@ -576,36 +496,7 @@ const firstArchive = PROJECTS[0];
       if (moodZh) moodZh.textContent = moods[moodIdx].zh;
     });
 
-    // 3. Interactive All-Works Archive Hover Preview
-    const archiveRows = document.querySelectorAll<HTMLElement>('[data-archive-row]');
-    const previewImg = document.getElementById('archive-preview-img') as HTMLImageElement | null;
-    const previewMeta = document.getElementById('archive-preview-meta');
-    const previewTagEn = document.getElementById('archive-preview-tag-en');
-    const previewTagZh = document.getElementById('archive-preview-tag-zh');
-
-    function activateArchiveRow(row: HTMLElement) {
-      const src = row.getAttribute('data-src') || '';
-      const alt = row.getAttribute('data-alt') || '';
-      const meta = row.getAttribute('data-meta') || '';
-      const tagEn = row.getAttribute('data-tag-en') || '';
-      const tagZh = row.getAttribute('data-tag-zh') || '';
-
-      archiveRows.forEach((r) => r.setAttribute('data-active', r === row ? 'true' : 'false'));
-      if (previewImg && src) {
-        previewImg.src = src;
-        previewImg.alt = alt;
-      }
-      if (previewMeta) previewMeta.textContent = meta;
-      if (previewTagEn) previewTagEn.textContent = tagEn;
-      if (previewTagZh) previewTagZh.textContent = tagZh;
-    }
-
-    archiveRows.forEach((row) => {
-      row.addEventListener('mouseenter', () => activateArchiveRow(row));
-      row.addEventListener('focus', () => activateArchiveRow(row));
-    });
-
-    // 4. Copy email
+    // 3. Copy email
     document.querySelectorAll('[data-copy-email]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const email = btn.getAttribute('data-copy-email') || '';

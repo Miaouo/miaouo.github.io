@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Bi from '../components/Bi.astro';
 import { PROJECTS, type CaseStudy } from '../data/projects';
+import { ShowcaseCarousel } from '../components/interactive/ShowcaseCarousel';
 
 interface Props {
   project: CaseStudy;
@@ -16,6 +17,14 @@ const upNext = [
 const isPortrait = project.heroOrientation === 'portrait';
 const standardShowcase = project.showcase.filter((g) => g.span !== 'phone');
 const phoneShowcase = project.showcase.filter((g) => g.span === 'phone');
+const useCarousel = project.showcase.length >= 3;
+const carouselSlides = project.showcase.map((g) => ({
+  src: g.src,
+  captionEn: g.caption.en,
+  captionZh: g.caption.zh,
+  isPhone: g.span === 'phone',
+}));
+const isFitRealm = project.slug === 'fitrealm';
 
 const sec06Label = project.downloadUrl
   ? { en: '06 · Interactive Demo & Download', zh: '06 · 交互演示与实机下载' }
@@ -180,7 +189,10 @@ const tocItems = [
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1E40AF]"
               >
-                <Bi en="Launch Manager Landing ↗" zh="打开交互展示首页 ↗" />
+                <Bi
+                  en={isFitRealm ? 'Open Interactive App Prototype ↗' : 'Launch Manager Landing ↗'}
+                  zh={isFitRealm ? '全屏体验 FitRealm 交互原型 ↗' : '打开交互展示首页 ↗'}
+                />
               </a>
             )}
             {project.liveDemoDashboardUrl && (
@@ -439,58 +451,64 @@ const tocItems = [
             ))}
           </div>
 
-          {standardShowcase.length > 0 && (
-            <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {standardShowcase.map((g) => (
-                <figure
-                  data-zoom
-                  data-caption-en={g.caption.en}
-                  data-caption-zh={g.caption.zh}
-                  class:list={[
-                    'group overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white p-3 transition-shadow hover:shadow-md',
-                    g.span === 'wide' ? 'sm:col-span-2' : '',
-                  ]}
-                >
-                  <div class="flex items-center justify-center overflow-hidden rounded-xl bg-white">
-                    <img
-                      src={g.src}
-                      alt={g.caption.en}
+          {useCarousel ? (
+            <ShowcaseCarousel client:visible slides={carouselSlides} />
+          ) : (
+            <>
+              {standardShowcase.length > 0 && (
+                <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {standardShowcase.map((g) => (
+                    <figure
+                      data-zoom
+                      data-caption-en={g.caption.en}
+                      data-caption-zh={g.caption.zh}
                       class:list={[
-                        'rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.01]',
-                        g.span === 'wide' ? 'max-h-[440px] w-full' : 'max-h-[420px] w-full',
+                        'group overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white p-3 transition-shadow hover:shadow-md',
+                        g.span === 'wide' ? 'sm:col-span-2' : '',
                       ]}
-                    />
-                  </div>
-                  <figcaption class="mt-2.5 px-1 text-xs leading-relaxed text-[#334155]">
-                    <Bi en={g.caption.en} zh={g.caption.zh} />
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
+                    >
+                      <div class="flex items-center justify-center overflow-hidden rounded-xl bg-white">
+                        <img
+                          src={g.src}
+                          alt={g.caption.en}
+                          class:list={[
+                            'rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.01]',
+                            g.span === 'wide' ? 'max-h-[440px] w-full' : 'max-h-[420px] w-full',
+                          ]}
+                        />
+                      </div>
+                      <figcaption class="mt-2.5 px-1 text-xs leading-relaxed text-[#334155]">
+                        <Bi en={g.caption.en} zh={g.caption.zh} />
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
 
-          {phoneShowcase.length > 0 && (
-            <div class="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3">
-              {phoneShowcase.map((g) => (
-                <figure
-                  data-zoom
-                  data-caption-en={g.caption.en}
-                  data-caption-zh={g.caption.zh}
-                  class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE5F0] bg-[#F8FAFC] p-3.5 transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div class="mx-auto w-fit overflow-hidden rounded-[20px] border border-[#DCE5F0] bg-white p-1.5 shadow-xs">
-                    <img
-                      src={g.src}
-                      alt={g.caption.en}
-                      class="max-h-[360px] w-auto rounded-[15px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
-                    />
-                  </div>
-                  <figcaption class="mt-3 px-1 text-xs leading-relaxed text-[#334155]">
-                    <Bi en={g.caption.en} zh={g.caption.zh} />
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+              {phoneShowcase.length > 0 && (
+                <div class="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3">
+                  {phoneShowcase.map((g) => (
+                    <figure
+                      data-zoom
+                      data-caption-en={g.caption.en}
+                      data-caption-zh={g.caption.zh}
+                      class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE5F0] bg-[#F8FAFC] p-3.5 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                    >
+                      <div class="mx-auto w-fit overflow-hidden rounded-[20px] border border-[#DCE5F0] bg-white p-1.5 shadow-xs">
+                        <img
+                          src={g.src}
+                          alt={g.caption.en}
+                          class="max-h-[360px] w-auto rounded-[15px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                        />
+                      </div>
+                      <figcaption class="mt-3 px-1 text-xs leading-relaxed text-[#334155]">
+                        <Bi en={g.caption.en} zh={g.caption.zh} />
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </section>
 
@@ -644,8 +662,16 @@ const tocItems = [
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <p class="text-sm text-[#334155]">
                     <Bi
-                      en="Interactive client-side D3.js & Chart.js dashboard running directly inside this page:"
-                      zh="以下为直接运行于本页面中的可交互 D3.js 与 Chart.js 传感器看板："
+                      en={
+                        isFitRealm
+                          ? 'Interactive 8-screen FitRealm prototype rebuilt with original DECO2102 assets, upfront privacy consent, height/weight sliders & delete/undo states:'
+                          : 'Interactive client-side D3.js & Chart.js dashboard running directly inside this page:'
+                      }
+                      zh={
+                        isFitRealm
+                          ? '以下为基于原版 DECO2102 素材还原并升级的 8 屏可交互 FitRealm 原型（含前置隐私弹窗、身高体重滑块、模型库与撤销删除）：'
+                          : '以下为直接运行于本页面中的可交互 D3.js 与 Chart.js 传感器看板：'
+                      }
                     />
                   </p>
                   <div class="flex flex-wrap gap-2">
@@ -653,9 +679,16 @@ const tocItems = [
                       href={project.liveDemoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                      class={
+                        isFitRealm
+                          ? 'rounded-full bg-[#1D4ED8] px-3.5 py-1.5 font-mono text-xs font-medium text-white hover:bg-[#1E40AF]'
+                          : 'rounded-full border border-[#DCE5F0] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                      }
                     >
-                      <Bi en="Landing Page ↗" zh="展示首页 ↗" />
+                      <Bi
+                        en={isFitRealm ? 'Open Full-Screen App ↗' : 'Landing Page ↗'}
+                        zh={isFitRealm ? '全屏体验应用 ↗' : '展示首页 ↗'}
+                      />
                     </a>
                     {project.liveDemoDashboardUrl && (
                       <a
@@ -671,9 +704,17 @@ const tocItems = [
                 </div>
                 <div class="mt-3 overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white shadow-sm">
                   <iframe
-                    src={project.liveDemoDashboardUrl || project.liveDemoUrl}
-                    title="CleanZone Insight Interactive Sensor Dashboard"
-                    class="h-[620px] w-full border-0"
+                    src={
+                      isFitRealm
+                        ? `${project.liveDemoUrl}?embed=1`
+                        : project.liveDemoDashboardUrl || project.liveDemoUrl
+                    }
+                    title={
+                      isFitRealm
+                        ? 'FitRealm Interactive Mobile Prototype'
+                        : 'CleanZone Insight Interactive Sensor Dashboard'
+                    }
+                    class:list={[isFitRealm ? 'h-[780px]' : 'h-[620px]', 'w-full border-0']}
                   ></iframe>
                 </div>
               </div>

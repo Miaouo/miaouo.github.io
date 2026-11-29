@@ -224,20 +224,20 @@ const {
       const lbCap = document.getElementById('lightbox-caption');
       const lbClose = document.getElementById('lightbox-close');
 
-      document.querySelectorAll('[data-zoom]').forEach((el) => {
-        el.classList.add('cursor-zoom-in');
-        el.addEventListener('click', () => {
-          const img = el.tagName === 'IMG' ? (el as HTMLImageElement) : el.querySelector('img');
-          if (!img || !lb || !lbImg || !lbCap) return;
-          lbImg.src = img.src;
-          lbImg.alt = img.alt;
-          const capEn = el.getAttribute('data-caption-en');
-          const capZh = el.getAttribute('data-caption-zh');
-          const lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
-          lbCap.textContent = (lang === 'zh' ? capZh : capEn) || el.getAttribute('data-caption') || img.alt || '';
-          lb.classList.remove('hidden');
-          lb.classList.add('flex');
-        });
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        const el = target?.closest('[data-zoom]') as HTMLElement | null;
+        if (!el) return;
+        const img = el.tagName === 'IMG' ? (el as HTMLImageElement) : el.querySelector('img');
+        if (!img || !lb || !lbImg || !lbCap) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        const capEn = el.getAttribute('data-caption-en');
+        const capZh = el.getAttribute('data-caption-zh');
+        const lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
+        lbCap.textContent = (lang === 'zh' ? capZh : capEn) || el.getAttribute('data-caption') || img.alt || '';
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
       });
 
       function closeLb() {

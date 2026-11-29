@@ -300,6 +300,53 @@ span.hero-line-inner {
   animation: toastPop 2s ease forwards;
 }
 
+[data-zoom] {
+  cursor: zoom-in;
+}
+
+.arch-grid-shell {
+  position: relative;
+  border-top: 1px dashed rgba(15, 23, 42, 0.14);
+  border-left: 1px dashed rgba(15, 23, 42, 0.14);
+  background-image: radial-gradient(rgba(29, 78, 216, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.arch-grid-cell {
+  position: relative;
+  border-right: 1px dashed rgba(15, 23, 42, 0.14);
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.14);
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .arch-grid-cell {
+    padding: 1.75rem;
+  }
+}
+
+.arch-grid-cell::before,
+.arch-grid-cell::after {
+  content: '+';
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(29, 78, 216, 0.45);
+  pointer-events: none;
+  user-select: none;
+}
+
+.arch-grid-cell::before {
+  top: -6px;
+  left: -4px;
+}
+
+.arch-grid-cell::after {
+  bottom: -6px;
+  right: -4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-up,
   .hero-line-inner {

@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitRealm — Interactive AR Virtual Try-On Prototype (Upgraded DECO2102)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-soft: #F5F5FA;
+        --ink-deep: #1A1A1A;
+        --slate-violet: #4F4F71;
+        --accent-periwinkle: #8C95C4;
+        --accent-periwinkle-dark: #757FB3;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #F6F9FC;
+        color: #0F172A;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-mono { font-family: 'JetBrains Mono', monospace; }
+      .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+      .screen-pill {
+        border: 1px solid #DCE5F0;
+        background: #FFFFFF;
+        color: #334155;
+        border-radius: 9999px;
+        padding: 6px 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 150ms ease;
+      }
+      .screen-pill:hover { border-color: #8C95C4; color: #4F4F71; }
+      .screen-pill.active {
+        background: #4F4F71;
+        border-color: #4F4F71;
+        color: #FFFFFF;
+      }
+
+      /* Custom Range Slider (UI Layouts static-range inspired) */
+      input[type='range'].fit-range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #8C95C4 var(--pct, 50%), #E2E5F2 var(--pct, 50%));
+        outline: none;
+        cursor: pointer;
+      }
+      input[type='range'].fit-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #FFFFFF;
+        border: 2.5px solid #4F4F71;
+        box-shadow: 0 2px 6px rgba(79, 79, 113, 0.28);
+        transition: transform 140ms ease;
+      }
+      input[type='range'].fit-range::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+      }
+
+      .phone-scroll::-webkit-scrollbar { width: 4px; }
+      .phone-scroll::-webkit-scrollbar-thumb { background: rgba(79, 79, 113, 0.25); border-radius: 9999px; }
+
+      @keyframes spinSlow {
+        to { transform: rotate(360deg); }
+      }
+      .spinner-ring {
+        animation: spinSlow 0.9s linear infinite;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen px-4 py-5">
+    <div style="max-width: 960px; margin: 0 auto;">
+      <!-- Top Studio Bar (Hidden only if ?embed=1) -->
+      <div id="top-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <a
+            href="/projects/fitrealm"
+            style="text-decoration:none; border:1px solid #DCE5F0; background:#fff; color:#334155; padding:6px 12px; border-radius:9999px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600;"
+          >
+            ← FitRealm Case Study
+          </a>
+          <span class="font-mono" style="font-size:11px; color:#64748B; letter-spacing:0.06em;">
+            DECO2102 UPGRADED PROTOTYPE · 60/30/10 COOL PALETTE
+          </span>
+        </div>
+        <span class="font-mono" style="font-size:11px; color:#4F4F71; background:#EDEFF8; padding:4px 10px; border-radius:9999px;">
+          All 8 Original Flows Restored & Interactive
+        </span>
+      </div>
+
+      <!-- Screen Quick Jump Pills -->
+      <div id="pill-bar" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:16px;">
+        <button class="screen-pill active" data-go="home">1 · Storefront</button>
+        <button class="screen-pill" data-go="privacy">2 · Privacy Notice</button>
+        <button class="screen-pill" data-go="ar">3 · AR Studio</button>
+        <button class="screen-pill" data-go="upload">4 · Upload Guide</button>
+        <button class="screen-pill" data-go="loading">5 · Loading / Success</button>
+        <button class="screen-pill" data-go="models">6 · Manage Models</button>
+        <button class="screen-pill" data-go="customize">7 · Body & Skin Sliders</button>
+        <button class="screen-pill" data-go="saved">8 · History & Favourites</button>
+      </div>
+
+      <!-- Centered Interactive iPhone Viewport -->
+      <div style="display:flex; justify-content:center;">
+        <div
+          id="iphone-shell"
+          style="position:relative; width:360px; height:720px; max-width:100%; border-radius:42px; border:9px solid #1E2436; background:var(--bg-soft); box-shadow:0 24px 60px -12px rgba(15,23,42,0.22); overflow:hidden; display:flex; flex-direction:column;"
+        >
+          <!-- iOS Status Bar -->
+          <div
+            id="ios-status"
+            style="height:40px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:12px; font-weight:600; color:#1A1A1A; background:transparent; z-index:20;"
+          >
+            <span>9:41</span>
+            <div style="width:82px; height:22px; background:#0F172A; border-radius:9999px;"></div>
+            <span style="font-size:11px; letter-spacing:1px;">5G 🔋</span>
+          </div>
+
+          <!-- MAIN DYNAMIC SCREEN CANVAS -->
+          <div id="screen-stage" class="phone-scroll" style="flex:1; overflow-y:auto; overflow-x:hidden; position:relative;"></div>
+
+          <!-- Toast / Undo Notification Overlay -->
+          <div
+            id="toast-bar"
+            style="display:none; position:absolute; left:14px; right:14px; bottom:74px; z-index:45; background:#1E2436; color:#fff; border-radius:14px; padding:10px 14px; font-size:12px; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 10px 25px rgba(15,23,42,0.28);"
+          >
+            <span id="toast-msg"></span>
+            <button
+              id="toast-undo"
+              type="button"
+              style="display:none; background:#8C95C4; color:#fff; border:none; border-radius:8px; padding:4px 10px; font-size:11px; font-weight:600; cursor:pointer;"
+            >
+              Undo
+            </button>
+          </div>
+
+          <!-- Modal Backdrop (Delete Confirm / Quick Preview) -->
+          <div
+            id="modal-overlay"
+            style="display:none; position:absolute; inset:0; z-index:50; background:rgba(15,23,42,0.45); backdrop-filter:blur(2px); align-items:center; justify-content:center; padding:20px;"
+          >
+            <div id="modal-card" style="width:100%; max-width:290px; background:#fff; border-radius:20px; padding:20px; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,0.2);"></div>
+          </div>
+
+          <!-- Persistent Bottom Navigation Bar (shown on Storefront, AR, Saved, Models) -->
+          <nav
+            id="bottom-nav"
+            style="height:62px; flex-shrink:0; background:#FFFFFF; border-top:1px solid #E5E7F3; display:grid; grid-template-columns:repeat(4,1fr); align-items:center; z-index:25;"
+          >
+            <button type="button" data-nav="home" style="border:none; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:600;">
+              <span style="font-size:16px;">🏠</span>
+              <span>Home</span>
+            </button>
+            <button type="button" data-nav="privacy" style="border:none; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:600;">
+              <span style="font-size:16px;">📷</span>
+              <span>AR Try-On</span>
+            </button>
+            <button type="button" data-nav="saved" style="border:none; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:600;">
+              <span style="font-size:16px;">🤍</span>
+              <span>Favourites</span>
+            </button>
+            <button type="button" data-nav="models" style="border:none; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:600;">
+              <span style="font-size:16px;">👤</span>
+              <span>Models</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      if (new URLSearchParams(location.search).get('embed') === '1') {
+        document.getElementById('top-bar').style.display = 'none';
+      }
+
+      const PRODUCTS = [
+        { id: 'p1', name: 'Sleeveless Wool Camisole Top', price: '$60', cat: 'T-shirt', img: '/images/projects/fitrealm/orig/prod-camisole.webp', tryImg: '/images/projects/fitrealm/orig/hist-ringer.webp', liked: false },
+        { id: 'p2', name: 'Short Linen Cotton Sleeveless', price: '$99', cat: 'T-shirt', img: '/images/projects/fitrealm/orig/prod-linen.webp', tryImg: '/images/projects/fitrealm/orig/hist-vans.webp', liked: true },
+        { id: 'p3', name: 'Black Mesh Fashion Floral Dress', price: '$100', cat: 'Dresses', img: '/images/projects/fitrealm/orig/prod-floral-dress.webp', tryImg: '/images/projects/fitrealm/orig/hist-dalmatian.webp', liked: false },
+        { id: 'p4', name: 'Black Sleeveless Wool Dress', price: '$100', cat: 'Dresses', img: '/images/projects/fitrealm/orig/prod-black-dress.webp', tryImg: '/images/projects/fitrealm/orig/hist-fila.webp', liked: false },
+      ];
+
+      const MODELS = [
+        { id: 'm1', name: 'Mia (Studio Avatar)', img: '/images/projects/fitrealm/orig/model-1.webp' },
+        { id: 'm2', name: 'Natural Denim Set', img: '/images/projects/fitrealm/orig/model-2.webp' },
+        { id: 'm3', name: 'Curve Studio Profile', img: '/images/projects/fitrealm/orig/model-3.webp' },
+        { id: 'm4', name: 'Athletic Fit Profile', img: '/images/projects/fitrealm/orig/model-4.webp' },
+      ];
+
+      const INITIAL_FAVS = [
+        { id: 'f1', title: 'Red Floral Ruffle Top', img: '/images/projects/fitrealm/orig/fav-red.webp', liked: true },
+        { id: 'f2', title: 'Dalmatian Print Tee', img: '/images/projects/fitrealm/orig/fav-dalmatian.webp', liked: true },
+        { id: 'f3', title: 'BORA Graphic White Tee', img: '/images/projects/fitrealm/orig/fav-bora.webp', liked: false },
+        { id: 'f4', title: 'Vans Lilac Contrast Tee', img: '/images/projects/fitrealm/orig/fav-vans.webp', liked: true },
+      ];
+
+      const INITIAL_HIST = [
+        { id: 'h1', title: 'Summer Hot Dress', img: '/images/projects/fitrealm/orig/hist-dalmatian.webp', liked: false },
+        { id: 'h2', title: 'Retro Sky Ringer Tee', img: '/images/projects/fitrealm/orig/hist-ringer.webp', liked: false },
+        { id: 'h3', title: 'Vans Contrast Try-On', img: '/images/projects/fitrealm/orig/hist-vans.webp', liked: true },
+        { id: 'h4', title: 'FILA Tricolor Sport Tee', img: '/images/projects/fitrealm/orig/hist-fila.webp', liked: false },
+      ];
+
+      const SKIN_TONES = [
+        { id: 'Light', color: '#F6DCC4' },
+        { id: 'Natural', color: '#E9C199' },
+        { id: 'Warm', color: '#DDA36E' },
+        { id: 'Olive', color: '#BA7E43' },
+        { id: 'Deep', color: '#7D4E28' },
+      ];
+
+      const BODY_SHAPES = [
+        { id: 'Inverted triangle', svg: '<polygon points="6,4 34,4 22,32 18,32" />' },
+        { id: 'Rectangle', svg: '<rect x="10" y="4" width="20" height="28" rx="3" />' },
+        { id: 'Pear', svg: '<path d="M15,4 L25,4 L31,27 C31,31 9,31 9,27 Z" />' },
+        { id: 'Hourglass', svg: '<path d="M8,4 L32,4 L23,18 L32,32 L8,32 L17,18 Z" />' },
+        { id: 'Apple', svg: '<ellipse cx="20" cy="18" rx="14" ry="13" />' },
+      ];
+
+      const state = {
+        screen: 'home',
+        search: '',
+        arCat: 'All',
+        activeModelId: 'm1',
+        tryOnProductId: null,
+        useModelBackdrop: false,
+        heightCm: 165,
+        weightKg: 45,
+        skinTone: 'Light',
+        bodyShape: 'Pear',
+        savedTab: 'Favourite',
+        uploadDone: false,
+        favs: INITIAL_FAVS.map((x) => ({ ...x })),
+        hist: INITIAL_HIST.map((x) => ({ ...x })),
+        lastDeleted: null,
+      };
+
+      const stage = document.getElementById('screen-stage');
+      const bottomNav = document.getElementById('bottom-nav');
+      const modalOverlay = document.getElementById('modal-overlay');
+      const modalCard = document.getElementById('modal-card');
+      const toastBar = document.getElementById('toast-bar');
+      const toastMsg = document.getElementById('toast-msg');
+      const toastUndo = document.getElementById('toast-undo');
+      let toastTimer = null;
+      let loadTimer = null;
+
+      function showToast(msg, canUndo) {
+        toastMsg.textContent = msg;
+        toastUndo.style.display = canUndo ? 'inline-block' : 'none';
+        toastBar.style.display = 'flex';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBar.style.display = 'none';
+        }, 3400);
+      }
+
+      toastUndo.addEventListener('click', () => {
+        if (state.lastDeleted) {
+          const { list, item, index } = state.lastDeleted;
+          state[list].splice(index, 0, item);
+          state.lastDeleted = null;
+          toastBar.style.display = 'none';
+          render();
+        }
+      });
+
+      function openDeleteModal(listKey, item) {
+        modalOverlay.style.display = 'flex';
+        modalCard.innerHTML = `
+          <p style="font-size:16px;font-weight:700;color:#1A1A1A;margin:0 0 6px;">Delete "${item.title}"?</p>
+          <p style="font-size:12px;color:#64748B;margin:0 0 18px;">This will remove the saved item from your ${listKey === 'favs' ? 'Favourite' : 'History'} list.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #E5E7EB;padding-top:12px;gap:8px;">
+            <button id="m-cancel" type="button" style="border:1px solid #DCE5F0;background:#F8FAFC;color:#1D4ED8;font-weight:600;border-radius:10px;padding:9px;cursor:pointer;">Cancel</button>
+            <button id="m-delete" type="button" style="border:none;background:#EF4444;color:#fff;font-weight:600;border-radius:10px;padding:9px;cursor:pointer;">Delete</button>
+          </div>
+        `;
+        document.getElementById('m-cancel').onclick = () => { modalOverlay.style.display = 'none'; };
+        document.getElementById('m-delete').onclick = () => {
+          const idx = state[listKey].findIndex((x) => x.id === item.id);
+          if (idx > -1) {
+            state.lastDeleted = { list: listKey, item: state[listKey][idx], index: idx };
+            state[listKey].splice(idx, 1);
+            showToast(`Removed "${item.title}"`, true);
+          }
+          modalOverlay.style.display = 'none';
+          render();
+        };
+      }
+
+      function go(screen) {
+        clearTimeout(loadTimer);
+        state.screen = screen;
+        if (screen === 'loading') {
+          state.uploadDone = false;
+          render();
+          loadTimer = setTimeout(() => {
+            if (state.screen === 'loading') {
+              state.uploadDone = true;
+              render();
+            }
+          }, 950);
+          return;
+        }
+        render();
+      }
+
+      document.querySelectorAll('[data-go]').forEach((btn) => {
+        btn.addEventListener('click', () => go(btn.dataset.go));
+      });
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => go(btn.dataset.nav));
+      });
+
+      function filteredProducts(catFilter) {
+        return PRODUCTS.filter((p) => {
+          const matchCat = !catFilter || catFilter === 'All' || p.cat === catFilter;
+          const q = state.search.trim().toLowerCase();
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+      }
+
+      function renderProductGrid(items, isAr) {
+        return `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            ${items
+              .map(
+                (p) => `
+              <div style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #EAECEF;box-shadow:0 2px 8px rgba(79,79,113,0.05);display:flex;flex-direction:column;">
+                <div data-try-id="${p.id}" style="position:relative;aspect-ratio:4/5;background:#F2F2F7;overflow:hidden;cursor:pointer;">
+                  <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+                  ${
+                    isAr
+                      ? `<span style="position:absolute;left:6px;bottom:6px;background:rgba(79,79,113,0.88);color:#fff;font-size:9px;font-weight:600;padding:2px 7px;border-radius:9999px;">Tap to Try On</span>`
+                      : ''
+                  }
+                </div>
+                <div style="padding:8px 9px;display:flex;align-items:flex-end;justify-content:space-between;gap:4px;">
+                  <div style="min-width:0;">
+                    <p style="margin:0;font-size:10px;line-height:1.25;font-weight:500;color:#1A1A1A;">${p.name}</p>
+                    <p style="margin:3px 0 0;font-size:11px;font-weight:700;color:#4F4F71;">${p.price}</p>
+                  </div>
+                  <button data-like-prod="${p.id}" type="button" style="border:none;background:none;padding:2px;font-size:15px;cursor:pointer;color:${p.liked ? '#8C95C4' : '#94A3B8'};">
+                    ${p.liked ? '♥' : '♡'}
+                  </button>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+      }
+
+      function render() {
+        document.querySelectorAll('[data-go]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.go === state.screen);
+        });
+        document.querySelectorAll('[data-nav]').forEach((b) => {
+          const active =
+            b.dataset.nav === state.screen ||
+            (b.dataset.nav === 'privacy' && (state.screen === 'ar' || state.screen === 'privacy')) ||
+            (b.dataset.nav === 'models' && (state.screen === 'models' || state.screen === 'customize' || state.screen === 'upload' || state.screen === 'loading'));
+          b.style.color = active ? '#4F4F71' : '#94A3B8';
+        });
+
+        const showBottom = ['home', 'ar', 'models', 'customize', 'saved'].includes(state.screen);
+        bottomNav.style.display = showBottom ? 'grid' : 'none';
+
+        if (state.screen === 'home') {
+          const prods = filteredProducts(null);
+          stage.innerHTML = `
+            <div style="padding:4px 16px 20px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <span style="font-size:18px;color:#4F4F71;">☰</span>
+                <span style="font-size:18px;color:#4F4F71;">🛍️</span>
+              </div>
+              <h1 style="margin:0 0 10px;font-size:22px;font-weight:700;color:#1A1A1A;">Hi, Alice</h1>
+
+              <div style="display:flex;gap:8px;margin-bottom:14px;">
+                <input id="home-search" type="search" value="${state.search}" placeholder="🔍  Search garments..." style="flex:1;border:1px solid #DCE0EE;border-radius:12px;padding:8px 12px;font-size:12px;background:#fff;outline:none;" />
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span style="font-size:13px;font-weight:600;color:#1A1A1A;">Activity</span>
+                <span style="font-size:11px;color:#64748B;">View All</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-bottom:16px;">
+                <button type="button" data-toast-pill="Season discounts unlocked" style="border:1px solid #E2E5F2;background:#fff;border-radius:12px;padding:8px 10px;font-size:11px;font-weight:500;color:#334155;cursor:pointer;">🎫 Discounts</button>
+                <button id="ar-entry-btn" type="button" style="border:2px solid #8C95C4;background:#fff;border-radius:12px;padding:8px 14px;font-size:11px;font-weight:700;color:#4F4F71;cursor:pointer;box-shadow:0 4px 12px rgba(140,149,196,0.22);">📷 AR Try-On</button>
+                <button type="button" data-toast-pill="Free delivery on all try-on orders" style="border:1px solid #E2E5F2;background:#fff;border-radius:12px;padding:8px 10px;font-size:11px;font-weight:500;color:#334155;cursor:pointer;">🚚 Free Delivery</button>
+              </div>
+
+              ${renderProductGrid(prods, false)}
+            </div>
+          `;
+          document.getElementById('ar-entry-btn').onclick = () => go('privacy');
+          document.getElementById('home-search').oninput = (e) => {
+            state.search = e.target.value;
+            render();
+            const inp = document.getElementById('home-search');
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          };
+          stage.querySelectorAll('[data-toast-pill]').forEach((b) => {
+            b.onclick = () => showToast(b.dataset.toastPill, false);
+          });
+        } else if (state.screen === 'privacy') {
+          stage.innerHTML = `
+            <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;background:#FAFAFE;">
+              <svg width="86" height="86" viewBox="0 0 100 100" fill="none" stroke="#4F4F71" stroke-width="3" style="margin-bottom:20px;">
+                <polygon points="50,8 88,28 88,72 50,92 12,72 12,28" fill="#EEF0FA"/>
+                <polyline points="12,28 50,48 88,28"/>
+                <line x1="50" y1="48" x2="50" y2="92"/>
+                <text x="27" y="69" fill="#4F4F71" stroke="none" font-size="28" font-weight="700" font-family="Space Grotesk, sans-serif">FR</text>
+              </svg>
+              <h2 style="margin:0 0 16px;font-size:28px;font-family:'Space Grotesk',serif;color:#1A1A1A;">Hold on there!</h2>
+              <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#334155;">
+                The next action accesses your <strong style="color:#4F4F71;">camera</strong><br/>and <strong style="color:#4F4F71;">album information</strong>.
+              </p>
+              <p style="margin:14px 0 28px;font-size:14px;font-weight:700;color:#1A1A1A;">Are you sure you want to continue?</p>
+
+              <button id="priv-continue" type="button" style="width:180px;background:#8C95C4;color:#fff;border:none;border-radius:9999px;padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(140,149,196,0.35);">Continue</button>
+              <button id="priv-cancel" type="button" style="margin-top:12px;background:none;border:none;color:#64748B;font-size:12px;font-weight:500;cursor:pointer;">Use manual sliders instead →</button>
+            </div>
+          `;
+          document.getElementById('priv-continue').onclick = () => go('ar');
+          document.getElementById('priv-cancel').onclick = () => go('customize');
+        } else if (state.screen === 'ar') {
+          const activeModel = MODELS.find((m) => m.id === state.activeModelId) || MODELS[0];
+          const triedProd = PRODUCTS.find((p) => p.id === state.tryOnProductId);
+          const backdropImg = triedProd ? triedProd.tryImg : state.useModelBackdrop ? activeModel.img : '/images/projects/fitrealm/orig/ar-room.webp';
+          const prods = filteredProducts(state.arCat);
+
+          stage.innerHTML = `
+            <div style="display:flex;flex-direction:column;">
+              <div style="position:relative;height:276px;background:#1E2436;overflow:hidden;">
+                <img src="${backdropImg}" alt="AR view" style="width:100%;height:100%;object-fit:cover;object-position:top center;" />
+                <div style="position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;">
+                  <button id="ar-back" type="button" style="border:none;background:rgba(255,255,255,0.9);color:#1A1A1A;border-radius:9999px;width:30px;height:30px;font-weight:700;cursor:pointer;">←</button>
+                  <span style="background:rgba(26,26,26,0.72);color:#fff;font-size:10px;padding:4px 10px;border-radius:9999px;backdrop-filter:blur(4px);">
+                    ${triedProd ? `Trying: ${triedProd.name}` : state.useModelBackdrop ? `Model: ${activeModel.name}` : 'Live AR Camera Feed'}
+                  </span>
+                </div>
+
+                <!-- Original Floating Pills: Use your photo & Create Model -->
+                <div style="position:absolute;left:12px;bottom:14px;display:flex;flex-direction:column;gap:6px;">
+                  <button id="btn-use-photo" type="button" style="border:none;background:rgba(255,255,255,0.94);color:#1A1A1A;font-size:10px;font-weight:600;padding:5px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.16);cursor:pointer;display:flex;align-items:center;gap:5px;">
+                    🖼️ <span>${state.useModelBackdrop || triedProd ? 'Switch Back to Room' : 'Use your photo'}</span>
+                  </button>
+                  <button id="btn-create-model" type="button" style="border:none;background:rgba(255,255,255,0.94);color:#4F4F71;font-size:10px;font-weight:700;padding:5px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.16);cursor:pointer;display:flex;align-items:center;gap:5px;">
+                    ➕ <span>Create Model</span>
+                  </button>
+                </div>
+
+                <!-- Camera Shutter Ring -->
+                <button id="btn-shutter" type="button" title="Capture Fit" style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:42px;height:42px;border-radius:9999px;border:3px solid #fff;background:rgba(255,255,255,0.32);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.25);"></button>
+              </div>
+
+              <!-- Drawer Catalog Sheet -->
+              <div style="background:#F5F5FA;padding:12px 14px 20px;border-radius:20px 20px 0 0;margin-top:-12px;position:relative;z-index:5;">
+                <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#4F4F71;">Search & Browse</p>
+                <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+                  ${['All', 'Dresses', 'T-shirt', 'Jeans']
+                    .map(
+                      (c) => `
+                    <button data-cat="${c}" type="button" style="border:none;border-radius:8px;padding:5px 11px;font-size:11px;font-weight:600;cursor:pointer;background:${state.arCat === c ? '#4F4F71' : '#8C95C4'};color:#fff;">
+                      ${c}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+                ${
+                  prods.length
+                    ? renderProductGrid(prods, true)
+                    : `<p style="text-align:center;font-size:12px;color:#64748B;padding:24px 0;">No items under "${state.arCat}" — switch to All or T-shirt / Dresses.</p>`
+                }
+              </div>
+            </div>
+          `;
+          document.getElementById('ar-back').onclick = () => go('home');
+          document.getElementById('btn-use-photo').onclick = () => {
+            state.tryOnProductId = null;
+            state.useModelBackdrop = !state.useModelBackdrop;
+            render();
+          };
+          document.getElementById('btn-create-model').onclick = () => go('upload');
+          document.getElementById('btn-shutter').onclick = () => {
+            showToast('Captured virtual fitting to History!', false);
+          };
+          stage.querySelectorAll('[data-cat]').forEach((b) => {
+            b.onclick = () => {
+              state.arCat = b.dataset.cat;
+              render();
+            };
+          });
+        } else if (state.screen === 'upload') {
+          stage.innerHTML = `
+            <div style="min-height:100%;background:linear-gradient(180deg,#DCDDF0 0%,#F5F5FA 34%);padding:12px 16px 24px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <button id="up-back" type="button" style="border:none;background:none;font-size:18px;color:#1A1A1A;cursor:pointer;">←</button>
+                <button id="up-close" type="button" style="border:1.5px solid #4F4F71;background:none;border-radius:9999px;width:24px;height:24px;font-size:12px;color:#4F4F71;cursor:pointer;">✕</button>
+              </div>
+              <h2 style="margin:0 0 6px;text-align:center;font-size:20px;font-weight:700;color:#1A1A1A;">Creating fitting models</h2>
+              <p style="margin:0 0 14px;text-align:center;font-size:11px;line-height:1.4;color:#4F4F71;">
+                Please upload a <strong>single frontal half-body or full-body</strong> photo of a tight fitting dress
+              </p>
+
+              <!-- 2 Green-Check Good Examples -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+                <div style="background:#E8EAEF;border-radius:14px;overflow:hidden;border:2px solid #22C55E;">
+                  <img src="/images/projects/fitrealm/orig/good-full.webp" alt="Full body guide" style="width:100%;height:190px;object-fit:cover;" />
+                </div>
+                <div style="background:#E8EAEF;border-radius:14px;overflow:hidden;border:2px solid #22C55E;">
+                  <img src="/images/projects/fitrealm/orig/good-half.webp" alt="Half body guide" style="width:100%;height:190px;object-fit:cover;" />
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:8px;margin:10px 0;">
+                <div style="flex:1;height:1px;background:#CBD5E1;"></div>
+                <span style="font-size:10px;color:#64748B;">Wrong example</span>
+                <div style="flex:1;height:1px;background:#CBD5E1;"></div>
+              </div>
+
+              <!-- 3 Red-Cross Wrong Examples -->
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;">
+                <div style="text-align:center;">
+                  <img src="/images/projects/fitrealm/orig/bad-dark.webp" alt="Deep environment" style="width:100%;height:112px;object-fit:cover;border-radius:10px;" />
+                  <p style="margin:4px 0 0;font-size:9px;color:#475569;">Deep environment</p>
+                </div>
+                <div style="text-align:center;">
+                  <img src="/images/projects/fitrealm/orig/bad-wide.webp" alt="Wide clothes" style="width:100%;height:112px;object-fit:cover;border-radius:10px;" />
+                  <p style="margin:4px 0 0;font-size:9px;color:#475569;">Wide Clothes</p>
+                </div>
+                <div style="text-align:center;">
+                  <img src="/images/projects/fitrealm/orig/bad-multi.webp" alt="Multiple people" style="width:100%;height:112px;object-fit:cover;border-radius:10px;" />
+                  <p style="margin:4px 0 0;font-size:9px;color:#475569;">Multiple people</p>
+                </div>
+              </div>
+
+              <div style="text-align:center;">
+                <button id="up-continue" type="button" style="width:168px;background:#fff;border:1.5px solid #F59E0B;color:#4F4F71;border-radius:9999px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(79,79,113,0.12);">Continue</button>
+                <div>
+                  <button id="up-manage" type="button" style="margin-top:10px;background:none;border:none;color:#4F4F71;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;">Manage the Model →</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('up-back').onclick = () => go('ar');
+          document.getElementById('up-close').onclick = () => go('home');
+          document.getElementById('up-continue').onclick = () => go('loading');
+          document.getElementById('up-manage').onclick = () => go('models');
+        } else if (state.screen === 'loading') {
+          if (!state.uploadDone) {
+            stage.innerHTML = `
+              <div style="height:100%;background:#8C95C4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
+                <div style="width:230px;background:#EAEAF3;border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,0.14);">
+                  <div class="spinner-ring" style="margin:0 auto 14px;width:44px;height:44px;border-radius:9999px;border:5px solid #CBD5E1;border-top-color:#4F4F71;"></div>
+                  <p style="margin:0;font-size:16px;font-weight:600;color:#1A1A1A;">loading......</p>
+                </div>
+                <button id="skip-load" type="button" style="margin-top:26px;background:#fff;color:#4F4F71;border:none;border-radius:12px;padding:10px 32px;font-size:13px;font-weight:600;cursor:pointer;">Continue</button>
+              </div>
+            `;
+            document.getElementById('skip-load').onclick = () => {
+              clearTimeout(loadTimer);
+              state.uploadDone = true;
+              render();
+            };
+          } else {
+            stage.innerHTML = `
+              <div style="height:100%;background:#8C95C4;display:flex;flex-direction:column;">
+                <div style="padding:36px 20px 28px;text-align:center;">
+                  <h2 style="margin:0;font-size:28px;font-weight:700;color:#fff;">Successful !</h2>
+                </div>
+                <div style="flex:1;background:#F5F5FA;border-radius:28px 28px 0 0;padding:48px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;">
+                  <div style="width:66px;height:66px;border-radius:9999px;background:#D6DAEC;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                    <div style="width:36px;height:36px;border-radius:9999px;background:#7B85BA;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;">✓</div>
+                  </div>
+                  <p style="margin:0 0 36px;font-size:19px;font-weight:700;color:#1A1A1A;">Upload Success!</p>
+                  <button id="succ-next" type="button" style="width:168px;background:#fff;border:1px solid #E2E5F2;color:#4F4F71;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(79,79,113,0.1);">Manage Models →</button>
+                </div>
+              </div>
+            `;
+            document.getElementById('succ-next').onclick = () => go('models');
+          }
+        } else if (state.screen === 'models') {
+          stage.innerHTML = `
+            <div style="min-height:100%;background:linear-gradient(180deg,#C9CCE6 0%,#F5F5FA 30%);padding:12px 16px 24px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <button id="mod-back" type="button" style="border:none;background:none;font-size:18px;color:#1A1A1A;cursor:pointer;">←</button>
+                <span style="font-size:12px;font-weight:600;color:#4F4F71;">Saved Models (4)</span>
+                <button id="mod-add" type="button" style="border:none;background:#fff;border-radius:9999px;padding:4px 10px;font-size:11px;font-weight:600;color:#4F4F71;cursor:pointer;">+ New</button>
+              </div>
+              <h2 style="margin:0 0 14px;font-size:20px;font-weight:700;color:#1A1A1A;">Manage models</h2>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                ${MODELS.map((m) => {
+                  const sel = state.activeModelId === m.id;
+                  return `
+                    <div data-select-model="${m.id}" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;">
+                      <div style="width:100%;aspect-ratio:3/4.2;border-radius:16px;overflow:hidden;border:${sel ? '2.5px solid #4F4F71' : '1px solid #DCE0EE'};background:#fff;box-shadow:${sel ? '0 8px 18px rgba(79,79,113,0.18)' : '0 2px 6px rgba(0,0,0,0.05)'};">
+                        <img src="${m.img}" alt="${m.name}" style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+                      </div>
+                      <span style="width:20px;height:20px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:${sel ? '#7B85BA' : '#E2E5F2'};color:#fff;">
+                        ${sel ? '✓' : ''}
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="margin-top:20px;text-align:center;">
+                <button id="mod-adjust" type="button" style="width:210px;background:#fff;border:1px solid #8C95C4;color:#4F4F71;border-radius:12px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(79,79,113,0.12);">Adjust Body Shape &amp; Skin →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('mod-back').onclick = () => go('upload');
+          document.getElementById('mod-add').onclick = () => go('upload');
+          document.getElementById('mod-adjust').onclick = () => go('customize');
+          stage.querySelectorAll('[data-select-model]').forEach((el) => {
+            el.onclick = () => {
+              state.activeModelId = el.dataset.selectModel;
+              render();
+            };
+          });
+        } else if (state.screen === 'customize') {
+          const activeModel = MODELS.find((m) => m.id === state.activeModelId) || MODELS[0];
+          const hPct = Math.round(((state.heightCm - 145) / (195 - 145)) * 100);
+          const wPct = Math.round(((state.weightKg - 38) / (90 - 38)) * 100);
+          stage.innerHTML = `
+            <div style="min-height:100%;background:linear-gradient(180deg,#C9CCE6 0%,#F5F5FA 32%);padding:12px 16px 24px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <button id="cus-back" type="button" style="border:none;background:none;font-size:18px;color:#1A1A1A;cursor:pointer;">←</button>
+                <span style="font-size:11px;font-weight:600;color:#4F4F71;">Parametric Studio</span>
+                <button id="cus-close" type="button" style="border:1.5px solid #4F4F71;background:none;border-radius:9999px;width:24px;height:24px;font-size:12px;color:#4F4F71;cursor:pointer;">✕</button>
+              </div>
+
+              <h2 style="margin:0 0 12px;text-align:center;font-size:18px;line-height:1.25;font-weight:700;color:#1A1A1A;">Adjusting the model&rsquo;s<br/>body shape</h2>
+
+              <!-- Live Metric Banner -->
+              <div style="background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(79,79,113,0.1);margin-bottom:14px;">
+                <img src="${activeModel.img}" alt="Selected avatar" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;object-position:top;border:1.5px solid #8C95C4;" />
+                <div id="live-hw-readout" style="flex:1;font-size:16px;font-weight:600;color:#7B85BA;">
+                  ${state.heightCm} Cm / ${state.weightKg} kg
+                </div>
+                <span style="font-size:13px;color:#64748B;">✏️</span>
+              </div>
+
+              <!-- Interactive UI-Layouts-Inspired Static Range Sliders -->
+              <div style="background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:14px;border:1px solid #EAECEF;">
+                <div style="margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#334155;margin-bottom:6px;">
+                    <span>Height</span>
+                    <span id="lbl-h" style="color:#4F4F71;">${state.heightCm} cm</span>
+                  </div>
+                  <input id="range-h" type="range" min="145" max="195" value="${state.heightCm}" class="fit-range" style="--pct:${hPct}%;" />
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#334155;margin-bottom:6px;">
+                    <span>Weight</span>
+                    <span id="lbl-w" style="color:#4F4F71;">${state.weightKg} kg</span>
+                  </div>
+                  <input id="range-w" type="range" min="38" max="90" value="${state.weightKg}" class="fit-range" style="--pct:${wPct}%;" />
+                </div>
+              </div>
+
+              <!-- 5 Skin Colors -->
+              <p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#1A1A1A;">Select skin color</p>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;text-align:center;">
+                ${SKIN_TONES.map((s) => {
+                  const act = state.skinTone === s.id;
+                  return `
+                    <button data-skin="${s.id}" type="button" style="border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;">
+                      <span style="width:36px;height:36px;border-radius:9999px;background:${s.color};border:${act ? '2.5px solid #4F4F71' : '1.5px solid rgba(0,0,0,0.08)'};display:block;"></span>
+                      <span style="font-size:10px;color:#475569;">${s.id}</span>
+                      <span style="width:14px;height:14px;border-radius:9999px;background:${act ? '#7B85BA' : '#E2E5F2'};color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;">${act ? '✓' : ''}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- 5 Labeled Body Shapes -->
+              <p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#1A1A1A;">Select body shape</p>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px;text-align:center;">
+                ${BODY_SHAPES.map((b) => {
+                  const act = state.bodyShape === b.id;
+                  return `
+                    <button data-shape="${b.id}" type="button" style="border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;">
+                      <svg width="36" height="36" viewBox="0 0 40 36" fill="${act ? '#7B85BA' : '#A9B1D4'}">${b.svg}</svg>
+                      <span style="font-size:9px;line-height:1.15;color:#475569;min-height:20px;">${b.id}</span>
+                      <span style="width:14px;height:14px;border-radius:9999px;background:${act ? '#7B85BA' : '#E2E5F2'};color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;">${act ? '✓' : ''}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="text-align:center;">
+                <button id="cus-save" type="button" style="width:170px;background:#fff;border:1px solid #8C95C4;color:#4F4F71;border-radius:12px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(79,79,113,0.12);">Continue</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('cus-back').onclick = () => go('models');
+          document.getElementById('cus-close').onclick = () => go('home');
+          document.getElementById('cus-save').onclick = () => {
+            showToast(`Saved ${state.heightCm}cm / ${state.weightKg}kg (${state.bodyShape})`, false);
+            go('ar');
+          };
+          const rh = document.getElementById('range-h');
+          const rw = document.getElementById('range-w');
+          rh.oninput = (e) => {
+            state.heightCm = Number(e.target.value);
+            const pct = Math.round(((state.heightCm - 145) / 50) * 100);
+            rh.style.setProperty('--pct', pct + '%');
+            document.getElementById('lbl-h').textContent = state.heightCm + ' cm';
+            document.getElementById('live-hw-readout').textContent = `${state.heightCm} Cm / ${state.weightKg} kg`;
+          };
+          rw.oninput = (e) => {
+            state.weightKg = Number(e.target.value);
+            const pct = Math.round(((state.weightKg - 38) / 52) * 100);
+            rw.style.setProperty('--pct', pct + '%');
+            document.getElementById('lbl-w').textContent = state.weightKg + ' kg';
+            document.getElementById('live-hw-readout').textContent = `${state.heightCm} Cm / ${state.weightKg} kg`;
+          };
+          stage.querySelectorAll('[data-skin]').forEach((b) => {
+            b.onclick = () => { state.skinTone = b.dataset.skin; render(); };
+          });
+          stage.querySelectorAll('[data-shape]').forEach((b) => {
+            b.onclick = () => { state.bodyShape = b.dataset.shape; render(); };
+          });
+        } else if (state.screen === 'saved') {
+          const isHist = state.savedTab === 'History';
+          const listKey = isHist ? 'hist' : 'favs';
+          const items = state[listKey];
+
+          stage.innerHTML = `
+            <div style="min-height:100%;background:linear-gradient(180deg,#C9CCE6 0%,#F5F5FA 28%);padding:12px 16px 24px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <button id="sav-back" type="button" style="border:none;background:none;font-size:18px;color:#1A1A1A;cursor:pointer;">←</button>
+                <div style="display:flex;gap:18px;font-size:15px;">
+                  <button data-tab="History" type="button" style="border:none;background:none;cursor:pointer;font-weight:${isHist ? '700' : '500'};color:${isHist ? '#1A1A1A' : '#64748B'};border-bottom:${isHist ? '2px solid #4F4F71' : '2px solid transparent'};padding-bottom:4px;">History</button>
+                  <button data-tab="Favourite" type="button" style="border:none;background:none;cursor:pointer;font-weight:${!isHist ? '700' : '500'};color:${!isHist ? '#1A1A1A' : '#64748B'};border-bottom:${!isHist ? '2px solid #4F4F71' : '2px solid transparent'};padding-bottom:4px;">Favourite</button>
+                </div>
+                <button id="sav-close" type="button" style="border:1.5px solid #4F4F71;background:none;border-radius:9999px;width:24px;height:24px;font-size:12px;color:#4F4F71;cursor:pointer;">✕</button>
+              </div>
+
+              ${
+                items.length
+                  ? `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+                  ${items
+                    .map(
+                      (it) => `
+                    <div style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E5E7F3;display:flex;flex-direction:column;">
+                      <div style="position:relative;aspect-ratio:4/4.8;background:#F8FAFC;overflow:hidden;">
+                        <img src="${it.img}" alt="${it.title}" style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+                        <button data-share="${it.title}" type="button" title="Share" style="position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:9999px;border:none;background:rgba(255,255,255,0.92);font-size:11px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.12);">🔗</button>
+                      </div>
+                      <div style="padding:7px 9px;display:flex;align-items:center;justify-content:space-between;">
+                        <button data-del-id="${it.id}" type="button" title="Delete" style="border:none;background:none;cursor:pointer;font-size:14px;color:#64748B;">🗑️</button>
+                        <button data-toggle-fav="${it.id}" type="button" style="border:none;background:none;cursor:pointer;font-size:16px;color:${it.liked ? '#7B85BA' : '#94A3B8'};">${it.liked ? '♥' : '♡'}</button>
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              `
+                  : `<p style="text-align:center;font-size:13px;color:#64748B;padding:48px 16px;">Empty list — tap any garment heart or restore deleted items via Undo.</p>`
+              }
+            </div>
+          `;
+          document.getElementById('sav-back').onclick = () => go('home');
+          document.getElementById('sav-close').onclick = () => go('home');
+          stage.querySelectorAll('[data-tab]').forEach((b) => {
+            b.onclick = () => { state.savedTab = b.dataset.tab; render(); };
+          });
+          stage.querySelectorAll('[data-share]').forEach((b) => {
+            b.onclick = () => showToast(`Shared link for "${b.dataset.share}"`, false);
+          });
+          stage.querySelectorAll('[data-del-id]').forEach((b) => {
+            b.onclick = () => {
+              const found = state[listKey].find((x) => x.id === b.dataset.delId);
+              if (found) openDeleteModal(listKey, found);
+            };
+          });
+          stage.querySelectorAll('[data-toggle-fav]').forEach((b) => {
+            b.onclick = () => {
+              const found = state[listKey].find((x) => x.id === b.dataset.toggleFav);
+              if (found) { found.liked = !found.liked; render(); }
+            };
+          });
+        }
+
+        // Shared binders for product likes & AR try-on taps
+        stage.querySelectorAll('[data-like-prod]').forEach((b) => {
+          b.onclick = (e) => {
+            e.stopPropagation();
+            const prod = PRODUCTS.find((p) => p.id === b.dataset.likeProd);
+            if (prod) {
+              prod.liked = !prod.liked;
+              showToast(prod.liked ? `Saved "${prod.name}"` : `Removed "${prod.name}" from Favourites`, false);
+              render();
+            }
+          };
+        });
+        stage.querySelectorAll('[data-try-id]').forEach((el) => {
+          el.onclick = () => {
+            state.tryOnProductId = el.dataset.tryId;
+            if (state.screen === 'home') go('privacy');
+            else render();
+          };
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
