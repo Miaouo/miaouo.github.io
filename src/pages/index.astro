@@ -19,8 +19,8 @@ const marqueeItems = [
   'INTERACTION DESIGN',
 ];
 
-// Strictly reverse-chronological (2025 -> 2025 -> 2025 -> 2023)
-const [firstFeatured, secondFeatured, thirdFeatured, fourthFeatured] = PROJECTS.filter((p) => p.featured);
+// Strictly reverse-chronological (2025 -> 2025 -> 2025 -> 2023 -> 2023)
+const [firstFeatured, secondFeatured, thirdFeatured, fourthFeatured, fifthFeatured] = PROJECTS.filter((p) => p.featured);
 
 const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
   badge: proj.order,
@@ -240,7 +240,7 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
         )}
 
         {secondFeatured && (
-          <div class="arch-grid-cell min-w-0 md:col-span-7">
+          <div class="arch-grid-cell min-w-0 md:col-span-6">
             <ParallaxBentoCard
               client:visible
               slug={secondFeatured.slug}
@@ -261,7 +261,7 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
         )}
 
         {thirdFeatured && (
-          <div class="arch-grid-cell min-w-0 md:col-span-5">
+          <div class="arch-grid-cell min-w-0 md:col-span-6">
             <ParallaxBentoCard
               client:visible
               slug={thirdFeatured.slug}
@@ -282,7 +282,7 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
         )}
 
         {fourthFeatured && (
-          <div class="arch-grid-cell min-w-0 md:col-span-12">
+          <div class="arch-grid-cell min-w-0 md:col-span-6">
             <ParallaxBentoCard
               client:visible
               slug={fourthFeatured.slug}
@@ -298,8 +298,27 @@ const archiveTimelineItems: TimelineEntry[] = PROJECTS.map((proj) => ({
               roleZh={fourthFeatured.role.zh}
               imgSrc={fourthFeatured.cardImage || fourthFeatured.heroImage}
               imgAlt={fourthFeatured.heroAlt}
-              wide={true}
-              reversed={true}
+            />
+          </div>
+        )}
+
+        {fifthFeatured && (
+          <div class="arch-grid-cell min-w-0 md:col-span-6">
+            <ParallaxBentoCard
+              client:visible
+              slug={fifthFeatured.slug}
+              order={fifthFeatured.order}
+              year={fifthFeatured.year}
+              titleEn={fifthFeatured.title.en}
+              titleZh={fifthFeatured.title.zh}
+              taglineEn={fifthFeatured.tagline.en}
+              taglineZh={fifthFeatured.tagline.zh}
+              categoryEn={fifthFeatured.category.en}
+              categoryZh={fifthFeatured.category.zh}
+              roleEn={fifthFeatured.role.en}
+              roleZh={fifthFeatured.role.zh}
+              imgSrc={fifthFeatured.cardImage || fifthFeatured.heroImage}
+              imgAlt={fifthFeatured.heroAlt}
             />
           </div>
         )}

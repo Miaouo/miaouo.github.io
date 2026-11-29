@@ -101,9 +101,11 @@ export function ParallaxBentoCard({
     </div>
   );
 
+  const isContained = slug === 'fitrealm' && !wide;
+
   const imageBlock = (
     <div
-      className={`relative overflow-hidden bg-[#EDF3F9] ${wide ? 'aspect-[16/10] lg:aspect-auto lg:min-h-[360px]' : 'aspect-[16/10] w-full'}`}
+      className={`relative overflow-hidden ${isContained ? 'bg-white' : 'bg-[#EDF3F9]'} ${wide ? 'aspect-[16/10] lg:aspect-auto lg:min-h-[360px]' : 'aspect-[4/3] w-full'}`}
       style={{
         transform: tilt.active ? 'translateZ(20px)' : 'translateZ(0px)',
         transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -113,7 +115,7 @@ export function ParallaxBentoCard({
         src={imgSrc}
         alt={imgAlt}
         loading="eager"
-        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.035]"
+        className={`h-full w-full ${isContained ? 'object-contain p-2' : 'object-cover object-center'} transition-transform duration-500 group-hover:scale-[1.03]`}
       />
     </div>
   );

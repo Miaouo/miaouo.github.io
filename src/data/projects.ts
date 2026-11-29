@@ -418,8 +418,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: 'Web 数据可视化应用 · 交互开发',
     },
     year: '2025',
-    heroImage: '/images/projects/cleanzone/cover-hero.webp',
-    heroAlt: 'CleanZone Insight modern light-mode environmental dashboard mockup over cool porcelain backdrop',
+    heroImage: '/images/projects/cleanzone/cover-showcase.webp',
+    heroAlt: 'CleanZone Insight browser mockup showcasing data-driven office cleaning landing page and real-time zone cards',
     role: {
       en: 'Solo Designer & Front-End Developer',
       zh: '独立设计与前端开发',
@@ -654,8 +654,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: '参与式共创 · 情绪关怀设计',
     },
     year: '2025',
-    heroImage: '/images/projects/moonphase/cover-art.webp',
-    heroAlt: 'Poetic cool-toned watercolor artwork of lunar crescent phases over serene porcelain horizons',
+    heroImage: '/images/projects/moonphase/cover-lune.webp',
+    heroAlt: 'MoonPhase (LUNE) cover showcasing April mood calendar and Emotion Journal screens over soft lavender backdrop',
     role: {
       en: 'Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
       zh: '工作坊主引导师（Facilitator A）与伦理方案迭代',
@@ -1177,8 +1177,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: '多端协同体验 · 手机 / iPad / CarPlay',
     },
     year: '2023',
-    heroImage: '/images/projects/parkio/ipad-onboarding.webp',
-    heroAlt: 'PARKIO iPad Landscape multi-screen onboarding and vehicle selection flow',
+    heroImage: '/images/projects/parkio/cover-devices.webp',
+    heroAlt: 'PARKIO multi-device cover showcasing iPhone mobile hub and Landscape iPad 3D vehicle welcome screen',
     role: {
       en: 'iPad UX Designer, Narrative & Video Lead (30% Team Share)',
       zh: 'iPad 端架构、文案与原型动画负责人',
@@ -1344,6 +1344,14 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
       {
+        src: '/images/projects/parkio/ipad-onboarding.webp',
+        caption: {
+          en: 'iPad Landscape Onboarding — Six-screen horizontal sign-up, vehicle selection, payment & home flow',
+          zh: '横屏 iPad 引导与主页流 — 注册、车型选择、支付绑定与首页车场检索六步串联',
+        },
+        span: 'wide',
+      },
+      {
         src: '/images/projects/parkio/ipad-booking.webp',
         caption: {
           en: 'iPad Landscape Booking — Persistent left side rail with split bay map & schedule',
@@ -1446,7 +1454,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     slug: 'campus-fire-vr',
     order: '06',
-    featured: false,
+    featured: true,
     filterGroup: 'experience',
     title: {
       en: 'Campus Fire VR — Dual-Module Educational Rescue Sim',
@@ -1462,8 +1470,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: '教育虚拟现实 · 可下载运行原型',
     },
     year: '2023',
-    heroImage: '/images/projects/campus-fire-vr/cover-vr.webp',
-    heroAlt: 'Stylized 3D isometric cutaway illustration of a modern university classroom VR fire escape simulation',
+    heroImage: '/images/projects/campus-fire-vr/cover-screens.webp',
+    heroAlt: 'Campus Fire VR dual-device mockup showcasing Unity classroom emergency landline prompt on iMac and fire simulation on MacBook',
     role: {
       en: 'Solo VR Designer & Unity Developer',
       zh: '独立 VR 设计与 Unity 开发',
