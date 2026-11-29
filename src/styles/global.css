@@ -192,18 +192,29 @@ span.hero-line-inner {
   will-change: transform;
 }
 
-@keyframes botanicalFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
   }
-  50% {
-    transform: translate3d(4px, -6px, 0) rotate(1deg);
+  45%, 100% {
+    transform: translateX(260%) skewX(-20deg);
   }
 }
 
-.botanical-float {
-  animation: botanicalFloat 9s ease-in-out infinite;
-  will-change: transform;
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: shimmerSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes lanyardSway {
@@ -305,9 +316,12 @@ span.hero-line-inner {
   .animate-particle,
   .aura-blob,
   .aura-blob-alt,
-  .botanical-float,
   .lanyard-rig {
     animation: none !important;
+  }
+  .btn-shimmer::after {
+    animation: none !important;
+    display: none;
   }
   .polaroid-card,
   .project-card,

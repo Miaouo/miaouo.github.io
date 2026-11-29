@@ -127,12 +127,12 @@ export const PROJECTS: CaseStudy[] = [
       { value: '3 Flows', label: { en: 'Budget Overview, Child Goals & Reflection', zh: '预算概览、子女目标与月度复盘三核心流' } },
     ],
     hmw: {
-      en: 'How might we help newly solo-parenting mothers see upcoming expenses clearly and plan for their children’s needs—without jargon or opaque bank requests that heighten anxiety?',
-      zh: '我们如何帮助刚进入单亲抚养期的妈妈清晰掌握即将到来的账单与子女开支规划，同时避免晦涩术语与毫无解释的隐私索取进一步加剧焦虑？',
+      en: 'Single mothers with limited income face high living costs, childcare fees, time poverty, and fragmented support. How can an interactive companion help visualise finances and goals calmly without adding cognitive overload?',
+      zh: '低收入单亲妈妈同时面临育儿开销、时间匮乏与缺乏支持的重压。产品如何通过清晰简单的交互协助规划家庭预算与子女目标，同时不带来额外的信息负担？',
     },
     approach: {
-      en: 'We grounded the problem in Australian Bureau of Statistics solo-parent data, synthesized a focused persona (Kathryn Darcy), and used a weighted Decision Matrix to choose calm budgeting over social-heavy clutter. Mid-fidelity moderated think-aloud tests directly drove the consolidation of scattered budgets and the addition of transparent bank-consent explainers.',
-      zh: '团队立足澳洲统计局（ABS）单亲家庭客观数据，凝练核心人物画像 Kathryn Darcy，并通过决策矩阵确定“低压力预算陪伴”而非泛社交的方向。随后通过中保真出声思考测试定位路径干扰与隐私疑虑，砍掉拼团社交模块并补入清晰的前置授权解释。',
+      en: 'We grounded the problem in Australian single-parent data (ABS, 2024: ~78% of single-parent households are single mothers aged 25–44), compared existing apps (Snoop for budgeting vs. Frolo for community—neither combines both), and refined the mid-fidelity prototype through user testing interviews and Think-Aloud sessions.',
+      zh: '团队基于澳洲统计局数据（2024 年单亲家庭约 78% 由母亲承担）并比对现有产品（Snoop 缺情感照料、Frolo 缺财务管理），先通过决策矩阵收束方向，再依据中期用户测试与出声思考反馈迭代精简原型。',
     },
     figmaUrl:
       'https://www.figma.com/proto/EQpfY7KowL6Ldi8EEs1kQd/DECO3200-Prototype?node-id=5789-10784&t=vQRR7LQoiZdARVjx-1&scaling=min-zoom&content-scaling=fixed&page-id=5789%3A2960&starting-point-node-id=5789%3A10784&show-proto-sidebar=1',
@@ -180,16 +180,16 @@ export const PROJECTS: CaseStudy[] = [
     ],
     painBridges: [
       {
-        userSays: { en: '“Uploading my bank statement without knowing why feels intrusive.”', zh: '“还没告诉我拿去干嘛就让传银行流水，太没有安全感了。”' },
-        response: { en: 'Added dedicated “Why Bank Statement” onboarding slides and per-toggle privacy switches inside Profile.', zh: '前置独立的“为何需要银行流水”安全说明页，并在个人中心开放细粒度权限开关。' },
+        userSays: { en: '“Participants did not realise they were using Bulk-Buy, and saw the To-Do List as redundant alongside three main tabs.”', zh: '“多数测试者压根没反应过来拼团页怎么用，也觉得待办清单功能跟普通备忘录重复，放在一起很杂乱。”' },
+        response: { en: 'Removed Bulk-Buy and To-Do List completely so the entire app focuses cleanly on budgeting and Set Goal tracking.', zh: '彻底删除拼团（Bulk-Buy）与待办清单模块，让整个应用回归预算管理与子女目标追踪主线。' },
       },
       {
-        userSays: { en: '“Switching between household and personal budgets exhausts me.”', zh: '“家庭预算和个人预算拆成两张表，每天记账心好累。”' },
-        response: { en: 'Unified total balance, Upcoming Bills, and child-specific bars into one calm Home overview.', zh: '合并散落预算视图，在首页集中展示可用余钱、临近账单与子女专项开支条。' },
+        userSays: { en: '“In the Bills and Budget module, testers found it hard to distinguish between ‘remaining budget’ and ‘expenditure proportion’.”', zh: '“在账单与预算页，测试者很难分清‘剩余可用预算’和‘支出百分比’到底各自代表什么。”' },
+        response: { en: 'Replaced dense ratios with plain remaining dollar amounts, child-specific profiles, and Upcoming Bills.', zh: '少用让人迷惑的比例推算，直接给出具体可用的美元余额、子女专项开销条与待缴账单。' },
       },
       {
-        userSays: { en: '“Group-buying posts distract me when I just need to pay water bills.”', zh: '“我只是想搞清楚下周水电费够不够，社区拼团信息太吵了。”' },
-        response: { en: 'Stripped out peripheral social bloat so core transitions focus purely on financial breathing room.', zh: '在终版果断移除偏离主线的社区拼团内容，把视觉空间全留给预算核心任务。' },
+        userSays: { en: '“Users wanted to understand why each financial question is asked and be able to skip bank card details.”', zh: '“首次登录就要问银行敏感信息，大家会担心隐私安不安全，希望能看懂为什么要填、甚至可以先跳过。”' },
+        response: { en: 'Added guided onboarding slides explaining privacy first, collecting only income sources and main expenses instead of cards or PINs.', zh: '补充了步骤清晰的新手引导与“为何需要银行流水”说明页，前期仅收集收入来源和日常大类开销，不索要银行卡号或密码。' },
       },
     ],
     features: [
@@ -217,47 +217,47 @@ export const PROJECTS: CaseStudy[] = [
     ],
     decisions: [
       {
-        title: { en: 'Concrete Dollars Over Dense Ratios', zh: '具象可用金额优先于抽象比例饼图' },
+        title: { en: 'Cutting Bulk-Buy & To-Do List After Testing', zh: '测试后砍掉拼团（Bulk-Buy）与待办清单' },
         detail: {
-          en: 'Showing remaining dollars and Upcoming Bills on Home lets exhausted parents check affordability in under five seconds.',
-          zh: '在首页直接高亮“剩余可支配金额”和具体账单日，让疲惫的妈妈五秒内心里有底。',
+          en: 'Our biggest mid-fi issue was trying to resolve every problem in one app, which created cognitive overload and duplicated generic tools.',
+          zh: '初版贪多想把购物拼团、待办和理财全塞进来，结果测试反馈三个板块混在一起反而带来认知过载。',
         },
         tradeoff: {
-          en: 'Gives up multi-axis analytics on the first screen—moving detailed category charts one level deeper into Analysis.',
-          zh: '牺牲了首屏展示复杂多维统计图表的空间，将其下沉至二级分析页以换取零负担初印象。',
+          en: 'Giving up social/shopping breadth narrowed the value proposition strictly to everyday financial recovery.',
+          zh: '舍弃社区拼团等扩展卖点，集中空间打磨单亲家庭预算与子女教育储蓄核心链路。',
         },
       },
       {
-        title: { en: 'Consent Explainers Before Financial Input', zh: '先讲清加密与可控权，再谈数据导入' },
+        title: { en: 'Transparent Onboarding Without Cards or PINs', zh: '透明化隐私引导，前期不要求银行卡与密码' },
         detail: {
-          en: 'Placed “Why Bank Statement” and sole-caregiver context slides ahead of bank upload requests.',
-          zh: '把流水用途声明与独抚照护引导卡片前置到授权动作之前。',
+          en: 'Interviewees hesitated at abrupt data prompts, so onboarding now asks only broad income and expenses alongside clear privacy toggles.',
+          zh: '增加前序隐私说明页面与“可跳过”提示，明确告诉用户采集每项数据的真实用途。',
         },
         tradeoff: {
-          en: 'Adds two extra steps during onboarding, trading raw signup speed for crucial early trust.',
-          zh: '增加两步新手引导页，主动用一点点路径长度换取理财场景最珍贵的信任基础。',
+          en: 'Longer onboarding flow up front in exchange for emotional trust before financial syncing.',
+          zh: '比直接跳过引导多出几步确认流程，但能先打消独抚妈妈面对陌生财务软件时的顾虑。',
         },
       },
       {
-        title: { en: 'Supportive Milestones Over Urgent Red Warnings', zh: '温和正向复盘替代红色超支警报' },
+        title: { en: 'Pivoting From Two-Child Empathy to Single Mothers', zh: '从“二孩家庭”个人经验转回单亲妈妈现实需求' },
         detail: {
-          en: 'Reflection Reports frame progress around milestones (“80% of set goals achieved”) to encourage rather than shame.',
-          zh: '月度复盘突出“已完成目标进度”和真实留存金额，而非满屏刺眼的红色超标提示。',
+          en: 'Early on we wavered between two-child families and single mothers; weighting options in a Decision Matrix stopped me projecting personal bias.',
+          zh: '早期我们曾在二孩家庭与单亲妈妈两个选题间犹豫，借助决策矩阵分析后修正了仅凭自身经验判断的偏差。',
         },
         tradeoff: {
-          en: 'Softer warnings rely on user habit reflection rather than aggressive push alerts.',
-          zh: '弱化强迫式弹窗警告，依赖柔和复盘节奏建立长期安心的记账习惯。',
+          en: 'Required deeper secondary literature research on divorce transition stresses outside my own lived background.',
+          zh: '需要花更多力气补课单亲家庭的经济与心理文献，设计不能只靠自我表达。',
         },
       },
     ],
     reflection: {
       takeaway: {
-        en: 'Exhibiting MuMate at the 2025 USyd ADP Grad Show proved that restraint is harder than addition: cutting our noisy community feed felt risky mid-semester, yet testers immediately felt calmer once Home focused strictly on children’s goals and bills.',
-        zh: '带着 MuMate 站上 2025 ADP 毕业展让我深刻体会到：做减法比堆功能更难。学期中下决心砍掉拼团社交模块时一度犹豫，但实际测试里，新手妈妈们看到专注水电账单与孩子储蓄条的首屏后明显松了一口气。',
+        en: 'This project taught me two things: first, design isn’t about self-expression or adding features—it’s about responding to reality and knowing what to discard. Second, confusing remaining budget with expenditure proportion wasn’t a UI drawing fault; we overestimated users’ familiarity with our internal logic. AI helped organize statistics, but real insights still came from manually listening through user recordings.',
+        zh: '做完 MuMate 我最大的感受是：设计不是自我表达，也不是功能越多越好，而是回应现实并知道该舍弃什么。测试里大家分不清“剩余预算”和“支出比例”，其实是因为我们高估了用户对内部逻辑的默认理解，只能老老实实把视角切回用户这一边；虽然 AI 能很快帮着整理测试数据图，但真正有用的洞察还是靠我自己听录音、看行为细节抠出来的。',
       },
       differently: {
-        en: 'If expanding further, I would recruit single mothers outside university networks earlier in mid-fidelity testing and evaluate how payday cadences (weekly vs. fortnightly vs. Centrelink cycles) affect Upcoming Bills timing.',
-        zh: '若继续深化项目，我会在中保真阶段尽早邀请校外不同收入周期（周薪、双周薪或补贴周期）的真实单亲妈妈实测，校验临期账单提醒在复杂发薪节奏下的贴合度。',
+        en: 'Two clear limitations remain: usability testing relied on student peers rather than real single mothers, leaving real-context validity and formal data security unverified, and a few pages still carry dense copy. Next steps would run a real community pilot with single mothers, add a Guest Mode for low-friction trials, enforce progressive privacy disclosure with one-tap deletion, and explore eligible government support matching.',
+        zh: '目前项目还有很明显的局限：测试找的主要是同龄同学而非真实单亲妈妈，所以隐私安全性与真实生活场景的适配还没经过实地检验，个别界面文字也还可以更精简。下一步想拉真实的单亲妈妈社区试点，加上免注册试用的访客模式（Guest Mode）、分步隐私告知与一键销毁数据开关，再摸索怎么接入对应的政府补助匹配信息。',
       },
     },
     showcase: [
@@ -440,12 +440,12 @@ export const PROJECTS: CaseStudy[] = [
       { value: '4 Zones', label: { en: 'Research Lab, Innovation Center, Hub & Collab', zh: '涵盖实验室、创新中心等四大办公区' } },
     ],
     hmw: {
-      en: 'How might we translate dense building CO₂, sound, and light telemetry into zero-scroll scheduling signals that both cleaners and managers interpret accurately?',
-      zh: '我们如何把建筑内密密麻麻的 CO₂、声压与光照传感器日志，转化为零滚动、一眼看懂且一线清洁员与经理都不会误读的排班决策信号？',
+      en: 'Course IEQ sensors log CO₂, sound (SPL), and light (Lux) every 5 minutes, yet cleaners still follow static schedules. How can we visualise hourly sensor trends so cleaners spot empty slots quickly while facility managers see operational value?',
+      zh: '楼宇已按每 5 分钟记录大量 CO₂、声压（SPL）与光照（Lux）环境日志，但保洁仍按固定时刻表进场。如何将这些传感数据转为清洁工看得懂的空闲排班窗口，也让设施经理看到管理成效？',
     },
     approach: {
-      en: 'Began by exploring raw 5-minute CSV sensor feeds across four office spaces, pivoted away from generic A1 comfort bubbles toward operational scheduling, verified usability with 10 users (8 cleaners + 2 facility managers), and manually fixed 11 visualization errors introduced during AI-assisted development.',
-      zh: '项目从四大办公区每 5 分钟一条的真实传感 CSV 数据起步，依据工作室评审走出早期泛舒适度气泡图，面向 8 位保洁员与 2 位经理展开 10 人出声思考验证，并对 AI 辅助前端生成阶段出现的 11 处图表与逻辑偏差进行了逐行人工审计修正。',
+      en: 'A1 feedback flagged that trying to serve cleaners, office staff, and management together was too broad—so A2 narrowed onto frontline cleaners and facility managers. I aggregated raw 5-minute data into hourly averages across one month (2019/08/16–09/16) in four zones, ran Think-Aloud tests with 10 users (8 cleaners, 2 managers), and manually audited AI-assisted chart code.',
+      zh: '根据 A1“目标群体太泛”的建议，我在 A2 把重心收敛到一线清洁团队与设施/运营经理两类人；将原始 5 分钟一条的传感记录按小时聚合成 2019/08/16–09/16 的四周数据，测试了 8 位清洁员与 2 位经理，并在写代码阶段对 AI 生成的图表逻辑逐项人工修改。',
     },
     liveDemoUrl: '/demos/cleanzone/landing.html',
     liveDemoDashboardUrl: '/demos/cleanzone/index.html',
@@ -474,16 +474,16 @@ export const PROJECTS: CaseStudy[] = [
     ],
     painBridges: [
       {
-        userSays: { en: '“Why does this large pie slice make our complaints look like 75% satisfaction?”', zh: '“为什么这张大饼图看着像是大家对清洁工作特别满意（其实是投诉占比）？”' },
-        response: { en: 'Deleted pie percentage charts completely and switched to horizontal ranked bars showing raw weekly complaint counts.', zh: '彻底删除误导性的百分比饼图，改用各区域每周真实投诉次数的横向排序柱状图。' },
+        userSays: { en: '“It’s unclear what to focus on in the Satisfaction section; the pie chart and progress bar convey the same information.”', zh: '“满意度板块看不出重点在哪，饼图和进度条放一块像是重复表达，而且投诉占比高的扇区容易被当成满意度很高。”' },
+        response: { en: 'Removed pie charts and percentage shares completely, replacing them with sorted raw weekly complaint totals.', zh: '彻底删去饼图和百分比，改成按每周投诉原始总次数排好序的条形统计图，重点区一目了然。' },
       },
       {
-        userSays: { en: '“Scrolling down tiny popups slows me down right before my morning shift.”', zh: '“窄弹窗里只能上下使劲滑着找时段，开工前看着特别急。”' },
-        response: { en: 'Refactored the D3.js weekly roster into a full-width Monday–Friday horizontal matrix visible at a glance.', zh: '将 D3.js 排班热力图重构为周一至周五免滚动全宽横向矩阵，开工前一秒看全周窗口。' },
+        userSays: { en: '“The cleaning schedule currently requires scrolling to view” & “The Smart Recommendation pop-up is not scrollable.”', zh: '“排班热力图要一直往下滚才能看完一周，点开推荐弹窗后文字也被挡住滚不动。”' },
+        response: { en: 'Rebuilt the D3 weekly grid horizontally (Monday–Friday), enabled vertical scrolling in modals, and added a 4th Suitability line to Historical Trends.', zh: '听取老师建议将 D3 周排班表重构为周一到周五的横向免滚动视图、开启弹窗内滚动，并在历史折线图加了第四条清洁适宜度曲线验证评分。' },
       },
       {
-        userSays: { en: '“Are empty weekend slots clean rooms or just missing sensor logs?”', zh: '“周末这里空白一片，是因为没人用很干净，还是系统根本没数据？”' },
-        response: { en: 'Added explicit data-boundary captions and overlaid a 4th Cleaning Suitability curve on Chart.js historical lines.', zh: '在页面显式标注缺失周期边界说明，并在历史趋势图中加入第四条清洁适宜度曲线供核验。' },
+        userSays: { en: '“Participants didn’t distinguish between missing logs (such as Week 5 gaps) and true 0 sensor values.”', zh: '“测试时很多人把空白缺数时段误以为是‘零污染’或‘零投诉’，分不清缺数据和真零值的区别。”' },
+        response: { en: 'Added a data-layer check highlighting “⚠ Partial data” alongside time-matching disclaimers.', zh: '在数据处理层增加第 5 周等缺口判定并显示“⚠ Partial data”提示，标明模拟时间匹配逻辑。' },
       },
     ],
     features: [
@@ -511,47 +511,47 @@ export const PROJECTS: CaseStudy[] = [
     ],
     decisions: [
       {
-        title: { en: 'Dual Entry Surfaces for Two Roles', zh: '拆分经理价值主页与清洁一线排班看板' },
+        title: { en: 'Separating landing.html From the Interactive App (index.html)', zh: '拆分经理展示主页 landing.html 与清洁操作看板 index.html' },
         detail: {
-          en: 'Created a calm manager-facing Landing Page framing organizational ROI separately from the operational D3 workspace.',
-          zh: '把向管理层汇报降本增效成果的 Landing Page 与清洁员日常操作看板彻底解耦。',
+          en: 'During testing I realized cleaners interact with daily tools, while managers approve adoption—so decision-maker ROI moved into its own landing page.',
+          zh: '测试中意识到日常点开软件的是清洁员，但决定买不买单、用不用的是设施经理，两类人诉求完全不同。',
         },
         tradeoff: {
-          en: 'Maintaining two routes adds navigation handoff, yet keeps daily cleaner dashboards free from strategic pitch clutter.',
-          zh: '增加了一层入口切换，却保证了一线员工打开看板时零废话、无推广信息干扰。',
+          en: 'Splits the project across two HTML entry views instead of forcing ROI explanations above operational charts.',
+          zh: '拆成两个页面维护稍微多一层跳转，却让清洁员打开操作看板时不被大段项目背景说明挡住视野。',
         },
       },
       {
-        title: { en: 'Ranked Raw Counts Over Share Pies', zh: '宁用原始投诉次数排名，放弃百分比饼图' },
+        title: { en: 'Time-Matched Historical Mapping Rather Than Fake Live Telemetry', zh: '按星期与当前时刻匹配历史日志模拟实时状态' },
         detail: {
-          en: '10-user tests proved percentage slices were repeatedly misread as high satisfaction scores.',
-          zh: '实测多人将高占比切片正向误读后，坚定改回可直观对比的原始次数条形排序。',
+          en: 'Matched the user’s current weekday and hour against same-day records in the 2019 CSV dataset (e.g. past Mondays for next Monday’s plan).',
+          zh: '因为手里是 2019 年的离线 CSV，用“当前星期几 + 时间”自动去对齐历史同一天的 CO₂ 和噪声记录，符合办公楼周期规律。',
         },
         tradeoff: {
-          en: 'Loses quick relative share-of-whole proportions in favor of unmistakable severity magnitude.',
-          zh: '放弃一眼看相对比例的视觉习惯，换取管理优先级绝对不会搞反的严谨度。',
+          en: 'Explicitly discloses historical simulation constraints instead of inventing fake real-time sensor feeds.',
+          zh: '如实说明是基于历史数据的时间匹配，而不是假装自己接了真实大楼无线传感流。',
         },
       },
       {
-        title: { en: 'Adding the 4th Suitability Line for Trust', zh: '在历史曲线中叠加第四条“适宜度验证线”' },
+        title: { en: 'Rewriting AI-Generated Visualization Defaults', zh: '人工推翻 AI 生成的气象评分与百分比饼图' },
         detail: {
-          en: 'Cleaners questioned “High Suitability” ratings until they could cross-check how CO₂ and noise dips produced that score.',
-          zh: '用户拿到推荐卡片后常追问“凭什么说这会儿适合清理”，第四条曲线直接展示计算由来。',
+          en: 'AI suggested weather-based scoring formulas, percentage pie charts, and dropdown week selectors; I replaced them with CO₂+SPL weighting and button toggles.',
+          zh: 'Cursor 里 AI 默认给了一套带气象公式和百分比饼图的代码，实测效果不好后全部由我手动改成办公区 CO₂+声音权重与按钮切换。',
         },
         tradeoff: {
-          en: 'Slightly raises line density on Chart.js trends to build algorithmic transparency.',
-          zh: '多出一条曲线略微增加图表信息密度，但显著打消了对推荐黑盒的怀疑。',
+          en: 'Hand-modifying tooltips, modal responsive widths, and D3 dimensions took longer than keeping template output.',
+          zh: '自己逐行重写提示词、缩放逻辑和布局多花了不少时间，但至少保证了图表和业务完全对得上。',
         },
       },
     ],
     reflection: {
       takeaway: {
-        en: 'Coding the D3.js and Chart.js app from live CSV data taught me never to take chart library defaults—or AI-generated dashboard code—on faith. Fixing those 11 misreadings turned raw telemetry into software cleaners could actually act on.',
-        zh: '从零用 D3.js 与 Chart.js 跑通 CSV 真数据让我学会：绝不能轻信默认图表组件或 AI 写的统计脚本。人工抠出并修好那 11 处偏差后，整套看板才真正具备指导保洁进场的可信度。',
+        en: 'The biggest shift in A2 was separating who uses the product from who approves it—moving strategic messaging to landing.html and letting index.html focus purely on shift tasks. Also, nearly every visualization bug fixed in testing (misleading pie percentages, locked modal scrolling, confusion between 0 and missing data) came from checking AI defaults directly against 10 real users.',
+        zh: '做 A2 最大的转变是弄清楚了“天天用软件的人”和“拍板启用软件的人”不是同一批，所以把经理关注的落地汇报页面与一线排班页面拆开；同时 10 人实测暴露出的问题（饼图被看反、弹窗滚不动、缺失值被当成 0）也提醒我，AI 帮着写的组件哪怕看着再规整，也一定要亲自拿去给真实用户读图挑错。',
       },
       differently: {
-        en: 'With direct smart-building webhook access, I would add live badge-swipe or door occupancy triggers so “Just Left” states confirm a room truly cleared out before cleaners knock.',
-        zh: '如果能接入真实大楼门禁或红外人体感应流，我会补充“人员刚刚撤离满 5 分钟”的即时回执状态，让推荐不仅依赖历史规律也能精准避让临时拖堂会议。',
+        en: 'Since the course dataset covered one month in 2019 (with Week 5 missing intervals) and simulated Dirty Room reports, live testing with active building occupancy logs—and running longitudinal shift handoffs—would verify whether time-matched recommendations hold during unscheduled conference bookings.',
+        zh: '受限于课程给的数据只涵盖 2019 年 8–9 月且第 5 周并不完整，目前的进场建议主要靠周期规律匹配，还没办法即时躲开临时加班的会议室；后续如能对接大楼工位或真实动态门禁，这套看板的实用性会大得多。',
       },
     },
     showcase: [
@@ -676,12 +676,12 @@ export const PROJECTS: CaseStudy[] = [
       { value: 'v2.0 Ethics', label: { en: 'AI Healthy Boundaries & Anti-Stigma Defaults', zh: '建立 AI 倾诉健康边界与去标签个性化设置' } },
     ],
     hmw: {
-      en: 'How might we craft a trauma-informed companion for PMDD that helps users recognize mood patterns without clinical stigma, social sharing pressure, or isolated AI dependence?',
-      zh: '我们如何打造一套兼顾伦理安全与去标签化的 PMDD 情绪陪伴工具，帮助经历者温柔觉察波动规律，同时避免病耻感、社交捆绑与过度 AI 情感替代？',
+      en: 'PMDD affects 5–8% of people who menstruate, yet symptoms are routinely dismissed as “overreacting.” How can a digital co-care app offer stigma-free emotional support without becoming cold, performative, or overly reliant on AI?',
+      zh: 'PMDD（经前烦躁障碍）常被周围误解成“小题大做”或博取关注。我们该如何做一个不带病耻感、避免社交表演压力，同时又能防止过度依赖 AI 陪聊的数字协同关怀方案？',
     },
     approach: {
-      en: 'Started with an anonymous Campus Pop-Up Wall (25 visitors, 20 notes, 8 drawings, 10 interviews), then facilitated two participatory metaphor workshops with 7 co-designers (lived PMDD experience & caregivers). Audited v1 prototypes against “The Siren” and “The Forgotten” ethical cards to architect MoonPhase v2.0.',
-      zh: '从校园匿名快闪墙收集 25 位路人反馈与隐喻草图切入，随后亲自主持两场面向 PMDD 亲历者与亲友的参与式手绘工作坊，并对照“The Siren（产品诱瘾警示）”与“The Forgotten（边缘排斥自查）”伦理卡推翻初版缺陷，最终重构为 MoonPhase 2.0。',
+      en: 'Combined literature and anonymous Reddit/blog reviews with a Campus Pop-Up wall and two participatory co-design metaphor workshops. Then audited our v1 prototype against ethical distortion risks (AI overreliance, “like”-driven performative distress, and feminine stereotyping) to build the MoonPhase v2.0 re-iteration.',
+      zh: '先结合医学文献与 Reddit 匿名发帖收集真实处境，再通过校园快闪调研墙与两轮手绘隐喻共创工作坊挖掘难言的痛苦；随后从伦理角度复盘初版设计存在的 AI 过度依赖、“点赞”表演式宣泄与女性标签刻板印象问题，迭代至 2.0 版本。',
     },
     insights: [
       {
@@ -743,16 +743,16 @@ export const PROJECTS: CaseStudy[] = [
     ],
     painBridges: [
       {
-        userSays: { en: '“On the surface the rabbit smiles, while its ears are pulled tight in pain.”', zh: '“兔子表面上还在微笑，可其实它的耳朵被紧紧拽疼，却只能硬撑。”' },
-        response: { en: 'Built “Resonant Voices” in Community v2.0 as an anonymous quiet refuge with zero sharing badges.', zh: '构建彻底去掉积分炫耀与外部分享压迫的匿名树洞墙 Resonant Voices，允许不必伪装情绪。' },
+        userSays: { en: '“Many shared that their symptoms were dismissed as ‘overreacting’, and likes/shares incentivize amplifying breakdown posts.”', zh: '“很多经历者诉苦时常被贴上‘矫情、敏感’的标签，而传统点赞机制又容易诱发用更极端的倾诉去换同情和关注。”' },
+        response: { en: 'Replaced quantified social points with user-generated tags (#Nonbinary, #Caregiver, #LanguageBarriers) so anyone decides who a post should reach.', zh: '用开放自由的自定义标签（例如 #非二元性别、#照护者、#语言障碍）取代功利向点赞曝光，让发帖人决定自己如何被看见。' },
       },
       {
-        userSays: { en: '“Treating me gently like a fragile patient only reinforces being labeled.”', zh: '“过度刻板粉嫩或把我当成脆弱病患对待，本身就是另一种带距离的标签。”' },
-        response: { en: 'Opened pronoun, nickname, tone, and Low-Energy sleep controls inside Personalization v2.0.', zh: '在 2.0 个性化设置开放代词、称呼语气、触发预警与夜间低刺激模式全自主控制。' },
+        userSays: { en: '“Relying on AI as a substitute for human support risks deeper isolation and skipping real psychological help.”', zh: '“整晚把情绪都倒给 AI 聊天机器人，虽然它随时都能回，但很容易让人更逃避现实社交、甚至误把机器当成专业医生。”' },
+        response: { en: 'Added a gentle “take a break” popup after long sessions alongside non-mandatory Reality Support Task Cards nudging tiny real-world steps.', zh: '在连续长时间对话后弹出温柔的“休息一下”提示，并搭配不强迫打卡的现实生活小任务（Reality Support Task Cards）温和引导回到身边支持圈。' },
       },
       {
-        userSays: { en: '“Chatbot listens anytime, yet relying only on AI deepens isolation.”', zh: '“AI 随时都能秒回，但整晚只跟机器倾诉反而会让我更加与现实脱节。”' },
-        response: { en: 'Added gentle AI conversation boundary cues paired with tiny, low-effort offline Connection Tasks.', zh: '新增不生硬的 AI 过量对话温和提醒，并搭配“和信得过的朋友简单打声招呼”微型现实连结。' },
+        userSays: { en: '“Over-feminized labels exclude non-binary users, and clinical medical words put up extra walls.”', zh: '“全站只强调单一‘女性情绪’会让非女性经历者或照护者感到排斥，生硬的医学名词也不容易一眼读懂。”' },
+        response: { en: 'Created a multi-select, skippable identity diversity page, asked if users are diagnosed or a supporter, and placed small “?” helpers on medical terms.', zh: '在注册时加入全部可多选、也可“跳过”的多元身份设置页与语音朗读入口，区分亲历者与陪护亲友角色，并在医学词旁加了“？”通俗解释。' },
       },
     ],
     features: [
@@ -780,47 +780,47 @@ export const PROJECTS: CaseStudy[] = [
     ],
     decisions: [
       {
-        title: { en: 'Erase External Sharing Badges in v2.0', zh: '砍掉初版“转发社交平台赚积分徽章”' },
+        title: { en: 'Optional Identity Diversity & Listening Access at Entry', zh: '注册阶段开放多元身份自选与完全“跳过”权' },
         detail: {
-          en: 'Following “The Forgotten” critique, rewarding external shares risked outing vulnerable users to unsupportive social feeds.',
-          zh: '对照伦理卡片自查后，意识到打卡转发激励极易让敏感群体承受隐私暴露风险。',
+          en: 'Rather than assuming every PMDD user fits feminine defaults, onboarding lets users multi-select or skip identities, choose supporter mode, and switch languages or audio reading.',
+          zh: '去掉单一女性预设，所有身份词条支持多选或一键跳过，区分诊断患者与关心亲友角色，也为阅读吃力者提供朗读辅助。',
         },
         tradeoff: {
-          en: 'Removes traditional viral retention mechanics to guarantee zero social-performance pressure.',
-          zh: '彻底舍弃常规社交裂变留存指标，确保社区始终保持纯粹私密与零攀比负担。',
+          en: 'Adds configuration options early on so underrepresented users don’t feel alienated right after opening the app.',
+          zh: '开局比默认进入多了一个设置步骤，但为了不让少数群体和照护者一开始就被排斥在外。',
         },
       },
       {
-        title: { en: 'Proactive Ethical AI Interrupts', zh: '让 AI 在用户过量依赖时主动劝休' },
+        title: { en: 'Reality Support Task Cards Without Ranking Anxiety', zh: '非强制性“现实连结微任务卡”与淡化徽章打卡' },
         detail: {
-          en: 'Triggered by “The Siren” card, Chatbot softly suggests resting or messaging a real friend after heavy venting.',
-          zh: '受“The Siren”警惕黏性伦理卡启发，聊天窗口会在长对话后提醒用户适度放下屏幕走向真实生活。',
+          en: 'Small, specific offline tasks appear randomly and stay strictly optional—emphasizing “accompany you slowly” rather than daily streak pressure.',
+          zh: '把真实生活里容易做到的小任务随机、非强制地推出来，强调“慢慢陪着你”的氛围，不做排行榜或强制打卡焦虑。',
         },
         tradeoff: {
-          en: 'Intentionally caps in-app session length instead of maximizing screen time.',
-          zh: '主动缩短单次在应用内的停留时长，逆反主流消费软件拼命留住用户的商业逻辑。',
+          en: 'Gives up habit-forming streak pressure so overwhelmed users never feel judged for skipping a day.',
+          zh: '主动放弃了打卡连胜制带来的活跃留存数据，避免状态差的日子因为断签多了一重愧疚。',
         },
       },
       {
-        title: { en: 'Two Cognitive States: Awareness Day vs. High-Emotion', zh: '区分“平稳认知日”与“高波动低耗能模式”' },
+        title: { en: 'Session Break Popups Inside AI Companion Chat', zh: '在 AI 共情聊天中加入长对话“休息一下”中断弹窗' },
         detail: {
-          en: 'Calm days support journaling and coping tags (“How I Flow”); overwhelmed nights fold down into quiet sensory minimal screens.',
-          zh: '平日可记录心情与参考同路人调适技巧，而在情绪低谷夜晚一键切换为低对比安抚界面。',
+          en: 'Long venting sessions trigger a gentle reminder to step away and rest, countering AI emotional over-immersion.',
+          zh: '监测到单次倾诉过久时提醒用户适时放下手机去透气或找真实朋友聊聊，避免陷入封闭的情绪反刍。',
         },
         tradeoff: {
-          en: 'Requires designing dual interaction densities for the same core workflows.',
-          zh: '需要维护两套信息密度方案，但尊重了 PMDD 用户跨周期完全不同的信息耐受力。',
+          en: 'Intentionally interrupts engagement during vulnerable nights to guard real-world support boundaries.',
+          zh: '专门在聊得最投入时做出适度打断，守住工具协助现实而不是取代现实关系的伦理底线。',
         },
       },
     ],
     reflection: {
       takeaway: {
-        en: 'Facilitating metaphor drawing taught me that people don’t always have neat bullet points for invisible distress—when a participant drew a rabbit masking pain, every button choice afterward became clear.',
-        zh: '主持情绪隐喻手绘坊让我深刻意识到，难言的心理压力往往说不出口——当参与者画出那只被拽紧耳朵却强颜欢笑的兔子时，后续每一条交互克制规则瞬间就立住了。',
+        en: 'Throughout this project, I’ve been constantly aware of the limitations of my role—as a student designer, and more importantly, as someone who doesn’t personally experience PMDD. Even though I tried to get close to real needs through reading, interviews, studio discussions, and workshop metaphor drawings like the smiling rabbit whose ears are pulled tight in pain, my single perspective can still obscure cultural, medical, and emotional complexities. With the “Real-Life Support Task Cards” I proposed to avoid AI over-dependence, I honestly hesitated a lot: what exactly counts as an appropriate task, and where is the line between gentle and intrusive?',
+        zh: '整个项目做下来，我其实一直很意识到自己角色的局限性——既是一名学生设计师，更关键的是我自己并没有亲身经历过 PMDD。哪怕看了很多文献和案例，也带大家画了像“被拽紧耳朵却笑着的小兔子”那样让人心酸的隐喻图，我的单一视角还是很可能会忽略复杂的情绪处境、文化背景和医学常识。就像我为了防止用户太依赖 AI 而设计的“现实生活微任务卡”，其实做完我自己也很犹豫：到底什么才算合适的小任务？“温和引导”和“冒犯打扰”中间那条线究竟在哪里？',
       },
       differently: {
-        en: 'I would collaborate closely with PMDD clinical counselors to validate crisis-escalation wording and test two-cycle usability longitudinally with non-text voice journal inputs.',
-        zh: '未来若深化落实，我会携手专业心理顾问严密审校危机引导措辞，并补入免打字的语音轻日记交互，用跨两个完整生理周期的跟踪评估验证边界机制的真实成效。',
+        en: 'Those questions aren’t things I can settle through designer intuition alone—they depend on intricate behavioral dynamics, cultural differences, and shifting mental health cycles. Next, I plan to consult directly with mental health professionals and people navigating PMDD to examine where those prompts genuinely help versus feel overwhelming.',
+        zh: '这些问题靠我一个人的直觉其实是没法拍板的，背后牵扯了很复杂的心理行为周期和个体差异。接下来最需要补充的一步，是真正去找心理卫生方面的专业人士和 PMDD 亲历者一同审阅测试，核对那些任务卡与提示语究竟能不能起到稳妥的支持。',
       },
     },
     showcase: [
@@ -960,12 +960,12 @@ export const PROJECTS: CaseStudy[] = [
       { value: 'WCAG AAA', label: { en: '60/30/10 Cool Periwinkle System (7.2–16.0)', zh: '通过高对比校验的 60/30/10 冷灰蓝系统' } },
     ],
     hmw: {
-      en: 'How might we deliver trustworthy virtual apparel fitting that eases return anxiety without ambush camera permissions, buried body models, or color-distorting UI?',
-      zh: '我们如何通过合乎直觉的虚拟试衣流程减轻网购尺码焦虑，同时规避突兀拉起相机、身形模型隐藏过深以及高饱和界面干扰服饰色准等问题？',
+      en: 'Online apparel returns are three times higher than brick-and-mortar stores, mainly because garments fail to fit or match expectations. How might an AR try-on flow reduce sizing uncertainty without abrupt camera launches or lost saved body models?',
+      zh: '网购退货率是线下实体店的三倍，最大原因是尺码不合与预期落差。虚拟试衣应用如何在减轻挑码纠结的同时，避免突然弹出摄像头，并且让人顺手找回和管理存好的身形模型？',
     },
     approach: {
-      en: 'Combined 33 shopper questionnaires (diagnosing why online garment returns triple physical stores) with 4 moderated think-aloud sessions scoring 71.9 SUS—pinpointing a stark 50% success cliff on managing uploaded body models before rebuilding the Figma system to WCAG AAA ratios.',
-      zh: '将 33 份消费者网购调研问卷与 4 位用户出声思考评估（SUS 均值 71.9）相结合，精准锁定“创建模型 90% 成功率但查找管理旧模型跌至 50%”的结构卡点，随后依 WCAG AAA 标准使用 Figma 变量与 Auto Layout 重构系统。',
+      en: 'Grounded in secondary e-commerce return research alongside a 33-person survey, then tested the prototype across 4 moderated Think-Aloud sessions evaluating 5 core tasks (camera onboarding, managing uploaded models, customizing AI parameters, checking liked history, deleting favourites) and heuristic audits (H1, H4, H5, H9).',
+      zh: '结合网购退货统计与 33 份调研问卷起步，随后围绕“开启 AR 拍照建模、管理上传过的模型、微调体型参数、查看试穿收藏与删除操作”五大任务邀请 4 位用户做了出声思考测验，并逐条排查 H1/H4/H5/H9 启发式问题。',
     },
     figmaUrl:
       'https://www.figma.com/proto/bxX1Luwh3IeEjKxXVKCbrt?node-id=2-13&starting-point-node-id=2%3A13&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1',
@@ -995,16 +995,16 @@ export const PROJECTS: CaseStudy[] = [
     ],
     painBridges: [
       {
-        userSays: { en: '“Why did my live front camera launch abruptly without warning?”', zh: '“我只是点了一下试穿按钮，怎么一声不吭就把摄像头直接打开了？”' },
-        response: { en: 'Inserted an upfront “Hold on there!” privacy explainer plus camera-free height/weight/silhouette sliders.', zh: '进入拍摄前增设透明隐私说明弹层，并始终保留无需拍照的手动调节身材通道。' },
+        userSays: { en: 'Hina (Task 1): “It would be nice to have privacy settings, because not everyone wants to see their face as soon as they open it.”', zh: 'Hina（测 Task 1 原话）：“最好提前给个隐私确认提示，并不是每个人一打开都想突然看到摄像头拍自己的脸。”' },
+        response: { en: 'Moved the privacy notice forward so it appears upfront whenever users select camera-based try-on features (H1 & H5), paired with manual body sliders.', zh: '把原先躲在拍照里的隐私授权彻底前移，点击相机功能时先明确弹窗说明用途，并保留手动滑杆选项。' },
       },
       {
-        userSays: { en: '“I already saved my body scan—where do I switch back to it?”', zh: '“我明明保存过自己的身形模型，换衣服时到底要去哪儿找回来？”' },
-        response: { en: 'Elevated Saved Body Models to top-level selection cards and paired abstract icons with plain labels.', zh: '将“已保存模型管理卡片”提到一级视窗，并为五类体型图标补齐直白文字标签。' },
+        userSays: { en: 'Jenny & Hina (Task 2): “Where can I go to manage your models? The interface is too crowded… ok, I give up.”', zh: 'Jenny & Hina（测 Task 2 原话）：“到底去哪儿管理我传过的模型？这里界面太挤了……找不到，算了放弃。”' },
+        response: { en: 'Promoted Manage Model cleanly, separated crowded views, and added posture guides (Good vs. Wrong) plus model customization flows.', zh: '重点治理“管理已传模型”50% 成功率断点（平均耗时 2 分钟错 5 次），重构一级管理页并配上清晰的正误拍照对比示例。' },
       },
       {
-        userSays: { en: '“Does un-hearting remove an outfit from my saved closet forever?”', zh: '“取消点爱心和垃圾桶删除是一个意思吗？会不会一不小心删光记录？”' },
-        response: { en: 'Decoupled Try-On History vs. Favourites tabs and paired delete actions with non-ambiguous undo toasts.', zh: '明确分离“历史试穿记录”与“心愿收藏夹”，为移除行为配上澄清图标和撤回恢复提示。' },
+        userSays: { en: 'Test Finding (H4 & H9): “Inconsistent fonts and icon sizes; no loading or confirmation state after uploading photos.”', zh: '可用性及启发式排查（H4 & H9）：“全站字体和图标尺寸混用乱跳；照片点完上传之后没反应，也不清楚成功没成功。”' },
+        response: { en: 'Standardized typography on clean Inter sizing, balanced icon proportions, and built dedicated Uploading Instructions, Loading, and Upload Successful states.', zh: '统一收敛到规范化的 Inter 字体比例与图标体系，在建模流程补上加载等待页、上传成功页与失败重拍提示。' },
       },
     ],
     features: [
@@ -1032,47 +1032,47 @@ export const PROJECTS: CaseStudy[] = [
     ],
     decisions: [
       {
-        title: { en: 'Camera Scan Alongside Parametric Sliders', zh: '相机拍照扫描与无相机手动参数并行' },
+        title: { en: 'Pre-Emptive Privacy Gate Before Opening Camera (H1 & H5)', zh: '进入相机拍摄前必经隐私知情提醒（H1 & H5）' },
         detail: {
-          en: 'Gives privacy-concerned shoppers full agency to enter measurements and tune 5 labeled silhouettes manually.',
-          zh: '拒绝强迫上传全身照，让注重隐私的用户一样可以通过拉杆微调身形。',
+          en: 'Showing privacy details only after the camera opens breaks user control; prompting upfront gives shoppers choice before facing the lens.',
+          zh: '原来点按钮直接呼出镜头让好几名测试者吓了一跳，改成先弹出清晰声明页再决定是否开启。',
         },
         tradeoff: {
-          en: 'Manual sliders yield coarser garment drape fidelity than multi-angle camera captures, yet eliminate dead-end drop-offs.',
-          zh: '手动预设的贴合精度略逊于多角度实拍建模，却保住了高隐私敏感受众的使用资格。',
+          en: 'Adds one consent step before live try-on, valuing comfort over instant shutter launch.',
+          zh: '多了点一下确认的动作，但比吓人一跳的突兀镜头要稳妥得多。',
         },
       },
       {
-        title: { en: '60/30/10 Cool Slate-Periwinkle Over Warm Accents', zh: '舍弃暖色改用低饱和 WCAG AAA 冷雾蓝灰' },
+        title: { en: 'Surfacing Saved Model Management Out of Nested Upload Menus', zh: '重构“管理已有模型”入口以修复 50% 成功率断层' },
         detail: {
-          en: 'Warm vibrant orange highlights warped shoppers’ color perception of clothing photos; calm periwinkle let fabrics take center stage.',
-          zh: '早版高饱和橙色按键极易误导服饰布料观感，重构为通过 7.19–16.02 AAA 级对比检验的冷调配色。',
+          en: 'While Task 1 (creating a new model) scored 90%, Task 2 dropped to 50% (5 errors in 2 minutes) because saved scans sat buried.',
+          zh: '分任务指标测试暴露出新建虽有 90%，一到切换或修改旧模型成功率瞬间腰斩，必须直接提至主层级并去拥挤化。',
         },
         tradeoff: {
-          en: 'Lower promotional loudness on buttons in favor of visual shopping accuracy and eye comfort.',
-          zh: '降低了促单按钮的强冲击力，全面让位于更像精品画报般的服饰真实显色体验。',
+          en: 'Separates Upload Guides, Saved Models, and AI Sliders onto dedicated views instead of stuffing one compact screen.',
+          zh: '拆开了上传指南与模型列表，页数稍增但每页都干干净净不拥挤。',
         },
       },
       {
-        title: { en: 'Good vs. Wrong Pose Reference Card', zh: '拍摄建模前置“正误姿态并列示范”' },
+        title: { en: 'WCAG AAA Cool Periwinkle Hierarchy & Inter Font System (H4)', zh: '用低干扰 WCAG AAA 冷灰蓝体系与 Inter 统一规范' },
         detail: {
-          en: 'Side-by-side posture examples catch baggy hoodies and dim lighting before faulty scans ruin fit predictions.',
-          zh: '把常见的宽松遮挡和逆光错误直观标在拍摄卡里，减少拍废重录的烦躁感。',
+          en: 'Harmonized conflicting icon scales and swapped bright distraction tones for a restrained 60/30/10 cool grey-blue palette tested for AAA contrast.',
+          zh: '修复早期字体图标大小混用的问题（H4），改用 60/30/10 冷灰蓝方案通过 WCAG AAA 可读检测且不抢衣服原色。',
         },
         tradeoff: {
-          en: 'Adds a short visual check before shutter capture to save minutes of failed mesh processing.',
-          zh: '多一步 3 秒浏览示范，省去建模失真后反覆重拍的时间成本。',
+          en: 'Subtle muted store controls prioritize garment visual fidelity over loud e-commerce badges.',
+          zh: '控件视觉降噪，把页面视觉重心留给服装图片本身。',
         },
       },
     ],
     reflection: {
       takeaway: {
-        en: 'Watch-and-score testing taught me that averages lie: our 90% model-creation score masked a 50% usability cliff on finding previously uploaded models—only separating tasks exposed where users actually stalled.',
-        zh: '分任务指标测试让我学到均值很容易掩盖断点：新建模型高达 90% 的成功率一度让人放心，但拆分到“管理旧模型”一下子跌到 50%，正是这次定位直接改变了我的导航层级观。',
+        en: 'Tracking separate task metrics uncovered what an overall SUS (71.9) almost hid: creating a first model succeeded at 90%, yet finding and managing saved models fell to 50% with 5 errors and explicit user frustration (“ok, I give up”). Standardizing fonts (H4) and adding upload loading/success states (H9) proved just as critical as AR visuals.',
+        zh: '分任务统计成功率把均分掩盖的坑彻底照了出来：Task 1 拍照建模型大家都能顺利点完，一测到 Task 2 管理旧模型就卡死一半人；这也让我明白把隐私提示前置、规范化字号图标、补上看似不起眼的 Loading 和上传成功提示，其实往往比炫酷的 AR 概念更影响真实使用感。',
       },
       differently: {
-        en: 'Next, I would test fabric elasticity overlays (structured wool vs. relaxed jersey) and validate whether manual body sliders produce realistic chest/shoulder sizing alignment.',
-        zh: '下一步我想进一步探索不同布料垂坠质感（例如硬挺西装毛呢与松软针织）的叠穿可视化提示，并实地校准手动调参在肩宽胸围尺码推荐上的准确度。',
+        en: 'Testing involved four participants using static Figma frames where dynamic fabric fit cannot be physically tried on. Future work would validate slider tuning across varied body shapes and evaluate real camera capture accuracy outdoors vs. bedroom lighting.',
+        zh: '这轮出声思考只测了 4 个人，而且服装上身贴合度只能在静态原型里靠示例图模拟；如果有机会继续落到真机，会想实测不同光线房间下正误拍照引导的有效性，以及更多身材用户的参数微调精准度。',
       },
     },
     showcase: [
@@ -1201,12 +1201,12 @@ export const PROJECTS: CaseStudy[] = [
       { value: '70.25%', label: { en: 'Mean SUS Across V3 Prototypes (n=7)', zh: 'V3 最终版本 SUS 测试均值 70.25%' } },
     ],
     hmw: {
-      en: 'How might we split parking lookup, live bay booking, and routing cleanly across iPhone, passenger iPad, and CarPlay—respecting NSW bans on drivers touching phones?',
-      zh: '在严格遵守新州 L/P 牌禁止驾驶途中触碰手机法规的前提下，我们如何将寻位、选位付款与导航合理分工给手机、副驾横屏 iPad 与车载 CarPlay？',
+      en: 'Drivers in Australian cities lose time and get fined over confusing signage, while NSW prohibits L/P drivers from using phones while driving. How can Phone, Landscape iPad, and CarPlay share parking tasks legally?',
+      zh: '澳洲城市驾驶者面对稀缺车位与复杂路牌常常罚单频出，而新州又严禁 L/P 牌司机行车中触碰手机。如何让手机、横屏 iPad 与 CarPlay 合理分工来解决全程找位难题？',
     },
     approach: {
-      en: 'Mapped Sydney CBD parking scarcity and signage complexity, scored multi-device ecosystem architecture highest (54 pts) in a group Decision Matrix, and owned the 1194×834 Landscape iPad experience through 6 sequential expert heuristic walkthroughs and V1→V3 user tests (70.25% mean SUS across n=7).',
-      zh: '结合悉尼 CBD 车位极度稀缺与路牌规则痛点，在团队决策矩阵中确定“多端接力生态（54 分）”优于单一终端；我重点主导 1194×834 横屏 iPad 交互重塑与文案叙事，协同全组在 6 位专家启发式评审与 V1→V3（7 人 SUS 均值 70.25%）测验中打磨终版。',
+      en: 'Benchmarked Easypark, Parkopedia, and Waze alongside Australian CBD stats ($34.42/day, ~12.2 spots per 100 workers), scored 3 concepts via Decision Matrix (Smart Parking App won 54 pts vs. 50 AR, 40 Share), and ran 6 interviews, 2 think-alouds, and 7 SUS evaluations across V1–V3 prototypes.',
+      zh: '对比了澳洲主流应用 Easypark、Parkopedia 与 Waze 的优短板，结合悉尼 CBD 数据（约每 100 位上班族仅 12.2 个车位），通过决策矩阵以 54 分确立多端智能停车方向。全组协作经过 6 轮专家访谈、2 次出声思考及 7 份 SUS 评估打磨至 V3，期间我主要负责 Task 2 横屏 iPad 架构与流程演进。',
     },
     figmaUrl:
       'https://www.figma.com/proto/CCUTJtK5qL3hbOL6wpR6F8/2200-CAR?node-id=1-20701&t=H8AweLk0oUWalfBr-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A25914&show-proto-sidebar=1',
@@ -1236,16 +1236,16 @@ export const PROJECTS: CaseStudy[] = [
     ],
     painBridges: [
       {
-        userSays: { en: '“P-plate rules bar me from checking mobile maps while moving in traffic.”', zh: '“在悉尼挂着红/绿 P 牌开车，路途中哪怕瞥手机选车位都算违规。”' },
-        response: { en: 'Phone handles pre-drive comparison & sign decoding; passenger iPad and glanceable CarPlay carry active routing.', zh: '手机专注出发前比价和路牌翻译，一旦出发便交棒高对比度 CarPlay 导航与副驾大屏选位。' },
+        userSays: { en: '“In NSW, Learner/Provisional drivers can’t legally touch phones on the road, yet scaled portrait tablets looked cramped.”', zh: '“新州交规禁止 L/P 牌驾驶看手机，但早期只是把竖屏手机页面直接放大塞进 iPad，底下导航栏极大且完全没利用横屏视野。”' },
+        response: { en: 'Delegated lookup to pre-drive phone, CarPlay for legal turn navigation, and rebuilt Task 2 into a 1194×834 Landscape iPad interface.', zh: '分工为手机端出发前规划、CarPlay 行车指路与副驾 iPad 操作；我把原本拉伸的平板布局全面重构为适配车载横屏左导航+双栏预览的系统。' },
       },
       {
-        userSays: { en: '“Stretching phone tabs sideways onto my car-mounted iPad wastes the screen.”', zh: '“只是把手机竖版等比撑大挂车里，底下栏又宽又丑，还得不停上下滑。”' },
-        response: { en: 'Engineered a persistent left navigation rail with split map-and-bay booking inside 1194×834 Landscape iPad.', zh: '按车载横屏人体工学彻底改为左侧固定导航栏 + 右侧地图/车位并列分栏视图。' },
+        userSays: { en: '“Tutor feedback noted our landing car-size bubble selection looked abstract and confusing despite seeming clever internally.”', zh: '“Studio 上老师看后反馈：车型尺寸选择页面的气泡图虽然有趣，但太抽象，第一眼看不懂跟找车位的关联。”' },
+        response: { en: 'Disabled the bubble size screen completely and kept straightforward vehicle-type cards with images.', zh: '虽然团队原本也觉得气泡设计很有创意，但为了主题清楚，还是果断听取意见删去气泡页、只保留直观的实车卡片。' },
       },
       {
-        userSays: { en: '“What if I accidentally tap ‘End Parking’ before picking up my ticket?”', zh: '“停车计费界面要是手滑误点一下提前结束计时，会不会直接算我违停或白付钱？”' },
-        response: { en: 'Replaced single-tap buttons with a deliberate Slide-to-End bar paired with a live rising liquid timer ring.', zh: '用“右滑确认结束（Slide-to-End）”替代单点按钮，并加入直观的液位倒计时环防误操作。' },
+        userSays: { en: '“Drivers needed glanceable live feedback, intuitive range sliders instead of typed boxes, and no accidental timer stops.”', zh: '“停车筛选页手动输价格框太繁琐，行车中也担心手滑误按提前终止正在计费的车位。”' },
+        response: { en: 'Added interactive price sliders, larger turn/distance hints, and a Slide-to-End bar paired with live liquid countdown graphics.', zh: '改为拖动价格滑块与快捷筛选项、放大导航转向提示，并加入液位上涨式计时环与滑动防误触结束控件。' },
       },
     ],
     features: [
@@ -1273,47 +1273,47 @@ export const PROJECTS: CaseStudy[] = [
     ],
     decisions: [
       {
-        title: { en: 'Bespoke Landscape iPad Architecture vs. Simple Scaling', zh: '重新构建横屏 iPad 系统而非简单拉伸' },
+        title: { en: 'Rebuilding iPad Task 2 Into Landscape Multi-Pane Architecture', zh: '放弃简单竖屏拉伸，重构 Task 2 横屏 iPad 分栏排版' },
         detail: {
-          en: 'Redesigned multi-pane horizontal layouts matching dashboard mount ergonomics instead of stretching portrait phone sheets.',
-          zh: '拒绝走捷径拉大手机框，围绕车载横屏右手够触舒适区重写多栏布局。',
+          en: 'In Task 2 we originally hadn’t tested on physical iPads, resulting in oversized bottom bars scaled straight from mobile phones; switching to landscape improved map and bay readability.',
+          zh: '初版没把平板真机视野考虑进去，直接把手机页面按比例放大导致底栏占地方又不稳定，改成横屏分栏后地图和时刻表清楚多了。',
         },
         tradeoff: {
-          en: 'Required synchronizing separate tablet design tokens during fast team iterations.',
-          zh: '增加跨设备协同维护组件的时间成本，但使平板端真正像为车内环境而生的硬件助手。',
+          en: 'Needed separate tablet-specific frames synced manually whenever teammates updated mobile V3 screens.',
+          zh: '队友更新手机端 V3 风格后，平板端也得同步重做一遍适配组件，工作量加倍但车载体验自然很多。',
         },
       },
       {
-        title: { en: 'Slide-to-End Safeguard for Active Sessions', zh: '行进与计费中采用防误触滑动结束机制' },
+        title: { en: 'Dropping Abstract Vehicle-Size Bubbles Despite Team Preference', zh: '采纳导师建议，放弃组内喜爱的抽象气泡选车页' },
         detail: {
-          en: 'Prevents pocket or bumpy-road stray taps from prematurely terminating paid bays or triggering fines.',
-          zh: '在正在进行计费界面，将高风险结束指令改为横向滑动手势。',
+          en: 'Studio tutors pointed out that playful size bubbles didn’t clarify parking flows to first-time users.',
+          zh: 'V1 评估里发现看似新颖的气泡其实增加了理解门槛，果断回归带车型示意图的清晰卡片按钮。',
         },
         tradeoff: {
-          en: 'Takes ~1 second longer than tapping a button, a worthwhile tax against stressful premature cancellations.',
-          zh: '退出计时比普通点击慢一秒，却能大幅免除误操作导致超时罚单的后顾之忧。',
+          en: 'Traded quirky decorative visual novelty for immediate clarity on onboarding.',
+          zh: '牺牲了初看比较特别的视觉小创意，保证新用户上手毫不犹豫。',
         },
       },
       {
-        title: { en: 'Anonymous Neutral Greetings Over Personalized Names', zh: '去除无谓的开屏“Welcome Back, Jack”称呼' },
+        title: { en: 'Replacing “Welcome Back, Jack” & Adding Slide-to-End', zh: '去掉“Welcome Back, Jack”人名并加防误结束滑条' },
         detail: {
-          en: 'Expert evaluation showed unsolicited first-name greetings triggered unease in public car-park apps; replaced with calm vehicle selection.',
-          zh: '首点击与专家评审指出开屏强叫名字让人感到被跟踪，随后更换为清爽中性的用户/车辆卡片。',
+          en: 'HE & evaluation caught privacy unease from unsolicited personal names and accidental click risks during ongoing parking sessions.',
+          zh: '根据专家走查反馈把开屏突兀的人名问候改回中性提示，车辆选定归入个人中心，并用滑条确认取代高风险单点结束。',
         },
         tradeoff: {
-          en: 'Feels slightly less conversational on splash screens to signal clean privacy boundaries.',
-          zh: '少了点寒暄感，换取更踏实的工具型隐私安全感。',
+          en: 'Slightly slower exit gesture on active parking counters in exchange for clear confirmation.',
+          zh: '多出一步滑动动作以防止不小心中止计时造成罚单或损失。',
         },
       },
     ],
     reflection: {
       takeaway: {
-        en: 'Taking ownership of the Landscape iPad pillar in a multi-device squad showed me how legal regulations and cockpit mount angles become creative catalysts rather than dry constraints.',
-        zh: '在三人跨端小组里主导横屏 iPad 端架构让我切实体会：交规限制（L/P 禁手机）与车载支架视野角度从来不是设计的枷锁，而是帮你划分端与端责任边界的最好线索。',
+        en: 'Promoting open communication across our group let diverse ideas flow cleanly while keeping decisions grounded—whether choosing Smart Parking via our 54-pt Decision Matrix or calmly dropping playful car-size bubbles after studio critiques. Rebuilding the iPad frames horizontally also showed me how physical mounting orientation changes UI structure completely.',
+        zh: '正如我们在最终汇报反思里总结的：组内开放沟通确实激发了不少点子（如决策矩阵和跨三端设想），但也逼着我们学会对齐用户需求——哪怕是大家挺有感情的气泡车型页，只要老师和评估反馈说影响理解就果断删掉。主导横屏 iPad 端改版时，我也真切体会到设备物理横竖放法会彻底决定导航栏到底该放哪。',
       },
       differently: {
-        en: 'Next time I would prototype voice confirmation between phone and CarPlay handoffs and evaluate glare contrast under real midday dashboard lighting.',
-        zh: '如果进一步打磨，我会验证手机预选同步至 CarPlay 时的无屏幕语音确认闭环，并在真实午间车内反光条件下测试界面配色与字体穿透度。',
+        en: 'Two clear limitations we noted in our report: rushed schedules compressed parts of research/exploration, and Task 2 originally missed physical in-device iPad testing before refactoring horizontally. Next, I would run live in-car tests with iPad + CarPlay running simultaneously rather than inspecting isolated prototype panes.',
+        zh: '我们在报告里也坦白写到两个遗憾：一是部分环节进度比较赶，压缩了多方案深挖空间；二是 Task 2 当初没能第一时间拿到 iPad 实体机上做情景实测。如果重来，我想直接在真车驾驶舱环境里把 iPad 和 CarPlay 连起来做一轮连贯性验证。',
       },
     },
     showcase: [
@@ -1486,12 +1486,12 @@ export const PROJECTS: CaseStudy[] = [
       { value: 'Demo.exe', label: { en: 'Playable Windows + SteamVR Build Included', zh: '提供完整 Windows + SteamVR 原型安装包' } },
     ],
     hmw: {
-      en: 'How might we replace passive campus fire slideshows with structured Unity VR practice—teaching tool use calmly before challenging students under realistic smoke urgency?',
-      zh: '我们如何用兼顾节奏分层的 Unity VR 实训替代枯燥消防展板——先无压力练熟器材与路线判断，再在逼真的烟雾倒计时里练就真实求生抉择力？',
+      en: 'Surveyed students claimed confidence in fire safety, yet ~64% didn’t know best campus escape routes and over half couldn’t judge fire scale or origin. How can a Unity + SteamVR experience prepare them practically?',
+      zh: '调查中大多大学生以为自己熟知消防守则，可约 64% 不了解校内最佳逃生通道、过半不会判断火势与方位。如何借助 Unity + SteamVR 让学生真正安全上手演练而非空背条文？',
     },
     approach: {
-      en: 'Surveyed 37 university students uncovering a sharp “confidence vs. competence” gap (91.9% requested practical training despite reading standard handbooks), ran A/B testing on emergency option tags, and compiled a standalone Windows Unity + SteamVR executable resolving live avatar collider bugs.',
-      zh: '针对 37 名大学生的问卷揭露了惊人的“懂条文却不会判断火势/逃生路线”反差（91.9% 期盼实战体验）。随后结合选择题微标注 A/B 对比实验，在 Unity + SteamVR 中亲手调通物理粒子与碰撞体防穿墙，编译输出了完整可运行桌面端安装包。',
+      en: 'Interviewed campus students uncovering the “knowledge vs. action gap,” referenced existing children’s VR fire research (e.g. UniSA’s bushfire sim), drafted branching storyboards and two target personas (17–25), ran “Body Morphing” walkthroughs across Bad/Normal/Happy endings, and coded the prototype in Unity + SteamVR.',
+      zh: '先围绕 17–25 岁大学生做了认知问卷揭露“以为懂其实不会用”的断层，参考现有科研教学游戏框架划分出“学习区 + 实战区”双模块，通过涵盖失败/超时/成功多结局的“Body Morphing”角色走查优化流程，最终在 Unity + SteamVR 中完成粒子烟火效果与程序打包。',
     },
     downloadUrl: 'https://github.com/Miaouo/miaouo.github.io/releases/download/v1.0-vr-demo/Campus-Fire-VR-Windows-Demo.zip',
     downloadLabel: { en: 'Download Playable Windows Build (.zip)', zh: '下载 Windows 可运行版本 (.zip)' },
@@ -1524,16 +1524,16 @@ export const PROJECTS: CaseStudy[] = [
     ],
     painBridges: [
       {
-        userSays: { en: '“Tossing me straight into thick timed smoke before teaching extinguishers made me fail blindly.”', zh: '“开局连灭火器在哪边、该不该俯身都还没摸清就被丢进倒计时火场，全凭蒙猜。”' },
-        response: { en: 'Separated an untimed Study Model (video, diagrams, interactive quiz) ahead of the 4 timed rescue stages.', zh: '剥离出无倒计时 Study Model（视频、图解与器材小测），练好基础后再进入限时实战关。' },
+        userSays: { en: '“Entering Level 1 without knowing basics makes users fumble, mess up, and hurt confidence.”', zh: '“如果一进关卡什么操作提示都不给，直接放到大火里限时逃生，大家只会手忙脚乱盲目失分，挫败感很强。”' },
+        response: { en: 'Turned the opening path into an untimed Study Model covering fire science, routes, and extinguisher practice before timed stages.', zh: '把前序设为无时间限制的科普学习模式（视频+图解+器材小测），学会操作湿毛巾与灭火器后再放进限时逃生关。' },
       },
       {
-        userSays: { en: '“Text choices feel too vague when flames spread every ten seconds.”', zh: '“火场十万火急，选项只写字不带任何方位或耗时代价提醒，读起来像纯粹考试选择题。”' },
-        response: { en: 'Added crisp time-cost and location cues (“-10s”, “near stairs (-5s)”) verified in A/B study.', zh: '通过 A/B 测验验证“（-10秒）/ 楼梯方向”微提示能保留紧张抉择同时大幅加速判定。' },
+        userSays: { en: '“Walkthroughs exposed harsh scene cuts, missing reaction time before prompts, and intrusive audio buttons.”', zh: '“演练走查时发现：介绍刚一结束就立刻出选项来不及反应，画面强光切太快也刺眼，音乐还只有粗糙的开关。”' },
+        response: { en: 'Added a “3…2…1, start!” reaction countdown, transition gradients for visual comfort, volume sliders, and toggleable tip buttons.', zh: '加上了“3、2、1 开始！”缓冲倒计时、柔和的场景过渡渐变护眼效果、音量滑动调节以及可开关的辅助提示钮。' },
       },
       {
-        userSays: { en: '“Walking fast pushed me right through classroom walls without triggering warnings.”', zh: '“在教室里一急跑快起来直接穿墙了，结果警报区触发直接没弹出来。”' },
-        response: { en: 'Re-tuned Unity avatar collider boxes and capped locomotion velocity in A2 builds.', zh: '在 Unity 实机编译阶段重构人物碰撞包围盒并限制最高行进速率，彻底消除穿墙跳触发 Bug。' },
+        userSays: { en: '“Known Unity Bug: moving too quickly pushed avatar collision boxes open, clipping through walls and skipping fire cue triggers.”', zh: '“实机调试已知 Bug：Unity 里跑得太快时会直接挤开人物碰撞盒穿墙，甚至越过危险区致使警报触发失灵。”' },
+        response: { en: 'Adjusted character collider sizing and capped locomotion movement speed inside Unity physics.', zh: '重新调优了主角碰撞体的包容框大小并限制最高行进速度，确保每条危险提示区都能稳妥触发。' },
       },
     ],
     features: [
@@ -1561,47 +1561,47 @@ export const PROJECTS: CaseStudy[] = [
     ],
     decisions: [
       {
-        title: { en: 'Split Study Model From Timed Rescue Scenarios', zh: '拆分为零压力前序学习区 + 四大限时实战关' },
+        title: { en: 'Science-Based Knowledge Tool Over Competitive Puzzle Stress', zh: '可开关提示钮：明确教育科普定位而非硬核解谜竞赛' },
         detail: {
-          en: 'Lets newcomers learn extinguisher handling and campus exit logic calmly before facing library, lab, classroom, and dorm fires.',
-          zh: '先通过非计时学习掌握基础与最佳路线地图，再进入图书馆、实验室等真实四关场景实战。',
+          en: 'During Iteration 3 and walkthroughs I kept reminding myself: “after all, this is not a competitive puzzle game, but a science-based knowledge game.” So tips stay toggleable and reviewable across multiple endings.',
+          zh: '做第三轮迭代时专门加上可随时打开/关闭的思路提示，强调“这本质上是科学逃生科普训练，而不是拿来刁难人的竞赛解谜游戏”。',
         },
         tradeoff: {
-          en: 'Adds a preparatory stage before action gameplay, sharply cutting panic-driven trial failures.',
-          zh: '拉长了进入刺激火场前的上手前序，换来显著更高的逃生原则掌握率。',
+          en: 'Letting users toggle hints slightly lowers blind difficulty so students learn real safety actions clearly.',
+          zh: '降低了一点盲猜的刺激难度，保证大家每次练完确实记住了湿毛巾、灭火器和路线判断。',
         },
       },
       {
-        title: { en: 'Spatial & Time-Cost Hint Tags on Choices', zh: '逃生选项附加轻量耗时与位置注解' },
+        title: { en: 'Integrating Everyday Classroom Objects & Route Costs', zh: '借用身边寻常物件与微时间代价选项' },
         detail: {
-          en: 'Short markers like “-5s · East Stairs” train directional judgment under time pressure without spoiling answers.',
-          zh: '如“-5秒 · 靠东侧步梯”之类简洁提示帮助训练时间成本概念而不直接剧透答案。',
+          en: 'Used familiar items (cups of water, clothes to make wet cloths, extinguishers) and paired choices with brief time hints (“-10s”) to preserve urgency.',
+          zh: '尽量用桌上的水杯和衣服沾水当湿毛巾这类日常物品增强代入感，并用“-10s”标注不同选择的时间代价。',
         },
         tradeoff: {
-          en: 'Offers slightly more scaffolding than completely raw emergency scenarios for pedagogical clarity.',
-          zh: '比完全无提示的盲测难度稍柔和，更符合教学实训定位。',
+          en: 'Guided item interactions simplify physics grabs vs. full open-world manipulation on student headsets.',
+          zh: '比完全无约束的物理抓取做了适度简化，避免刚戴 VR 头显时因为抓不起道具卡关。',
         },
       },
       {
-        title: { en: 'Pre-Run Comfort, Brightness & Trigger Notice', zh: '开场增设烟火敏感预警与护眼亮度调节' },
+        title: { en: 'Avatar Speed Limit & Collision Box Tuning in Unity', zh: '在 Unity 里限制行进速度并重建人物碰撞箱' },
         detail: {
-          en: 'Protects photosensitive or motion-sensitive students inside stereoscopic headsets prior to particle-heavy smoke scenes.',
-          zh: '考虑到部分同学对闪烁强光、浓烟及 VR 眩晕敏感，提供开屏提示与亮度调节入口。',
+          en: 'High-speed locomotion broke collision detection at doors and danger zone triggers in A2 builds.',
+          zh: '宁愿适当限制跑动速度并收紧碰撞框边界，解决高速穿墙并跳过火场警报区域的实机问题。',
         },
         tradeoff: {
-          en: 'Adds quick setup friction while prioritizing VR safety and accessibility.',
-          zh: '多出一步设置选项，全面守住 VR 交互眩晕舒适底线。',
+          en: 'Prevents unrealistic sprinting across Unity scenes so proximity triggers fire consistently.',
+          zh: '不能在游戏里无限加速狂奔，换取墙体阻挡和事件弹窗稳定工作。',
         },
       },
     ],
     reflection: {
       takeaway: {
-        en: 'Compiling a real Unity + SteamVR executable showed me how tightly UX storytelling ties to engine physics: fixing collider clipping wasn’t just engineering polish—it kept our emergency narrative working reliably.',
-        zh: '独立在 Unity 中完成可下载运行的 Demo.exe 让我切身感受到：交互体验与底层引擎物理密不可分——调试碰撞盒防穿墙不仅是修技术 Bug，更决定了危急时刻反馈能否如期触发。',
+        en: 'Testing three outcome scripts through body morphing (fail, timeout, and successful escape) caught problems static sketches missed—like adding a “3…2…1” buffer before sudden selections, gradient scene transitions for eye comfort, and debugging real Unity collider physics where moving too quickly slipped straight through classroom walls and skipped danger warnings.',
+        zh: '当初靠模拟“失败结局、超时与顺利逃生”三种剧本一步步走查时，顺手捉出了一堆画图阶段压根想不到的细节：比如开场没缓冲会措手不及（加了 3-2-1）、硬切画面刺眼（补上渐变护眼），以及实机打包时跑太快把碰撞箱顶开导致穿墙跳警报的真 Bug。',
       },
       differently: {
-        en: 'Moving forward, I would layer 3D spatial audio evacuation beacons through dense smoke and pair SteamVR runs with lightweight automated choice-latency telemetry.',
-        zh: '如果继续迭代，我会引入模拟真实浓烟零能见度下的 3D 空间语音疏散信标引导，并在本地加入每个抉择节点的耗时统计以便教学复盘。',
+        en: 'As outlined in my A2 Future Work plan, I still want to enforce strict timekeeping across every escape task to match actual fire urgency, expand beyond classroom sets into academic buildings, labs, and libraries, build post-run assessment feedback with firefighters, and port accessible versions to mobile phones and tablets so students can practice anywhere without a VR headset.',
+        zh: '按我在 3009 终稿 Future Work 里写明的下一步设想：我还想把每一步逃生的计时压迫感做得更严格贴近真火场，把单一教室拓展到整个教学楼、实验室和图书馆；结束时希望能对照消防员专业意见给出步骤评分复盘，并顺便考虑移植一版到手机或平板上，让没 VR 设备的同学也能练。',
       },
     },
     showcase: [],

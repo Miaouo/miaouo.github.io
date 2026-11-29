@@ -22,20 +22,23 @@ const firstArchive = PROJECTS[0];
 ---
 
 <BaseLayout activeNav="home">
-  <!-- Botanical & Swinging Lanyard Editorial Hero -->
-  <section class="relative overflow-hidden border-b border-[#DCE5F0]/80">
-    <!-- Seamless Botanical Floral Artwork (pure white blended onto porcelain) -->
-    <img
-      src="/images/hero-botanical.webp"
-      alt=""
+  <!-- Fluid Silk-Wave & Swinging Lanyard Editorial Hero -->
+  <section id="hero-stage" class="relative overflow-hidden border-b border-[#DCE5F0]/80">
+    <!-- Fluid Interactive Silk-Wave Canvas -->
+    <canvas
+      id="hero-silk"
       aria-hidden="true"
-      class="botanical-float pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-left mix-blend-multiply opacity-45 sm:opacity-80"
-    />
+      class="pointer-events-none absolute inset-0 h-full w-full"
+    ></canvas>
 
-    <!-- Soft Atmospheric Cool Aura Wash on Right -->
+    <!-- Soft Atmospheric Cool Aura Washes -->
     <div
       aria-hidden="true"
-      class="aura-blob pointer-events-none -top-24 -right-24 absolute h-[420px] w-[420px] rounded-full bg-gradient-to-br from-[#DBEAFE]/70 via-[#E0F2FE]/55 to-transparent blur-3xl sm:h-[520px] sm:w-[520px]"
+      class="aura-blob pointer-events-none -top-24 -right-24 absolute h-[420px] w-[420px] rounded-full bg-gradient-to-br from-[#DBEAFE]/75 via-[#E0F2FE]/60 to-transparent blur-3xl sm:h-[520px] sm:w-[520px]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="aura-blob-alt pointer-events-none -bottom-28 -left-24 absolute h-[340px] w-[340px] rounded-full bg-gradient-to-tr from-[#E0ECFF]/70 via-[#F0F9FF]/60 to-transparent blur-3xl sm:h-[440px] sm:w-[440px]"
     ></div>
 
     <div class="relative mx-auto max-w-6xl px-5 pt-0 pb-12 sm:px-8 sm:pb-16">
@@ -107,7 +110,7 @@ const firstArchive = PROJECTS[0];
             <a
               href="#selected-projects"
               data-magnetic
-              class="rounded-full bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
+              class="btn-shimmer rounded-full bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
             >
               <Bi en="Selected Work ↓" zh="浏览精选作品 ↓" />
             </a>
@@ -433,6 +436,110 @@ const firstArchive = PROJECTS[0];
 
   <script>
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 0. Interactive Fluid Silk-Wave Canvas on Hero
+    const silkCanvas = document.getElementById('hero-silk') as HTMLCanvasElement | null;
+    const heroStage = document.getElementById('hero-stage');
+    if (silkCanvas) {
+      const ctx = silkCanvas.getContext('2d');
+      let w = 0;
+      let h = 0;
+      let t = 0;
+      let pointer = { x: 0.5, y: 0.45, active: false };
+      let smoothP = { x: 0.5, y: 0.45 };
+      let rafId = 0;
+      let heroVisible = true;
+
+      const ribbons = [
+        { amp: 34, freq: 0.0024, speed: 0.009, yFrac: 0.34, stroke: 'rgba(29, 78, 216, 0.14)', fill: 'rgba(219, 234, 254, 0.22)', width: 1.5, phase: 0 },
+        { amp: 44, freq: 0.0019, speed: 0.0065, yFrac: 0.48, stroke: 'rgba(2, 132, 199, 0.16)', fill: 'rgba(224, 242, 254, 0.28)', width: 1.25, phase: 1.6 },
+        { amp: 28, freq: 0.003, speed: 0.011, yFrac: 0.62, stroke: 'rgba(56, 189, 248, 0.18)', fill: 'rgba(240, 249, 255, 0.3)', width: 1.1, phase: 3.1 },
+        { amp: 38, freq: 0.0022, speed: 0.008, yFrac: 0.76, stroke: 'rgba(147, 197, 253, 0.26)', fill: '', width: 1, phase: 4.4 },
+      ];
+
+      function resizeSilk() {
+        if (!silkCanvas || !ctx) return;
+        const rect = silkCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(1, rect.width);
+        h = Math.max(1, rect.height);
+        silkCanvas.width = w * dpr;
+        silkCanvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (reducedMotion) drawSilkFrame();
+      }
+
+      function drawSilkFrame() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+
+        smoothP.x += ((pointer.active ? pointer.x : 0.5) - smoothP.x) * 0.05;
+        smoothP.y += ((pointer.active ? pointer.y : 0.45) - smoothP.y) * 0.05;
+
+        const step = Math.max(18, Math.floor(w / 48));
+        const px = smoothP.x * w;
+        const py = smoothP.y * h;
+
+        for (const r of ribbons) {
+          ctx.beginPath();
+          const baseY = h * r.yFrac;
+          for (let x = -20; x <= w + 20; x += step) {
+            const dist = Math.abs(x - px);
+            const pull = Math.max(0, 1 - dist / (w * 0.42));
+            const bendY = pull * pull * (py - baseY) * 0.34;
+            const wave =
+              Math.sin(x * r.freq + t * r.speed * 1.4 + r.phase) * r.amp +
+              Math.cos(x * r.freq * 0.65 - t * r.speed + r.phase * 0.7) * (r.amp * 0.45);
+            const y = baseY + wave + bendY;
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = r.stroke;
+          ctx.lineWidth = r.width;
+          ctx.stroke();
+
+          if (r.fill) {
+            ctx.lineTo(w + 20, h + 10);
+            ctx.lineTo(-20, h + 10);
+            ctx.closePath();
+            ctx.fillStyle = r.fill;
+            ctx.fill();
+          }
+        }
+      }
+
+      function tickSilk() {
+        if (!reducedMotion && heroVisible) {
+          t += 1;
+          drawSilkFrame();
+          rafId = requestAnimationFrame(tickSilk);
+        } else {
+          rafId = 0;
+        }
+      }
+
+      heroStage?.addEventListener('pointermove', (e) => {
+        const rect = silkCanvas.getBoundingClientRect();
+        pointer.x = (e.clientX - rect.left) / Math.max(1, rect.width);
+        pointer.y = (e.clientY - rect.top) / Math.max(1, rect.height);
+        pointer.active = true;
+      });
+      heroStage?.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      if ('IntersectionObserver' in window && heroStage) {
+        const obs = new IntersectionObserver((entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+          if (heroVisible && !rafId && !reducedMotion) tickSilk();
+        });
+        obs.observe(heroStage);
+      }
+
+      window.addEventListener('resize', resizeSilk);
+      resizeSilk();
+      if (!reducedMotion) tickSilk();
+    }
 
     // 1. Live Sydney clock
     const clockEl = document.getElementById('sydney-clock');
