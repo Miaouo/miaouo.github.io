@@ -108,8 +108,8 @@ export const PROJECTS: CaseStudy[] = [
     heroOrientation: 'portrait',
     heroAlt: 'MuMate exhibition poster showcasing three core mobile screens for solo-parenting financial transition',
     role: {
-      en: 'UX Research & Narrative Lead',
-      zh: '用研负责人与方案主述',
+      en: 'Interaction & Visual Designer (Profile & Privacy UX, Video)',
+      zh: '交互与视觉设计师（个人页与隐私模块、宣传片）',
     },
     timeline: 'Aug – Nov 2025',
     deliverables: {
@@ -124,15 +124,15 @@ export const PROJECTS: CaseStudy[] = [
     metrics: [
       { value: 'Grad Show', label: { en: '2025 ADP Exhibition ("New Ground")', zh: '入选 2025 ADP "New Ground" 毕业展' } },
       { value: '79.8%', label: { en: 'Single-Parent Households Led by Mothers (ABS)', zh: '澳洲统计局单亲家庭中女性占比' } },
-      { value: '3 Flows', label: { en: 'Budget Overview, Child Goals & Reflection', zh: '预算概览、子女目标与月度复盘三核心流' } },
+      { value: '4 Modules', label: { en: 'Home, Analysis, Goals & Profile (+ Reflection)', zh: '首页、分析、目标与个人隐私四大主模块' } },
     ],
     hmw: {
       en: 'Single mothers with limited income face high living costs, childcare fees, time poverty, and fragmented support. How can an interactive companion help visualise finances and goals calmly without adding cognitive overload?',
       zh: '低收入单亲妈妈同时面临育儿开销、时间匮乏与缺乏支持的重压。产品如何通过清晰简单的交互协助规划家庭预算与子女目标，同时不带来额外的信息负担？',
     },
     approach: {
-      en: 'We grounded the problem in Australian single-parent data (ABS, 2024: ~78% of single-parent households are single mothers aged 25–44), compared existing apps (Snoop for budgeting vs. Frolo for community—neither combines both), and refined the mid-fidelity prototype through user testing interviews and Think-Aloud sessions.',
-      zh: '团队基于澳洲统计局数据（2024 年单亲家庭约 78% 由母亲承担）并比对现有产品（Snoop 缺情感照料、Frolo 缺财务管理），先通过决策矩阵收束方向，再依据中期用户测试与出声思考反馈迭代精简原型。',
+      en: 'We grounded the problem in Australian single-parent data (ABS, 2024: ~78% of single-parent households are single mothers aged 25–44), compared existing apps (Snoop for budgeting vs. Frolo for community—neither combines both), and refined the mid-fidelity prototype through peer user testing interviews and Think-Aloud sessions.',
+      zh: '团队基于澳洲统计局数据（2024 年单亲家庭约 78% 由母亲承担）并比对现有产品（Snoop 缺情感照料、Frolo 缺财务管理），先通过决策矩阵收束方向，再依据中期同伴用户测试与出声思考反馈迭代精简原型。',
     },
     figmaUrl:
       'https://www.figma.com/proto/EQpfY7KowL6Ldi8EEs1kQd/DECO3200-Prototype?node-id=5789-10784&t=vQRR7LQoiZdARVjx-1&scaling=min-zoom&content-scaling=fixed&page-id=5789%3A2960&starting-point-node-id=5789%3A10784&show-proto-sidebar=1',
@@ -429,14 +429,14 @@ export const PROJECTS: CaseStudy[] = [
       en: 'Client-Side D3.js + Chart.js App, Manager Landing Page',
       zh: 'D3.js + Chart.js 交互看板、设施经理决策主页',
     },
-    tools: ['D3.js v7', 'Chart.js', 'HTML / CSS / JS', 'Usability Testing (n=10)'],
+    tools: ['JavaScript (D3.js & Chart.js)', 'HTML / CSS', 'Cursor / Claude / ChatGPT', 'Role-Play Testing (n=10)'],
     problem: {
       en: 'Office cleaners follow fixed schedules that interrupt focused work and meetings while missing high-complaint rooms, even when smart buildings already log 5-minute CO₂, sound (SPL), and illuminance (Lux) telemetry. Early generic air-quality dashboards failed to tell cleaners when to act or help managers judge service gaps.',
       zh: '写字楼往往已部署高频 CO₂、声压（SPL）与光照传感器，但保洁仍按固定时刻表进场打扰办公；而常规空气质量监控图只陈列环境指数，无法直接告诉清洁人员何时是无干扰最佳清理窗口。',
     },
     metrics: [
       { value: 'Live App', label: { en: 'Client-Side D3.js & Chart.js App', zh: '前端直读真实 CSV 数据并实时计算' } },
-      { value: '10 Users', label: { en: 'Tested with 8 Cleaners & 2 Managers', zh: '8 位清洁员与 2 位经理出声测试' } },
+      { value: '10 Testers', label: { en: 'Peer Role-Play Testing (8 Cleaner, 2 Manager Roles)', zh: '10 位同伴角色扮演测试（8 清洁员 / 2 经理角色）' } },
       { value: '4 Zones', label: { en: 'Research Lab, Innovation Center, Hub & Collab', zh: '涵盖实验室、创新中心等四大办公区' } },
     ],
     hmw: {
@@ -444,8 +444,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: '楼宇已按每 5 分钟记录大量 CO₂、声压（SPL）与光照（Lux）环境日志，但保洁仍按固定时刻表进场。如何将这些传感数据转为清洁工看得懂的空闲排班窗口，也让设施经理看到管理成效？',
     },
     approach: {
-      en: 'A1 feedback flagged that trying to serve cleaners, office staff, and management together was too broad—so A2 narrowed onto frontline cleaners and facility managers. I aggregated raw 5-minute data into hourly averages across one month (2019/08/16–09/16) in four zones, ran Think-Aloud tests with 10 users (8 cleaners, 2 managers), and manually audited AI-assisted chart code.',
-      zh: '根据 A1“目标群体太泛”的建议，我在 A2 把重心收敛到一线清洁团队与设施/运营经理两类人；将原始 5 分钟一条的传感记录按小时聚合成 2019/08/16–09/16 的四周数据，测试了 8 位清洁员与 2 位经理，并在写代码阶段对 AI 生成的图表逻辑逐项人工修改。',
+      en: 'A1 feedback flagged that trying to serve cleaners, office staff, and management together was too broad—so A2 narrowed onto frontline cleaners and facility managers. I aggregated raw 5-minute data into hourly averages across one month (2019/08/16–09/16) in four zones, ran Think-Aloud role-play tests with 10 peers (8 playing frontline cleaners, 2 playing facility managers), and reviewed 11 AI-assisted development and manual refinement steps.',
+      zh: '根据 A1“目标群体太泛”的建议，我在 A2 把重心收敛到一线清洁团队与设施/运营经理两类人；将原始 5 分钟一条的传感记录按小时聚合成 2019/08/16–09/16 的四周数据，邀请 10 位同伴开展角色扮演式出声思考测试（8 人模拟一线清洁员、2 人模拟设施经理），并在开发阶段记录并复核了 11 处 AI 辅助编程与人工调优节点。',
     },
     liveDemoUrl: '/demos/cleanzone/landing.html',
     liveDemoDashboardUrl: '/demos/cleanzone/index.html',
@@ -453,7 +453,7 @@ export const PROJECTS: CaseStudy[] = [
       {
         title: { en: 'Pie Percentages Misled Satisfaction', zh: '饼图百分比被误读为“高满意度”' },
         detail: {
-          en: '10-user testing showed participants read high complaint percentage slices as positive satisfaction instead of trouble hotspots—prompting raw complaint counts.',
+          en: 'Role-play usability testing (n=10) showed participants read high complaint percentage slices as positive satisfaction instead of trouble hotspots—prompting raw complaint counts.',
           zh: '实测中多名用户把投诉占比饼图误解为满意度高分，因此彻底移除百分比饼图，改用各区原始投诉总次数排序。',
         },
       },
@@ -546,8 +546,8 @@ export const PROJECTS: CaseStudy[] = [
     ],
     reflection: {
       takeaway: {
-        en: 'The biggest shift in A2 was separating who uses the product from who approves it—moving strategic messaging to landing.html and letting index.html focus purely on shift tasks. Also, nearly every visualization bug fixed in testing (misleading pie percentages, locked modal scrolling, confusion between 0 and missing data) came from checking AI defaults directly against 10 real users.',
-        zh: '做 A2 最大的转变是弄清楚了“天天用软件的人”和“拍板启用软件的人”不是同一批，所以把经理关注的落地汇报页面与一线排班页面拆开；同时 10 人实测暴露出的问题（饼图被看反、弹窗滚不动、缺失值被当成 0）也提醒我，AI 帮着写的组件哪怕看着再规整，也一定要亲自拿去给真实用户读图挑错。',
+        en: 'The biggest shift in A2 was separating who uses the product from who approves it—moving strategic messaging to landing.html and letting index.html focus purely on shift tasks. Also, nearly every visualization bug fixed in testing (misleading pie percentages, locked modal scrolling, confusion between 0 and missing data) came from checking AI defaults directly against 10 role-play testers.',
+        zh: '做 A2 最大的转变是弄清楚了“天天用软件的人”和“拍板启用软件的人”不是同一批，所以把经理关注的落地汇报页面与一线排班页面拆开；同时 10 人实测暴露出的问题（饼图被看反、弹窗滚不动、缺失值被当成 0）也提醒我，AI 帮着写的组件哪怕看着再规整，也一定要亲自拿去给测试参与者读图挑错。',
       },
       differently: {
         en: 'Since the course dataset covered one month in 2019 (with Week 5 missing intervals) and simulated Dirty Room reports, live testing with active building occupancy logs—and running longitudinal shift handoffs—would verify whether time-matched recommendations hold during unscheduled conference bookings.',
@@ -605,14 +605,14 @@ export const PROJECTS: CaseStudy[] = [
         },
       },
       {
-        label: { en: '02 · Auditing 11 AI Code & Chart Issues', zh: '02 · 人工审计并修正 11 项 AI 生成代码偏差' },
+        label: { en: '02 · Reviewing 11 AI-Assisted Dev & Manual Refinement Logs', zh: '02 · 11 处 AI 辅助开发与人工迭代复核记录' },
         problem: {
-          en: 'AI assistants suggested pie charts for complaints, hid scroll inside small modal popups, and omitted zero-vs-missing sensor distinctions.',
-          zh: '开发阶段 AI 工具默认生成了容易误读的投诉饼图、不可滚动弹窗以及缺失值边界不清等逻辑瑕疵。',
+          en: 'AI-assisted prototyping sped up implementation (including diagnosing a modal viewport overflow bug), yet some default chart choices—such as complaint pie charts and ambiguous missing-data states—still misled test participants.',
+          zh: '开发阶段借助 AI 加速实现（也包括排查出弹窗超出视口无法滚动的溢出问题），但默认生成的投诉饼图与缺失数据提示仍在测试中造成误读。',
         },
         solution: {
-          en: 'Manually audited all 11 discrepancies—removing pie charts, converting layout horizontal, enabling modal scroll, and adding the 4th suitability curve.',
-          zh: '对照用研证据逐一人工重构：删去误导饼图、横向展开视图、开启弹窗滚动并增加适宜度曲线。',
+          en: 'Reviewed all 11 AI collaboration steps against testing feedback—replacing pie charts with ranked totals, switching the schedule horizontal, refining modal scrolling, and adding the 4th suitability curve.',
+          zh: '对照测试反馈逐项复核 11 处 AI 协作节点：用原始投诉排行取代饼图、横向展开周排班、美化弹窗滚动并补充第 4 条适宜度曲线。',
         },
       },
     ],
@@ -657,8 +657,8 @@ export const PROJECTS: CaseStudy[] = [
     heroImage: '/images/projects/moonphase/cover-lune.webp',
     heroAlt: 'MoonPhase (LUNE) cover showcasing April mood calendar and Emotion Journal screens over soft lavender backdrop',
     role: {
-      en: 'Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
-      zh: '工作坊主引导师（Facilitator A）与伦理方案迭代',
+      en: 'Workshop Co-Facilitator (Facilitator A) & v2.0 Ethical Designer',
+      zh: '工作坊联合引导师（Facilitator A）与 2.0 伦理迭代',
     },
     timeline: 'Mar – Jun 2025',
     deliverables: {
@@ -680,8 +680,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: 'PMDD（经前烦躁障碍）常被周围误解成“小题大做”或博取关注。我们该如何做一个不带病耻感、避免社交表演压力，同时又能防止过度依赖 AI 陪聊的数字协同关怀方案？',
     },
     approach: {
-      en: 'Combined literature and anonymous Reddit/blog reviews with a Campus Pop-Up wall and two participatory co-design metaphor workshops. Then audited our v1 prototype against ethical distortion risks (AI overreliance, “like”-driven performative distress, and feminine stereotyping) to build the MoonPhase v2.0 re-iteration.',
-      zh: '先结合医学文献与 Reddit 匿名发帖收集真实处境，再通过校园快闪调研墙与两轮手绘隐喻共创工作坊挖掘难言的痛苦；随后从伦理角度复盘初版设计存在的 AI 过度依赖、“点赞”表演式宣泄与女性标签刻板印象问题，迭代至 2.0 版本。',
+      en: 'Our 4-person team combined literature and anonymous Reddit/blog reviews with a Campus Pop-Up wall and two participatory co-design metaphor workshops. Then audited our v1 prototype against ethical distortion risks (AI overreliance, “like”-driven performative distress, and feminine stereotyping) to build the MoonPhase v2.0 re-iteration.',
+      zh: '4 人小组先结合医学文献与 Reddit 匿名发帖收集真实处境，再通过校园快闪调研墙与两轮手绘隐喻共创工作坊挖掘难言的痛苦；随后从伦理角度复盘初版设计存在的 AI 过度依赖、“点赞”表演式宣泄与女性标签刻板印象问题，迭代至 2.0 版本。',
     },
     insights: [
       {
@@ -979,8 +979,8 @@ export const PROJECTS: CaseStudy[] = [
       {
         title: { en: 'Manage Uploaded Models Dropped to 50% Success', zh: '管理既往身材模型任务成功率跌至 50%' },
         detail: {
-          en: 'Creating a model reached 90% success, yet half of testers failed to locate saved body models hidden behind nested upload screens.',
-          zh: '创建新模型成功率为 90%，但“查找并切换旧模型”因入口隐藏太深导致一半人失败（5 次操作失误）。',
+          en: 'Creating a model succeeded smoothly, yet half of testers (2/4) failed to locate saved body models hidden behind nested upload screens.',
+          zh: '创建新模型流程顺畅，但“查找并切换旧模型”因入口隐藏太深导致一半测试者失败（5 次操作失误）。',
         },
       },
       {
@@ -1043,8 +1043,8 @@ export const PROJECTS: CaseStudy[] = [
       {
         title: { en: 'Surfacing Saved Model Management Out of Nested Upload Menus', zh: '重构“管理已有模型”入口以修复 50% 成功率断层' },
         detail: {
-          en: 'While Task 1 (creating a new model) scored 90%, Task 2 dropped to 50% (5 errors in 2 minutes) because saved scans sat buried.',
-          zh: '分任务指标测试暴露出新建虽有 90%，一到切换或修改旧模型成功率瞬间腰斩，必须直接提至主层级并去拥挤化。',
+          en: 'While Task 1 (creating a new model) completed smoothly, Task 2 dropped to 50% (2/4 testers, 5 errors in 2 minutes) because saved scans sat buried.',
+          zh: '分任务测试暴露出新建模型顺畅，但一到切换或修改旧模型成功率跌至 50%（2/4 人完成），必须直接提至主层级并去拥挤化。',
         },
         tradeoff: {
           en: 'Separates Upload Guides, Saved Models, and AI Sliders onto dedicated views instead of stuffing one compact screen.',
@@ -1065,7 +1065,7 @@ export const PROJECTS: CaseStudy[] = [
     ],
     reflection: {
       takeaway: {
-        en: 'Tracking separate task metrics uncovered what an overall SUS (71.9) almost hid: creating a first model succeeded at 90%, yet finding and managing saved models fell to 50% with 5 errors and explicit user frustration (“ok, I give up”). Standardizing fonts (H4) and adding upload loading/success states (H9) proved just as critical as AR visuals.',
+        en: 'Tracking separate task metrics uncovered what an overall SUS (71.9) almost hid: creating a first model succeeded smoothly, yet finding and managing saved models fell to 50% (2/4 testers) with 5 errors and explicit user frustration (“ok, I give up”). Standardizing fonts (H4) and adding upload loading/success states (H9) proved just as critical as AR visuals.',
         zh: '分任务统计成功率把均分掩盖的坑彻底照了出来：Task 1 拍照建模型大家都能顺利点完，一测到 Task 2 管理旧模型就卡死一半人；这也让我明白把隐私提示前置、规范化字号图标、补上看似不起眼的 Loading 和上传成功提示，其实往往比炫酷的 AR 概念更影响真实使用感。',
       },
       differently: {
@@ -1115,7 +1115,7 @@ export const PROJECTS: CaseStudy[] = [
         label: { en: '02 · 50% Manage-Model Drop → Labeled Silhouettes & Manager Hub', zh: '02 · 解决 50% 失败率的模型入口与体型标注重构' },
         problem: {
           en: 'Task 2 (Manage Model) scored 50% success due to deep nesting and unlabeled body-shape graphics.',
-          zh: 'Task 2 成功率显著低于其余流程（90%–95%），且身形剪影缺文字标签。',
+          zh: 'Task 2 成功率跌至 50%，显著低于其余核心任务，且身形剪影缺文字标签。',
         },
         solution: {
           en: 'Surfaced Saved Models directly and paired every body silhouette icon with clear labels and editable pills.',

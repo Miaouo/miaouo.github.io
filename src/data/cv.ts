@@ -52,18 +52,18 @@ export const CV_DATA = {
         zh: 'MuMate — 单亲妈妈转型期财务陪伴应用',
       },
       role: {
-        en: 'Team of 5 · UX Research & Narrative Lead · ADP Grad Show 2025',
-        zh: '5 人团队 · 用研负责人与主述 · 入选 2025 ADP 毕业展',
+        en: 'Team of 5 · Interaction & Visual Designer (Profile & Privacy UX, Video) · ADP Grad Show 2025',
+        zh: '5 人团队 · 交互与视觉设计师（个人页与隐私、宣传片）· 入选 2025 ADP 毕业展',
       },
       period: 'Aug – Nov 2025',
       bullets: [
         {
-          en: 'Led multi-source triangulation across ABS family statistics, academic literature, and online parent forums to anchor design on time poverty and housing pressure.',
-          zh: '主导结合澳洲统计局（ABS）单亲家庭数据、文献研究及线上育儿社群定性三角验证，精准定位财务高压与时间匮乏场景。',
+          en: 'Contributed to multi-source triangulation across ABS family statistics, academic literature, and online parent forums to anchor design on time poverty and housing pressure.',
+          zh: '参与结合澳洲统计局（ABS）单亲家庭数据、文献研究及线上育儿社群定性三角验证，精准定位财务高压与时间匮乏场景。',
         },
         {
-          en: 'Ran 10-participant think-aloud testing and semi-structured interviews, consolidating fragmented budgeting flows into Home, Analysis, Goals, and Child Profiles.',
-          zh: '执行 10 人出声思考与半结构化访谈，推动团队精简冗余功能，聚焦首页预算、收支分析、目标追踪与子女档案动线。',
+          en: 'Contributed to 10-peer usability testing and think-aloud sessions, helping consolidate fragmented flows into 4 main modules (Home, Analysis, Goals, Profile) plus Reflection.',
+          zh: '参与 10 位同伴出声思考与可用性测试，协助团队精简冗余功能，聚焦首页、分析、目标与个人隐私四大模块。',
         },
         {
           en: 'Independently designed transparent "Why Bank Statement" onboarding explainers and profile privacy controls.',
@@ -87,8 +87,8 @@ export const CV_DATA = {
           zh: '处理 4 个办公区整月 5 分钟级 CO₂、声音与光照日志，独立使用 D3.js 与 Chart.js 开发浏览器端交互排班看板。',
         },
         {
-          en: 'Tested with 10 role proxies (8 cleaners, 2 managers), removing misleading complaint pie charts, separating landing vs. dashboard views, and auditing AI code outputs.',
-          zh: '招募 8 位一线清洁员及 2 位经理实测，彻底移除了易误解的饼图占比、区分双端入口并人工审计纠偏 AI 辅助代码逻辑。',
+          en: 'Tested with 10 role-play peers (8 cleaner, 2 manager roles), removing misleading complaint pie charts, pairing a manager landing page with the dashboard, and reviewing 11 AI-assisted dev steps.',
+          zh: '邀请 10 位同伴进行角色扮演测试（8 位清洁员角色、2 位经理角色），移除了易误解的投诉饼图、拆分宣传落地页与排班看板入口，并复核了 11 处 AI 辅助开发与调优记录。',
         },
       ],
     },
@@ -98,17 +98,17 @@ export const CV_DATA = {
         zh: 'MoonPhase (LUNE) — 经前烦躁障碍协同关怀共创系统',
       },
       role: {
-        en: 'Team of 4 · Lead Workshop Facilitator (Facilitator A) & Ethical Co-Designer',
-        zh: '4 人团队 · 主引导师（Facilitator A）与 2.0 伦理重构',
+        en: 'Team of 4 · Workshop Co-Facilitator (Facilitator A) & v2.0 Ethical Designer',
+        zh: '4 人团队 · 联合引导师（Facilitator A）与 2.0 伦理迭代',
       },
       period: 'Mar – Jun 2025',
       bullets: [
         {
-          en: 'Co-ran a 25-visitor campus pop-up and facilitated two structured co-design workshops (n=7) using metaphor drawing and ethical card analysis.',
-          zh: '参与筹办 25 人次校园快闪展并主导两轮共创工坊，采用情绪隐喻绘画与深度主题分析提炼用户真实心声。',
+          en: 'Co-ran a 25-visitor campus pop-up and co-facilitated two structured co-design workshops (n=7), handling opening framing, consent, emotional support, and Session 2 open sharing.',
+          zh: '与团队共办 25 人次校园快闪展，并在两轮共创工坊（n=7）中担任 Facilitator A（负责开场引导、知情同意、情绪支持与第二场开放分享环节）。',
         },
         {
-          en: 'Led MoonPhase v2.0 ethical iteration introducing anti-stigma personalization, AI overuse boundary prompts, and opt-in real-world connection tasks.',
+          en: 'Proposed and iterated MoonPhase v2.0 ethical refinements introducing anti-stigma personalization, AI overuse boundary prompts, and opt-in real-world connection tasks.',
           zh: '在后续伦理迭代（v2.0）中取消转发积分压力，增设 AI 对话健康边界提示与无标签个性化设定。',
         },
       ],
@@ -179,8 +179,8 @@ export const CV_DATA = {
       zh: '算法性别审计实验（快手连续 7 天空白新号观察）与社交媒体情绪展演分析（小红书“可消费式 emo”）',
     },
     {
-      en: 'Multimodal GenAI Probes (ChatGPT vs. Claude vs. DeepSeek response patterns) & Algorithmic Governance in Interactive Journalism',
-      zh: '多模态生成式 AI 对比测评与交互式新闻系统中的算法规训分析',
+      en: 'Generative Media & LLM Probes (Runway, Imagine.art & Meitu visual bias tests; ChatGPT vs. Claude vs. DeepSeek text value audits) & Interactive Journalism Analysis',
+      zh: '生成式影像偏见实验（Runway / Imagine.art / 美图秀秀）、大模型文本价值观对比（ChatGPT / Claude / DeepSeek）与交互式新闻算法分析',
     },
     {
       en: 'Critical Reflections on AI Companionship, Predictive Systems & Student Agency in Higher Education',
@@ -205,8 +205,8 @@ export const CV_DATA = {
     {
       group: { en: 'Front-End, VR & AI Workflows', zh: '前端开发、VR 与 AI 工具流' },
       items: {
-        en: 'HTML5, CSS3, JavaScript, Astro, Tailwind CSS, D3.js, Chart.js, Unity / SteamVR, Prompt Architecture & Human-in-the-Loop AI Auditing',
-        zh: 'HTML5 / CSS3 / JS、Astro、Tailwind CSS、D3.js、Chart.js、Unity & SteamVR 开发、AI 提示词构建与生成代码人工审计',
+        en: 'HTML5, CSS3, JavaScript, Astro, Tailwind CSS, D3.js, Chart.js, Plotly, Unity / SteamVR, Prompt Architecture & Human-in-the-Loop AI Auditing',
+        zh: 'HTML5 / CSS3 / JS、Astro、Tailwind CSS、D3.js、Chart.js、Plotly、Unity & SteamVR 开发、AI 提示词构建与生成代码人工审计',
       },
     },
     {
