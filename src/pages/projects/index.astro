@@ -1,50 +1,94 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Bi from '../../components/Bi.astro';
-import { ProjectsInteractiveGrid, type ProjectGridItem } from '../../components/interactive/ProjectsInteractiveGrid';
 import { PROJECTS } from '../../data/projects';
-
-const gridItems: ProjectGridItem[] = PROJECTS.map((p) => ({
-  slug: p.slug,
-  order: p.order,
-  year: p.year,
-  filterGroup: p.filterGroup,
-  titleEn: p.title.en,
-  titleZh: p.title.zh,
-  taglineEn: p.tagline.en,
-  taglineZh: p.tagline.zh,
-  categoryEn: p.category.en,
-  categoryZh: p.category.zh,
-  roleEn: p.role.en,
-  roleZh: p.role.zh,
-  imgSrc: p.cardImage || p.heroImage,
-  imgAlt: p.heroAlt,
-  badgeEn: p.exhibition ? "ADP Grad Show '25" : undefined,
-  badgeZh: p.exhibition ? "ADP 毕业展 '25" : undefined,
-}));
+import { ProjectsKsenList } from '../../components/interactive/ProjectsKsenList';
+import { MiaOvalBadgeSvg, WalkingSparkMascotSvg } from '../../components/interactive/ExtrafazantStickers';
 ---
 
 <BaseLayout
   title="Projects — Mengjiao (Mia) Wang"
-  description="All interaction design, UX/UI, data visualization, co-design, and VR projects by Mengjiao (Mia) Wang."
+  description="All 8 interaction design, data visualization, physical prototyping, and Unity VR projects by Mengjiao (Mia) Wang."
   activeNav="projects"
 >
-  <section class="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8">
-    <div class="border-b border-[#DCE5F0] pb-7">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="All Case Studies · Reverse Chronological (2025 → 2023)" zh="全部作品档案 · 按时间倒序（2025 → 2023）" />
-      </p>
-      <h1 class="mt-2 font-display text-4xl font-bold text-[#0F172A] sm:text-5xl">
-        <Bi en="Projects" zh="作品集" />
-      </h1>
-      <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[#334155] sm:text-base">
-        <Bi
-          en="Six product, data visualization, co-design, and VR experiences shaped by user testing."
-          zh="涵盖移动应用、跨端系统、Web 数据可视化、共创设计与 VR 交互在内的六个实证项目。"
-        />
-      </p>
-    </div>
+  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-12 pb-20 sm:px-8 sm:pt-16">
+    <header class="mb-10 flex flex-col justify-between gap-6 border-b border-[#E4E0D8] pb-8 md:flex-row md:items-end">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0038FF]">
+          <Bi en="08 SELECTED CASES · 2023–2025" zh="全部 08 个设计项目 · 2023–2025" />
+        </p>
+        <h1 class="mt-2 font-art text-6xl italic leading-[0.95] tracking-tight text-[#141413] sm:text-8xl">
+          <Bi en="Projects" zh="项目档案" />
+        </h1>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#3E3D39] sm:text-base">
+          <Bi
+            en="UX systems, live environmental telemetry, 3D fabrication, and Unity VR — switch between Interactive Split, Editorial Spread, and Format Wall."
+            zh="涵盖 UX 产品系统、实时数据看板、3D 实体造物与 Unity VR，支持分栏预览、双图画报与画幅墙三种浏览视图。"
+          />
+        </p>
+      </div>
 
-    <ProjectsInteractiveGrid client:load items={gridItems} />
+      <!-- Light Extrafazant Illustrated Sticker Cluster + Color Code Matrix -->
+      <div class="relative hidden shrink-0 items-center gap-3 md:flex">
+        <div class="relative flex items-center gap-2 rounded-2xl border-2 border-[#0038FF] bg-white p-2 shadow-[4px_4px_0px_#0038FF]">
+          <canvas
+            id="projects-ascii-cluster"
+            width="156"
+            height="88"
+            aria-hidden="true"
+            class="rounded-xl bg-[#F7F6F2]"
+          />
+          <div class="pointer-events-none absolute -top-5 -left-6 -rotate-6">
+            <MiaOvalBadgeSvg className="h-12 w-18 drop-shadow-sm" />
+          </div>
+          <div class="pointer-events-none -mr-4 -mt-4 rotate-6">
+            <WalkingSparkMascotSvg className="h-16 w-14 drop-shadow-sm" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <ProjectsKsenList client:load projects={PROJECTS} />
   </section>
+
+  <script>
+    function initCluster() {
+      const c = document.getElementById('projects-ascii-cluster') as HTMLCanvasElement | null;
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+      const glyphs = ['@', '#', '%', '*', '+', ':', '.'];
+      const cols = ['#0038FF', '#FF5A00', '#10B981', '#FF77CD', '#FFB400', '#141413'];
+      let t = 0;
+      let raf = 0;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const draw = () => {
+        ctx.fillStyle = '#F7F6F2';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let r = 0; r < 6; r++) {
+          for (let col = 0; col < 10; col++) {
+            const wave = Math.sin(t * 2 + r * 0.6 + col * 0.45);
+            if (wave < -0.25) continue;
+            const gIdx = Math.floor(((wave + 1) * 0.5) * (glyphs.length - 1));
+            ctx.fillStyle = cols[(r + col) % cols.length];
+            ctx.globalAlpha = 0.5 + (wave + 1) * 0.25;
+            ctx.fillText(glyphs[gIdx], col * 15 + 12, r * 14 + 12);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (!reduced) {
+          t += 0.02;
+          raf = requestAnimationFrame(draw);
+        }
+      };
+      raf = requestAnimationFrame(draw);
+      document.addEventListener('astro:before-swap', () => cancelAnimationFrame(raf), { once: true });
+    }
+    initCluster();
+    document.addEventListener('astro:page-load', initCluster);
+  </script>
 </BaseLayout>

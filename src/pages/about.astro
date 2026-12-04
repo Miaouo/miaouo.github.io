@@ -1,47 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
-import { AboutNotesGrid, AboutToolboxGrid } from '../components/interactive/AboutSpotlightSection';
+import { ToolboxWaveDock } from '../components/interactive/ToolboxWaveDock';
 import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
-
-const personalNotes = [
-  {
-    emoji: '📚',
-    labelEn: 'Novels & Reading',
-    labelZh: '平时喜欢看小说、读书',
-    detailEn:
-      'Outside of design and classes, I spend a lot of quiet evenings getting lost in fiction, novels, and all kinds of books.',
-    detailZh:
-      '不画图不敲代码的时候，很喜欢挑一本好看的小说或闲书窝着慢慢看，算是最放松的事。',
-  },
-  {
-    emoji: '📷',
-    labelEn: 'Photography',
-    labelZh: '喜欢随手拍照记录',
-    detailEn:
-      'I enjoy taking photos wherever I travel or wander—chasing good light, city corners, or mornings like golden sunrise over snow peaks.',
-    detailZh:
-      '平时也喜欢带相机或用手机拍拍照，不管是旅行途中赶上的日照金山，还是平时路过觉得好看的街头光线都想留下来。',
-  },
-  {
-    emoji: '☕',
-    labelEn: 'Hunting Brunch',
-    labelZh: '寻找好吃的 Brunch',
-    detailEn:
-      'Spend weekends tracking down solid coffee and sunny brunch spots—always open for new recommendations.',
-    detailZh:
-      '周末经常四处踩点好吃的 Brunch 和咖啡馆，如果你也有私藏好店欢迎推荐给我！',
-  },
-  {
-    emoji: '🧩',
-    labelEn: 'Tinkering Across Languages',
-    labelZh: '好奇心折腾与中英双语视角',
-    detailEn:
-      'I enjoy building prototypes myself across Figma, D3.js, and Unity, and switching naturally between English and Mandarin.',
-    detailZh:
-      '遇到感兴趣的交互效果或小功能就忍不住自己动手搭着玩，中英文切换着用也让我平时做设计时更留意表达的分寸感。',
-  },
-];
+import { AboutDeskStage, InteractiveToolkitLedger } from '../components/interactive/AboutDeskStage';
 
 const highlights: TimelineEntry[] = [
   {
@@ -51,10 +13,8 @@ const highlights: TimelineEntry[] = [
     titleZh: '悉尼大学 ADP 年度毕业展（"New Ground"）参展 · MuMate',
     subtitleEn: 'Carriageworks · Sydney',
     subtitleZh: 'Carriageworks 展馆 · 悉尼',
-    detailEn:
-      'Presented MuMate at Carriageworks—our financial companion supporting single mothers during solo-parenting transition.',
-    detailZh:
-      '与团队在 Carriageworks 展出 MuMate：面向单亲妈妈转型期的轻量化财务梳理与陪伴应用。',
+    detailEn: 'Exhibited MuMate, our financial companion supporting single mothers during solo-parenting transition.',
+    detailZh: '于 Carriageworks 展出面向单亲妈妈转型期的财务陪伴应用 MuMate。',
     href: '/projects/mumate',
   },
   {
@@ -64,136 +24,131 @@ const highlights: TimelineEntry[] = [
     titleZh: '悉尼大学（The University of Sydney）· 交互设计学士',
     subtitleEn: 'School of Architecture, Design and Planning',
     subtitleZh: '建筑、设计与规划学院（ADP）',
-    detailEn:
-      'Studied interaction systems, usability testing, participatory co-design workshops, D3.js data visualization, and Unity VR.',
-    detailZh:
-      '系统学习交互架构、出声思考评估、参与式共创工作坊、D3.js 数据可视化与 Unity VR 实训开发。',
+    detailEn: 'Interaction systems, Think-Aloud usability testing, participatory co-design, D3.js visualization, and Unity VR.',
+    detailZh: '系统学习交互架构、出声思考评估、参与式共创、D3.js 数据可视化与 Unity VR 开发。',
   },
 ];
 
-const toolboxGroups = [
+const toolkitGroups = [
   {
-    titleEn: 'Design & Systems',
-    titleZh: '界面与设计系统',
-    items: ['Figma (Variables & Auto Layout)', 'Design Tokens', 'WCAG AAA Contrast', 'Multi-Device Flows'],
-  },
-  {
+    num: '01',
     titleEn: 'Research & Evaluation',
-    titleZh: '用研与可用性测试',
-    items: ['Think-Aloud Testing', 'Heuristic Evaluation', 'Participatory Workshops', 'SUS & Task Benchmarks', 'Ethics Assessment'],
+    titleZh: '用户研究与可用性评估',
+    items: [
+      'Usability & Learnability Testing',
+      'Think-Aloud Protocol',
+      'SUS',
+      'A/B Testing',
+      'Heuristic Evaluation',
+      'Multi-Source Triangulation',
+      'Co-Design Workshops',
+      'Reflexive Thematic Analysis',
+      'Decision Matrix',
+    ],
   },
   {
-    titleEn: 'Code & Prototyping',
-    titleZh: '前端与空间交互开发',
-    items: ['HTML / CSS / JS', 'Astro & Tailwind CSS', 'D3.js & Chart.js', 'Unity & SteamVR', 'Bilingual UX (EN / 中文)'],
+    num: '02',
+    titleEn: 'Interaction, Visual & Media',
+    titleZh: '交互界面与视觉影像',
+    items: [
+      'Figma',
+      'Adobe Photoshop',
+      'Adobe Illustrator',
+      'Canva',
+      'Adobe Premiere Pro',
+      'CapCut (剪映)',
+      'Information Architecture',
+      'Progressive Disclosure',
+      'Data Visualization Storytelling',
+      'Knowledge Mapping',
+      'Video Editing',
+    ],
+  },
+  {
+    num: '03',
+    titleEn: 'Front-End, VR & AI Tools',
+    titleZh: '前端开发、VR 与 AI 工具',
+    items: [
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'p5.js',
+      'Astro',
+      'D3.js',
+      'Chart.js',
+      'Unity / SteamVR (Basic)',
+      'VS Code',
+      'Replit',
+      'AI-Assisted Development (Cursor, Claude, ChatGPT)',
+    ],
+  },
+  {
+    num: '04',
+    titleEn: '3D & Physical Fabrication',
+    titleZh: '三维建模与实体造物',
+    items: ['Blender', 'Fusion 360', 'Rhino 3D', 'DMaF Timber & Metal Lab', '3D Printing & Vacuum Molding', 'Laser Cutting'],
+  },
+  {
+    num: '05',
+    titleEn: 'Languages',
+    titleZh: '语言能力',
+    items: [
+      'Chinese (Native)',
+      'English (Fluent, English-taught degree)',
+      'Japanese (Beginner, 97/100 HD)',
+    ],
   },
 ];
 ---
 
 <BaseLayout
-  title="About Me — Mengjiao (Mia) Wang"
-  description="About Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate based in Sydney."
+  title="About — Mengjiao (Mia) Wang"
+  description="About Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate."
   activeNav="about"
 >
-  <section class="mx-auto max-w-5xl overflow-x-clip px-5 pt-14 pb-16 sm:px-8">
-    <!-- Top Verbatim Intro + Interactive Polaroid Deck -->
-    <div class="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
-      <div class="min-w-0">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#0284C7]">
-          <Bi en="About Me" zh="关于我" />
-        </p>
-        <h1 class="mt-3 font-display text-4xl leading-tight font-bold text-[#0F172A] sm:text-5xl">
-          <Bi en="Hi, I'm Mia " zh="嗨，我是 " /><span class="font-art text-[1.12em] text-[#1D4ED8]"><Bi en="(Mengjiao Wang)." zh="Mia。" /></span>
-        </h1>
+  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-14 pb-20 sm:px-8 sm:pt-20">
+    <!-- Swiss Editorial Manifesto + Physics-Draggable Desk Stickers -->
+    <AboutDeskStage client:load />
 
-        <div class="mt-7 space-y-5 text-base leading-relaxed text-[#334155] sm:text-lg">
-          <p>
-            <Bi
-              en="I’m Mia, a recent Interaction Design graduate from the University of Sydney."
-              zh="我是刚从悉尼大学交互设计专业毕业的 Mia。"
-            />
-          </p>
-          <p>
-            <Bi
-              en="Most of my design ideas come from pure curiosity and tinkering. Instead of building interfaces that keep people endlessly scrolling, I prefer making software that simply feels comfortable to use."
-              zh="我挺多设计灵感其实都来自好奇心折腾。相比做出“让人滑到停不下来”的界面，我更喜欢做那些让人觉得舒服的软件。"
-            />
-          </p>
-          <p>
-            <Bi
-              en="When I’m not sketching or coding, you’ll probably find me hunting for good brunch. Nice to meet you!"
-              zh="平时不画图不写代码的时候，我喜欢到处找好吃的 Brunch，很高兴认识你！"
-            />
-          </p>
-        </div>
-      </div>
-
-      <div class="min-w-0">
-        <figure class="mx-auto w-full max-w-[340px] overflow-hidden rounded-3xl border border-[#DCE5F0] bg-white p-3 shadow-sm">
-          <div class="aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#EDF3F9]">
-            <img
-              src="/images/mia-cafe.webp"
-              alt="Mia enjoying weekend brunch"
-              class="h-full w-full object-cover object-center"
-            />
-          </div>
-          <figcaption class="mt-2.5 flex items-center justify-between px-1 font-mono text-[11px] text-[#64748B]">
-            <span><Bi en="Weekend Brunch ☕" zh="周末 Brunch ☕" /></span>
-            <span class="text-[#94A3B8]">01</span>
-          </figcaption>
-        </figure>
-      </div>
+    <!-- Education & Exhibition -->
+    <div data-reveal="mask-up" class="mt-14 border-t border-[#E4E0D8] pt-10">
+      <p class="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-[#6E6C65]">
+        <Bi en="Education & Exhibition" zh="学历与参展经历" />
+      </p>
+      <ChronologicalTimeline client:visible items={highlights} />
     </div>
 
-    <!-- Personal Hobbies & Life Outside Screens -->
-    <div class="mt-16 border-t border-[#DCE5F0] pt-12">
-      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Outside Design" zh="设计之外的日常" />
-      </h2>
-      <AboutNotesGrid client:visible notes={personalNotes} />
+    <!-- Borderless PwNeKZy Wave Magnification Toolbox -->
+    <div data-reveal="mask-up" class="mt-16 border-t border-[#E4E0D8] pt-12">
+      <ToolboxWaveDock client:visible />
     </div>
 
-    <!-- Highlights (Chronological) -->
-    <div class="mt-14">
-      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Education & Exhibition Milestones" zh="学习与参展经历" />
-      </h2>
-      <div class="mt-6">
-        <ChronologicalTimeline client:visible items={highlights} />
-      </div>
-    </div>
+    <!-- Project-Linked Swiss Complete Toolkit Ledger -->
+    <InteractiveToolkitLedger client:visible groups={toolkitGroups} />
 
-    <!-- Categorized Toolbox -->
-    <div class="mt-12">
-      <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-        <Bi en="Toolbox & Skills" zh="常用工具与技能" />
-      </h2>
-      <AboutToolboxGrid client:visible groups={toolboxGroups} />
-    </div>
-
-    <!-- Resume & Contact CTA -->
-    <div class="mt-12 flex flex-col gap-5 rounded-2xl border border-[#BFD4F2] bg-[#EDF3F9] p-6 sm:flex-row sm:items-center sm:justify-between">
+    <!-- CV & Contact -->
+    <div class="mt-12 flex flex-col gap-5 rounded-3xl border border-[#E4E0D8] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
       <div>
-        <p class="font-display text-2xl font-semibold text-[#0F172A]">
-          <Bi en="Resume & Contact" zh="简历与联系" />
+        <p class="font-display text-2xl font-bold text-[#141413]">
+          <Bi en="CV & Contact" zh="简历与联系" />
         </p>
-        <p class="mt-1 text-sm text-[#334155]">
+        <p class="mt-1 text-sm text-[#3E3D39]">
           <Bi
-            en="View my bilingual web CV (ready for PDF print) or say hi by email."
-            zh="点击查看中英双语简历（可直接打印或另存为 PDF），或者写邮件聊聊。"
+            en="View or print my bilingual CV, or reach out by email."
+            zh="查看或打印中英双语简历，或直接发送邮件。"
           />
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <a
           href="/cv"
-          class="rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF]"
+          class="rounded-full bg-[#141413] px-5 py-2.5 text-sm font-semibold text-[#F7F6F2] transition-transform hover:-translate-y-0.5"
         >
-          <Bi en="View / Print CV →" zh="查看 / 打印双语简历 →" />
+          <Bi en="View / Print CV →" zh="查看 / 打印简历 →" />
         </a>
         <a
           href="mailto:qw1ko.mua@gmail.com"
-          class="rounded-full border border-[#DCE5F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+          class="rounded-full border border-[#E4E0D8] bg-[#F7F6F2] px-4 py-2.5 text-sm font-semibold text-[#141413] hover:border-[#141413]"
         >
           qw1ko.mua@gmail.com
         </a>
@@ -201,7 +156,7 @@ const toolboxGroups = [
           href="https://github.com/Miaouo"
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-full border border-[#DCE5F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#334155] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+          class="rounded-full border border-[#E4E0D8] bg-[#F7F6F2] px-4 py-2.5 text-sm font-semibold text-[#141413] hover:border-[#141413]"
         >
           GitHub ↗
         </a>

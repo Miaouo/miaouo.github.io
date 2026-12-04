@@ -115,27 +115,6 @@ export const CV_DATA = {
     },
     {
       title: {
-        en: 'PARKIO — Multi-Device Smart Parking Ecosystem (Mobile, iPad & CarPlay)',
-        zh: 'PARKIO — 跨端智能停车体验系统（Mobile / iPad / CarPlay）',
-      },
-      role: {
-        en: 'Team of 3 · iPad Interaction & Motion Lead',
-        zh: '3 人团队 · iPad 横屏交互与动画演示负责人',
-      },
-      period: 'Aug – Nov 2023',
-      bullets: [
-        {
-          en: 'Owned responsive 1194×834 Landscape iPad booking architecture, liquid countdown timers, and dynamic navigation transitions aligned with NSW L/P driver laws.',
-          zh: '主导符合新州交规约束的 1194×834 横屏 iPad 选位架构、液位环形倒计时动效及多端状态同步。',
-        },
-        {
-          en: 'Iterated V1 through V3 across 6 expert heuristic evaluations, 7 SUS surveys (70.25%), and first-click think-aloud testing.',
-          zh: '历经 6 位专家启发式评审、7 人 SUS 测试（70.25%）及首点击实验，完成三轮系统可用性迭代。',
-        },
-      ],
-    },
-    {
-      title: {
         en: 'FitRealm — Privacy-Aware AR Virtual Try-On App',
         zh: 'FitRealm — 兼顾隐私授权的 AR 虚拟试衣应用',
       },
@@ -157,7 +136,66 @@ export const CV_DATA = {
     },
     {
       title: {
-        en: 'Campus Fire VR — Dual-Module Educational Emergency Rescue Sim',
+        en: 'Emotional First Aid Kit — Bus Station Stress-Relief Installation',
+        zh: 'Emotional First Aid Kit — 悉尼公交站候车减压交互装置',
+      },
+      role: {
+        en: 'Team of 3 · UX Researcher, Physical Prototyper & Named Heuristic Evaluator',
+        zh: '3 人团队 · 用户研究员、实体原型制作与启发式评估员',
+      },
+      period: 'Mar – Jun 2024',
+      bullets: [
+        {
+          en: 'Conducted n=43 commuter survey, 9 interviews, and 3 diary studies, establishing waiting anxiety (90.7%) and smartphone fatigue (95.3%) as core friction.',
+          zh: '完成 43 份候车问卷、9 位通勤访谈与 3 组日记研究，锁定候车焦虑（90.7%）与无意识刷手机（95.3%）痛点。',
+        },
+        {
+          en: 'Built and tested a full-scale cardboard prototype in Week 10 studio testing (n=6, SUS 81.25 GOOD) and refined the Rhino 3D shelter into high-contrast amber #FFB400 and charcoal #22211F.',
+          zh: '在第 10 周完成等比纸板实物现场测试（n=6，SUS 81.25 分），并将 Rhino 3D 模型优化为高对比度琥珀黄与炭黑导视方案。',
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'PARKIO — Multi-Device Smart Parking Ecosystem (Mobile, iPad & CarPlay)',
+        zh: 'PARKIO — 跨端智能停车体验系统（Mobile / iPad / CarPlay）',
+      },
+      role: {
+        en: 'Team of 3 · iPad Interaction & Motion Lead',
+        zh: '3 人团队 · iPad 横屏交互与动画演示负责人',
+      },
+      period: 'Aug – Nov 2023',
+      bullets: [
+        {
+          en: 'Owned responsive 1194×834 Landscape iPad booking architecture, liquid countdown timers, and dynamic navigation transitions aligned with NSW L/P driver laws.',
+          zh: '主导符合新州交规约束的 1194×834 横屏 iPad 选位架构、液位环形倒计时动效及多端状态同步。',
+        },
+        {
+          en: 'Iterated V1 through V3 across 6 expert heuristic evaluations, 7 SUS surveys (70.25%), and first-click think-aloud testing.',
+          zh: '历经 6 位专家启发式评审、7 人 SUS 测试（70.25%）及首点击实验，完成三轮系统可用性迭代。',
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'Balenciaga Cacao — 3D Packaging & Mortise-and-Tenon Fabrication',
+        zh: 'Balenciaga Cacao — 3D 概念包装渲染与无胶榫卯实体制作',
+      },
+      role: {
+        en: 'Solo Designer & Fabricator (Fusion 360, Blender, Laser Cutting)',
+        zh: '独立设计与制作（Fusion 360 / Blender / 激光切割）',
+      },
+      period: 'Mar – Jun 2024',
+      bullets: [
+        {
+          en: 'Engineered a glue-free mortise-and-tenon geometric box in Fusion 360, laser-cut in plywood, and vacuum-molded real cast chocolate from a 3D-printed master.',
+          zh: '在 Fusion 360 中设计无胶榫卯菱形结构并激光切割组装，结合 3D 打印与吸塑翻模制作出可食用巧克力实物。',
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'EmberEscape VR — Dual-Mode Educational Emergency Rescue Sim',
         zh: '校园火场自救指南 — 双模式教育向 VR 逃生实训',
       },
       role: {
