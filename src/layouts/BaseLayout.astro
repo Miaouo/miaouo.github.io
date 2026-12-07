@@ -3,6 +3,8 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Bi from '../components/Bi.astro';
 import { PageTransitionEngine } from '../components/interactive/PageTransitionEngine';
+import { GlobalMotionRig } from '../components/interactive/GlobalMotionRig';
+import { GlobalPixelBuddy } from '../components/interactive/GlobalPixelBuddy';
 
 interface Props {
   title?: string;
@@ -46,64 +48,71 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141413]">
     <PageTransitionEngine client:load transition:persist="mia-transition-engine-v12" />
+    <GlobalMotionRig client:load transition:persist="mia-motion-rig-v1" />
+    <GlobalPixelBuddy client:load transition:persist="mia-pixel-buddy-v1" />
 
     <div
       id="scroll-progress"
       aria-hidden="true"
-      class="no-print fixed top-0 left-0 z-50 h-[2px] w-full origin-left scale-x-0 bg-[#141413] transition-transform duration-75"
+      class="no-print fixed top-0 left-0 z-50 h-[2px] w-full origin-left scale-x-0 bg-[#0038FF] transition-transform duration-75"
     ></div>
 
     {!hideChrome && (
-      <header class="no-print sticky top-0 z-40 border-b border-[#E4E0D8]/90 bg-[#F7F6F2]/90 backdrop-blur-md">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <a href="/" class="group flex items-baseline gap-2.5">
-            <span class="font-display text-lg font-semibold tracking-tight text-[#141413] transition-opacity group-hover:opacity-70 sm:text-xl">
-              <Bi en="Mengjiao Wang" zh="王梦娇" />
+      <header
+        data-sb-header
+        class="sb-bar no-print fixed top-0 right-0 left-0 z-40 pointer-events-none px-4 py-3 sm:px-8"
+      >
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <a
+            href="/"
+            class="sb-bar__pill pointer-events-auto group flex items-baseline gap-2 px-4 py-2"
+          >
+            <span class="font-display text-base font-extrabold tracking-tight text-[#141413] sm:text-lg">
+              <Bi en="Mia" zh="王梦娇" /><span class="font-light transition-all duration-300 group-hover:font-bold"><Bi en=" Wang" zh=" · Mia" /></span>
             </span>
-            <span class="hidden font-mono text-[11px] uppercase tracking-wider text-[#6E6C65] sm:inline">
-              / Mia · Interaction Design
+            <span class="hidden font-mono text-[10px] uppercase tracking-wider text-[#6E6C65] lg:inline">
+              / Interaction Design
             </span>
           </a>
 
-          <div class="hidden items-center gap-7 md:flex">
-            <nav class="flex items-center gap-7 text-sm font-medium" aria-label="Main navigation">
+          <div class="hidden items-center gap-3 md:flex">
+            <nav
+              data-sb-nav
+              class="sb-bar__pill sb-bar__nav pointer-events-auto flex items-center p-1 font-mono text-xs font-medium text-[#3E3D39]"
+              aria-label="Main navigation"
+            >
+              <i data-sb-blob class="sb-bar__blob" aria-hidden="true"></i>
               <a
                 href="/"
-                class:list={[
-                  'transition-colors hover:text-[#141413]',
-                  activeNav === 'home' ? 'text-[#141413] font-semibold underline decoration-1 underline-offset-8' : 'text-[#6E6C65]',
-                ]}
+                aria-current={activeNav === 'home' ? 'page' : undefined}
+                class="rounded-full px-3.5 py-1.5"
               >
                 <Bi en="Index" zh="首页" />
               </a>
               <a
                 href="/projects"
-                class:list={[
-                  'transition-colors hover:text-[#141413]',
-                  activeNav === 'projects' ? 'text-[#141413] font-semibold underline decoration-1 underline-offset-8' : 'text-[#6E6C65]',
-                ]}
+                aria-current={activeNav === 'projects' ? 'page' : undefined}
+                class="rounded-full px-3.5 py-1.5"
               >
                 <Bi en="Projects" zh="项目" />
               </a>
               <a
                 href="/about"
-                class:list={[
-                  'transition-colors hover:text-[#141413]',
-                  activeNav === 'about' ? 'text-[#141413] font-semibold underline decoration-1 underline-offset-8' : 'text-[#6E6C65]',
-                ]}
+                aria-current={activeNav === 'about' ? 'page' : undefined}
+                class="rounded-full px-3.5 py-1.5"
               >
                 <Bi en="About" zh="关于" />
               </a>
             </nav>
 
             <div
-              class="inline-flex items-center rounded-full border border-[#E4E0D8] bg-white p-0.5 font-mono text-[11px] font-semibold"
+              class="sb-bar__pill pointer-events-auto inline-flex items-center p-1 font-mono text-[11px] font-semibold"
               role="group"
               aria-label="Language switcher"
             >
@@ -124,9 +133,9 @@ const {
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 md:hidden">
+          <div class="pointer-events-auto flex items-center gap-2 md:hidden">
             <div
-              class="inline-flex items-center rounded-full border border-[#E4E0D8] bg-white p-0.5 font-mono text-[11px] font-semibold"
+              class="sb-bar__pill inline-flex items-center p-0.5 font-mono text-[11px] font-semibold"
               role="group"
               aria-label="Mobile language switcher"
             >
@@ -142,7 +151,7 @@ const {
               id="mobile-menu-btn"
               type="button"
               aria-label="Toggle Menu"
-              class="inline-flex items-center justify-center rounded-lg border border-[#E4E0D8] bg-white p-2 text-[#141413]"
+              class="sb-bar__pill inline-flex h-10 w-10 items-center justify-center text-[#141413]"
             >
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -151,7 +160,7 @@ const {
           </div>
         </div>
 
-        <div id="mobile-menu" class="hidden border-t border-[#E4E0D8] bg-white px-5 py-4 md:hidden">
+        <div id="mobile-menu" class="pointer-events-auto mx-auto mt-2 hidden max-w-6xl rounded-2xl border border-[#E4E0D8] bg-white/95 px-5 py-4 shadow-lg backdrop-blur-md md:hidden">
           <div class="flex flex-col gap-3 text-sm font-medium text-[#3E3D39]">
             <a href="/" class="py-1 hover:text-[#141413]"><Bi en="Index" zh="首页" /></a>
             <a href="/projects" class="py-1 hover:text-[#141413]"><Bi en="Projects" zh="项目" /></a>
@@ -161,31 +170,51 @@ const {
       </header>
     )}
 
-    <main class="flex-1 overflow-x-clip">
+    <main id="top" class="flex-1 overflow-x-clip">
       <slot />
     </main>
 
     {!hideChrome && (
-      <footer class="no-print border-t border-[#E4E0D8] bg-[#EFECE6]/55">
-        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div class="flex flex-wrap items-baseline gap-2.5">
-            <p class="font-display text-lg font-semibold text-[#141413]">
-              <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 (Mia)" />
-            </p>
-            <span class="text-sm text-[#6E6C65]">
-              <Bi en="· Sydney · B.Des Interaction Design (USyd)" zh="· 悉尼 · 悉尼大学交互设计学士" />
-            </span>
+      <footer class="no-print border-t border-[#E4E0D8] bg-[#F7F6F2] text-[#141413]">
+        <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+          <div class="flex flex-col justify-between gap-6 border-b border-[#E4E0D8] pb-10 sm:flex-row sm:items-end">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6C65]">
+                // <Bi en="Say Hello" zh="欢迎联系" />
+              </p>
+              <a
+                href="mailto:qw1ko.mua@gmail.com"
+                class="mt-2 block font-display text-3xl font-bold tracking-tight text-[#141413] transition-colors hover:text-[#0038FF] sm:text-5xl"
+              >
+                qw1ko.mua@gmail.com
+              </a>
+            </div>
+            <a
+              href="#top"
+              class="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#141413]/20 bg-white px-4 py-2 font-mono text-xs font-medium text-[#141413] transition-colors hover:border-[#0038FF] hover:text-[#0038FF]"
+            >
+              <Bi en="Back to top ↑" zh="回到顶部 ↑" />
+            </a>
           </div>
-          <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[#3E3D39]">
-            <a href="mailto:qw1ko.mua@gmail.com" class="hover:text-[#141413]">qw1ko.mua@gmail.com</a>
-            <span class="text-[#C8C3B8]">·</span>
-            <a href="https://github.com/Miaouo" target="_blank" rel="noopener noreferrer" class="hover:text-[#141413]">
-              GitHub ↗
-            </a>
-            <span class="text-[#C8C3B8]">·</span>
-            <a href="/cv" class="hover:text-[#141413]">
-              <Bi en="CV" zh="简历" />
-            </a>
+
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:pr-28">
+            <div class="flex flex-wrap items-baseline gap-2.5">
+              <p class="font-display text-lg font-bold text-[#141413]">
+                <Bi en="Mengjiao (Mia) Wang" zh="王梦娇 (Mia)" />
+              </p>
+              <span class="text-sm text-[#6E6C65]">
+                <Bi en="· Sydney · B.Des Interaction Design (USyd)" zh="· 悉尼 · 悉尼大学交互设计学士" />
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 font-mono text-xs font-medium text-[#3E3D39]">
+              <a href="/" class="hover:text-[#0038FF]"><Bi en="Index" zh="首页" /></a>
+              <a href="/projects" class="hover:text-[#0038FF]"><Bi en="Projects" zh="项目" /></a>
+              <a href="/about" class="hover:text-[#0038FF]"><Bi en="About" zh="关于" /></a>
+              <a href="/cv" class="hover:text-[#0038FF]"><Bi en="CV" zh="简历" /></a>
+              <a href="https://github.com/Miaouo" target="_blank" rel="noopener noreferrer" class="hover:text-[#0038FF]">
+                GitHub ↗
+              </a>
+            </div>
           </div>
         </div>
       </footer>

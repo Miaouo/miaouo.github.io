@@ -6,7 +6,7 @@ export interface BiText {
 export const CV_DATA = {
   name: {
     en: 'Mengjiao (Mia) Wang',
-    zh: '王梦娇（Mia Wang）',
+    zh: '王梦娇 · Mengjiao (Mia) Wang',
   },
   tagline: {
     en: 'Interaction Designer · Product UX, Data Visualisation & Participatory Research',

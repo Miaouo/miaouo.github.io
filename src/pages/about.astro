@@ -4,6 +4,11 @@ import Bi from '../components/Bi.astro';
 import { ToolboxWaveDock } from '../components/interactive/ToolboxWaveDock';
 import { ChronologicalTimeline, type TimelineEntry } from '../components/interactive/ChronologicalTimeline';
 import { AboutDeskStage, InteractiveToolkitLedger } from '../components/interactive/AboutDeskStage';
+import {
+  AboutManifestoReveal,
+  AboutValuesDeck,
+  SpringPhysicalToolbox,
+} from '../components/interactive/AboutSbMotionSections';
 
 const highlights: TimelineEntry[] = [
   {
@@ -106,24 +111,33 @@ const toolkitGroups = [
   description="About Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate."
   activeNav="about"
 >
-  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-14 pb-20 sm:px-8 sm:pt-20">
-    <!-- Swiss Editorial Manifesto + Physics-Draggable Desk Stickers -->
+  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-24 pb-20 sm:px-8 sm:pt-28">
+    <!-- Preserved: Swiss Editorial Manifesto + Physics-Draggable Desk Stickers -->
     <AboutDeskStage client:load />
 
-    <!-- Education & Exhibition -->
-    <div data-reveal="mask-up" class="mt-14 border-t border-[#E4E0D8] pt-10">
+    <!-- New (sbwebdesign): Word-by-Word Scroll Illumination Manifesto -->
+    <AboutManifestoReveal client:visible />
+
+    <!-- New (sbwebdesign): Draggable & Flingable 5-Card Principle Deck + SVG Ribbon -->
+    <AboutValuesDeck client:visible />
+
+    <!-- Preserved: Education & Exhibition -->
+    <div data-reveal="mask-up" class="mt-16 border-t border-[#E4E0D8] pt-12">
       <p class="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-[#6E6C65]">
         <Bi en="Education & Exhibition" zh="学历与参展经历" />
       </p>
       <ChronologicalTimeline client:visible items={highlights} />
     </div>
 
-    <!-- Borderless PwNeKZy Wave Magnification Toolbox -->
+    <!-- Preserved Untouched: Wave Magnification Toolbox Dock -->
     <div data-reveal="mask-up" class="mt-16 border-t border-[#E4E0D8] pt-12">
       <ToolboxWaveDock client:visible />
     </div>
 
-    <!-- Project-Linked Swiss Complete Toolkit Ledger -->
+    <!-- New (sbwebdesign "Womit wir bauen"): Spring-Repulsion Physical Toolbox Playground -->
+    <SpringPhysicalToolbox client:visible />
+
+    <!-- Preserved Untouched: Complete 5-Category Tools, Methods & Languages Ledger -->
     <InteractiveToolkitLedger client:visible groups={toolkitGroups} />
 
     <!-- CV & Contact -->

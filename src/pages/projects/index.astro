@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Bi from '../../components/Bi.astro';
 import { PROJECTS } from '../../data/projects';
 import { ProjectsKsenList } from '../../components/interactive/ProjectsKsenList';
-import { MiaOvalBadgeSvg, WalkingSparkMascotSvg } from '../../components/interactive/ExtrafazantStickers';
 ---
 
 <BaseLayout
@@ -11,84 +10,28 @@ import { MiaOvalBadgeSvg, WalkingSparkMascotSvg } from '../../components/interac
   description="All 8 interaction design, data visualization, physical prototyping, and Unity VR projects by Mengjiao (Mia) Wang."
   activeNav="projects"
 >
-  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-12 pb-20 sm:px-8 sm:pt-16">
-    <header class="mb-10 flex flex-col justify-between gap-6 border-b border-[#E4E0D8] pb-8 md:flex-row md:items-end">
+  <section class="mx-auto max-w-6xl overflow-x-clip px-5 pt-24 pb-20 sm:px-8 sm:pt-28">
+    <header class="mb-8 flex flex-col justify-between gap-5 border-b border-[#E4E0D8] pb-8 md:flex-row md:items-end">
       <div>
         <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0038FF]">
-          <Bi en="08 SELECTED CASES · 2023–2025" zh="全部 08 个设计项目 · 2023–2025" />
+          // <Bi en="08 SELECTED CASES · 2023–2025" zh="全部 08 个设计项目 · 2023–2025" />
         </p>
-        <h1 class="mt-2 font-art text-6xl italic leading-[0.95] tracking-tight text-[#141413] sm:text-8xl">
-          <Bi en="Projects" zh="项目档案" />
+        <h1 class="mt-2 font-display text-5xl leading-[0.92] font-extrabold tracking-[-0.045em] text-[#141413] sm:text-7xl">
+          <Bi en="Selected Works." zh="项目档案。" />
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#3E3D39] sm:text-base">
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#3E3D39] sm:text-base">
           <Bi
-            en="UX systems, live environmental telemetry, 3D fabrication, and Unity VR — switch between Interactive Split, Editorial Spread, and Format Wall."
-            zh="涵盖 UX 产品系统、实时数据看板、3D 实体造物与 Unity VR，支持分栏预览、双图画报与画幅墙三种浏览视图。"
+            en="UX systems, live environmental telemetry, 3D fabrication, and Unity VR — scroll through the exhibition or jump directly by index."
+            zh="涵盖 UX 产品系统、实时数据看板、3D 实体造物与 Unity VR，顺滑浏览展览长廊或按编号直达案例。"
           />
         </p>
       </div>
 
-      <!-- Light Extrafazant Illustrated Sticker Cluster + Color Code Matrix -->
-      <div class="relative hidden shrink-0 items-center gap-3 md:flex">
-        <div class="relative flex items-center gap-2 rounded-2xl border-2 border-[#0038FF] bg-white p-2 shadow-[4px_4px_0px_#0038FF]">
-          <canvas
-            id="projects-ascii-cluster"
-            width="156"
-            height="88"
-            aria-hidden="true"
-            class="rounded-xl bg-[#F7F6F2]"
-          />
-          <div class="pointer-events-none absolute -top-5 -left-6 -rotate-6">
-            <MiaOvalBadgeSvg className="h-12 w-18 drop-shadow-sm" />
-          </div>
-          <div class="pointer-events-none -mr-4 -mt-4 rotate-6">
-            <WalkingSparkMascotSvg className="h-16 w-14 drop-shadow-sm" />
-          </div>
-        </div>
-      </div>
+      <p class="font-mono text-xs text-[#6E6C65]">
+        <Bi en="Click any case for full breakdown ↗" zh="点击任意案例进入完整拆解 ↗" />
+      </p>
     </header>
 
     <ProjectsKsenList client:load projects={PROJECTS} />
   </section>
-
-  <script>
-    function initCluster() {
-      const c = document.getElementById('projects-ascii-cluster') as HTMLCanvasElement | null;
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      if (!ctx) return;
-      const glyphs = ['@', '#', '%', '*', '+', ':', '.'];
-      const cols = ['#0038FF', '#FF5A00', '#10B981', '#FF77CD', '#FFB400', '#141413'];
-      let t = 0;
-      let raf = 0;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const draw = () => {
-        ctx.fillStyle = '#F7F6F2';
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.font = '700 10px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        for (let r = 0; r < 6; r++) {
-          for (let col = 0; col < 10; col++) {
-            const wave = Math.sin(t * 2 + r * 0.6 + col * 0.45);
-            if (wave < -0.25) continue;
-            const gIdx = Math.floor(((wave + 1) * 0.5) * (glyphs.length - 1));
-            ctx.fillStyle = cols[(r + col) % cols.length];
-            ctx.globalAlpha = 0.5 + (wave + 1) * 0.25;
-            ctx.fillText(glyphs[gIdx], col * 15 + 12, r * 14 + 12);
-          }
-        }
-        ctx.globalAlpha = 1;
-        if (!reduced) {
-          t += 0.02;
-          raf = requestAnimationFrame(draw);
-        }
-      };
-      raf = requestAnimationFrame(draw);
-      document.addEventListener('astro:before-swap', () => cancelAnimationFrame(raf), { once: true });
-    }
-    initCluster();
-    document.addEventListener('astro:page-load', initCluster);
-  </script>
 </BaseLayout>

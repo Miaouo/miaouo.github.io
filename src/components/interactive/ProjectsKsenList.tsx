@@ -1,132 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { CaseStudy, FilterGroup } from '../../data/projects';
 import { useLang } from '../../lib/useLang';
-import {
-  MiaOvalBadgeSvg,
-  WalkingSparkMascotSvg,
-  WingedFastCraftSvg,
-  GreenOkMakerSvg,
-  CobaltExclaimSvg,
-  YellowStarburstSvg,
-} from './ExtrafazantStickers';
 
-type ViewMode = 'split' | 'spread' | 'format';
+gsap.registerPlugin(ScrollTrigger);
 
 interface Props {
   projects: CaseStudy[];
 }
 
-const ASCII_GLYPHS = ['@', '#', '%', '*', '+', ':', '.'];
-
-const FORMAT_SPECS: Record<string, { aspect: string; formatLabel: string }> = {
-  mumate: { aspect: 'aspect-[3/4]', formatLabel: 'MOBILE 9:19.5' },
-  'cleanzone-insight': { aspect: 'aspect-[16/10]', formatLabel: 'WEB TELEMETRY 16:10' },
-  moonphase: { aspect: 'aspect-[16/10]', formatLabel: 'CO-DESIGN ZINE 16:10' },
-  fitrealm: { aspect: 'aspect-[4/4.6]', formatLabel: 'AR LOOKBOOK 4:4.6' },
-  'bus-station': { aspect: 'aspect-[4/3]', formatLabel: 'SPATIAL CAD 4:3' },
-  parkio: { aspect: 'aspect-[16/10]', formatLabel: 'IPAD 1194×834' },
-  'campus-fire-vr': { aspect: 'aspect-[16/9]', formatLabel: 'STEAMVR 16:9' },
-  'balenciaga-cacao': { aspect: 'aspect-[3/4]', formatLabel: 'EXHIBITION POSTER 3:4' },
+// Soft light-paper ambient tint per project (zero dark slabs)
+const SOFT_BG_TINT: Record<string, string> = {
+  mumate: '#F2F8FD',
+  'cleanzone-insight': '#F3F4FC',
+  moonphase: '#F8F4FF',
+  fitrealm: '#F5F5FA',
+  'bus-station': '#FDF8EC',
+  parkio: '#EFF8F4',
+  'campus-fire-vr': '#FBF3F1',
+  'balenciaga-cacao': '#F7F4F0',
 };
-
-const CORNER_STICKERS = [
-  <MiaOvalBadgeSvg key="mw" className="w-20 h-14 drop-shadow-md" />,
-  <WalkingSparkMascotSvg key="spark" className="w-16 h-20 drop-shadow-md" />,
-  <CobaltExclaimSvg key="calm" className="w-24 h-16 drop-shadow-md" />,
-  <GreenOkMakerSvg key="ok" className="w-22 h-18 drop-shadow-md" />,
-  <YellowStarburstSvg key="star" className="w-16 h-16 drop-shadow-md" />,
-  <WingedFastCraftSvg key="wing" className="w-24 h-14 drop-shadow-md" />,
-];
-
-function KsenAsciiHoverCanvas({
-  active,
-  colors,
-}: {
-  active: boolean;
-  colors: string[];
-}) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !active) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let raf = 0;
-    let t = 0;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const draw = () => {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const cell = 14;
-      const cols = Math.ceil(w / cell);
-      const rows = Math.ceil(h / cell);
-      ctx.font = '700 10px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const wave = Math.sin(t * 2.5 + r * 0.45 + c * 0.35);
-          if (wave < 0.08) continue;
-          const col = colors[(r + c) % colors.length];
-          const cx = c * cell + cell * 0.5;
-          const cy = r * cell + cell * 0.5;
-          ctx.globalAlpha = 0.25 + wave * 0.45;
-          if ((r * 7 + c * 13) % 14 === 0) {
-            ctx.strokeStyle = col;
-            ctx.lineWidth = 1;
-            ctx.strokeRect(cx - 4, cy - 4, 8, 8);
-            ctx.beginPath();
-            ctx.moveTo(cx - 4, cy + 4);
-            ctx.lineTo(cx + 4, cy - 4);
-            ctx.stroke();
-            continue;
-          }
-          const idx = Math.floor(((wave + 1) * 0.5) * (ASCII_GLYPHS.length - 1));
-          ctx.fillStyle = col;
-          ctx.fillText(ASCII_GLYPHS[idx], cx, cy);
-        }
-      }
-      ctx.globalAlpha = 1;
-
-      if (!prefersReduced) {
-        t += 0.035;
-        raf = requestAnimationFrame(draw);
-      }
-    };
-
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, [active, colors]);
-
-  if (!active) return null;
-  return (
-    <canvas
-      ref={canvasRef}
-      width={420}
-      height={280}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
-  );
-}
 
 export function ProjectsKsenList({ projects }: Props) {
   const lang = useLang();
   const [filter, setFilter] = useState<'all' | FilterGroup>('all');
-  const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [activeSlug, setActiveSlug] = useState<string>(projects[0]?.slug || 'mumate');
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const pillRef = useRef<HTMLDivElement | null>(null);
 
   const visible = filter === 'all' ? projects : projects.filter((p) => p.filterGroup === filter);
-  const preview = visible.find((p) => p.slug === activeSlug) || visible[0] || projects[0];
-  const previewIdx = Math.max(0, projects.findIndex((p) => p.slug === preview.slug));
+  const activeBg = SOFT_BG_TINT[activeSlug] || '#F7F6F2';
 
   const filterTabs: { id: 'all' | FilterGroup; en: string; zh: string }[] = [
     { id: 'all', en: `All (${projects.length})`, zh: `全部 (${projects.length})` },
@@ -135,56 +39,167 @@ export function ProjectsKsenList({ projects }: Props) {
     { id: 'spatial', en: 'Spatial & VR', zh: '空间与 VR' },
   ];
 
-  const viewTabs: { id: ViewMode; en: string; zh: string }[] = [
-    { id: 'split', en: 'Interactive Split', zh: '分栏预览' },
-    { id: 'spread', en: 'Editorial Spread', zh: '双图画报' },
-    { id: 'format', en: 'Format Wall', zh: '画幅墙' },
-  ];
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const pill = pillRef.current;
+    if (!wrap) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const cleanups: (() => void)[] = [];
+
+    // Floating cursor pill ("View ↗") over project image frames
+    if (pill && !reduced) {
+      const qx = gsap.quickTo(pill, 'x', { duration: 0.36, ease: 'power3' });
+      const qy = gsap.quickTo(pill, 'y', { duration: 0.36, ease: 'power3' });
+      gsap.set(pill, { xPercent: -50, yPercent: -50, scale: 0 });
+      let shown = false;
+      let ptr: { x: number; y: number } | null = null;
+
+      const checkHit = () => {
+        const hit = !!ptr && !!document.elementFromPoint(ptr.x, ptr.y)?.closest('[data-gallery-media]');
+        if (hit !== shown) {
+          shown = hit;
+          gsap.to(pill, hit ? { scale: 1, duration: 0.34, ease: 'back.out(2)' } : { scale: 0, duration: 0.2 });
+        }
+      };
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') return;
+        ptr = { x: e.clientX, y: e.clientY };
+        qx(e.clientX);
+        qy(e.clientY);
+        checkHit();
+      };
+      const onLeave = () => {
+        ptr = null;
+        checkHit();
+      };
+      window.addEventListener('pointermove', onMove);
+      document.documentElement.addEventListener('pointerleave', onLeave);
+      window.addEventListener('scroll', checkHit, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener('pointermove', onMove);
+        document.documentElement.removeEventListener('pointerleave', onLeave);
+        window.removeEventListener('scroll', checkHit);
+      });
+    }
+
+    const ctx = gsap.context(() => {
+      const rows = Array.from(wrap.querySelectorAll<HTMLElement>('[data-gallery-row]'));
+      rows.forEach((row) => {
+        const slug = row.dataset.slug || '';
+        ScrollTrigger.create({
+          trigger: row,
+          start: 'top 55%',
+          end: 'bottom 45%',
+          onEnter: () => slug && setActiveSlug(slug),
+          onEnterBack: () => slug && setActiveSlug(slug),
+        });
+
+        if (reduced) return;
+        const frame = row.querySelector<HTMLElement>('[data-gallery-curtain]');
+        const img = frame?.querySelector('img');
+        if (frame) {
+          gsap.fromTo(
+            frame,
+            { clipPath: 'inset(16% 0% 16% 0% round 20px)', opacity: 0.2 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 20px)',
+              opacity: 1,
+              duration: 0.9,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: row, start: 'top 86%', once: true },
+            }
+          );
+        }
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.14 },
+            {
+              scale: 1,
+              duration: 1.15,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: row, start: 'top 86%', once: true },
+            }
+          );
+        }
+      });
+    }, wrapRef);
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
+    };
+  }, [filter]);
+
+  const jumpToCase = (slug: string) => {
+    setActiveSlug(slug);
+    const el = document.getElementById(`case-${slug}`);
+    if (!el) return;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(el, { offset: -120 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <div className="space-y-8">
-      {/* Unified Filter + View Switcher Bar (Clean Light Extrafazant Controls, ZERO Notes) */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E0D8] pb-5">
-        <div className="flex flex-wrap gap-2">
-          {filterTabs.map((t) => {
-            const active = filter === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => {
-                  setFilter(t.id);
-                  const nextList = t.id === 'all' ? projects : projects.filter((p) => p.filterGroup === t.id);
-                  if (nextList.length && !nextList.some((p) => p.slug === activeSlug)) {
-                    setActiveSlug(nextList[0].slug);
-                  }
-                }}
-                className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-all ${
-                  active
-                    ? 'border-[#0038FF] bg-[#0038FF] text-white shadow-xs'
-                    : 'border-[#E4E0D8] bg-white text-[#3E3D39] hover:border-[#0038FF] hover:text-[#0038FF]'
-                }`}
-              >
-                {lang === 'zh' ? t.zh : t.en}
-              </button>
-            );
-          })}
-        </div>
+    <div
+      ref={wrapRef}
+      style={{ backgroundColor: activeBg }}
+      className="-mx-5 rounded-3xl px-5 py-6 transition-colors duration-700 sm:-mx-8 sm:px-8 sm:py-8"
+    >
+      {/* Floating Cursor Pill ("View ↗") */}
+      <div
+        ref={pillRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-40 hidden rounded-full bg-[#0038FF] px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-white shadow-xl md:block"
+      >
+        {lang === 'zh' ? '进入案例 ↗' : 'VIEW CASE ↗'}
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#E4E0D8] bg-white p-1">
-            {viewTabs.map((v) => {
-              const isOn = viewMode === v.id;
+      {/* diegogomes-inspired Sticky Filter + Numbered Quick-Jump Bar */}
+      <div className="sticky top-[68px] z-30 -mx-2 mb-10 rounded-2xl border border-[#141413]/10 bg-white/85 px-4 py-3 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {filterTabs.map((t) => {
+              const isOn = filter === t.id;
               return (
                 <button
-                  key={v.id}
+                  key={t.id}
                   type="button"
-                  onClick={() => setViewMode(v.id)}
-                  className={`rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
-                    isOn ? 'bg-[#141413] text-white' : 'text-[#6E6C65] hover:text-[#141413]'
+                  onClick={() => {
+                    setFilter(t.id);
+                    const next = t.id === 'all' ? projects : projects.filter((p) => p.filterGroup === t.id);
+                    if (next.length) setActiveSlug(next[0].slug);
+                  }}
+                  className={`cursor-pointer rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                    isOn
+                      ? 'bg-[#0038FF] text-white'
+                      : 'border border-[#141413]/12 bg-[#F7F6F2] text-[#3E3D39] hover:border-[#0038FF] hover:text-[#0038FF]'
                   }`}
                 >
-                  {lang === 'zh' ? v.zh : v.en}
+                  {lang === 'zh' ? t.zh : t.en}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="hidden items-center gap-1 overflow-x-auto lg:flex">
+            {visible.map((p) => {
+              const isCur = activeSlug === p.slug;
+              return (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => jumpToCase(p.slug)}
+                  className={`cursor-pointer rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold whitespace-nowrap transition-colors ${
+                    isCur
+                      ? 'bg-[#141413] text-white'
+                      : 'text-[#6E6C65] hover:bg-[#EFECE6] hover:text-[#141413]'
+                  }`}
+                >
+                  {p.order} {p.shortTitle}
                 </button>
               );
             })}
@@ -192,309 +207,131 @@ export function ProjectsKsenList({ projects }: Props) {
         </div>
       </div>
 
-      {/* MODE 1: Interactive Split (Left Index + Right Light Extrafazant Color Stage) */}
-      {viewMode === 'split' && (
-        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="divide-y divide-[#E4E0D8] border-b border-[#E4E0D8]">
-            {visible.map((p) => {
-              const isActive = preview?.slug === p.slug;
-              return (
-                <div
-                  key={p.slug}
-                  onMouseEnter={() => {
-                    setActiveSlug(p.slug);
-                    setHoveredSlug(p.slug);
-                  }}
-                  onMouseLeave={() => setHoveredSlug(null)}
-                  className="group relative py-5 transition-colors"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <div className="flex min-w-0 items-baseline gap-4">
-                      <span
-                        className="font-mono text-xs font-bold transition-colors"
-                        style={{ color: isActive ? p.theme.primary : '#6E6C65' }}
-                      >
-                        {p.order}
-                      </span>
-                      <a
-                        href={`/projects/${p.slug}`}
-                        data-project-link={p.slug}
-                        data-particle-colors={p.theme.particleColors.join(',')}
-                        onFocus={() => setActiveSlug(p.slug)}
-                        className="font-display text-2xl font-bold tracking-tight text-[#141413] transition-transform group-hover:translate-x-1 sm:text-3xl"
-                      >
-                        {p.shortTitle}
-                      </a>
-                    </div>
-
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className="hidden rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold sm:inline-block"
-                        style={{
-                          backgroundColor: isActive ? p.theme.primary : '#EFECE6',
-                          color: isActive ? p.theme.primaryInk : '#52504A',
-                        }}
-                      >
-                        {p.course}
-                      </span>
-                      <a
-                        href={`/projects/${p.slug}/process`}
-                        className="rounded-full border border-[#E4E0D8] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#141413] transition-colors hover:border-[#141413] hover:bg-[#141413] hover:text-white"
-                      >
-                        {lang === 'zh' ? '迭代' : 'Process'}
-                      </a>
-                      <a
-                        href={`/projects/${p.slug}`}
-                        data-project-link={p.slug}
-                        data-particle-colors={p.theme.particleColors.join(',')}
-                        className="font-mono text-sm font-bold text-[#141413] transition-transform group-hover:translate-x-1"
-                        aria-label={`Open ${p.shortTitle}`}
-                      >
-                        →
-                      </a>
-                    </div>
-                  </div>
-
-                  <p className="mt-1.5 pl-8 text-sm leading-relaxed text-[#52504A]">
-                    {lang === 'zh' ? p.tagline.zh : p.tagline.en}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right Sticky Light Extrafazant Stage (NO black background!) */}
-          <div className="hidden lg:block lg:sticky lg:top-24">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={preview.slug}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
-                className="relative overflow-visible rounded-3xl border-2 bg-white p-6 shadow-[0_24px_60px_-28px_rgba(20,20,19,0.18)]"
-                style={{ borderColor: preview.theme.primary }}
+      {/* Alternating 2-Column Exhibition Gallery (diegogomes.nl pacing + light breathing ground) */}
+      <div className="divide-y divide-[#141413]/12">
+        {visible.map((p, idx) => {
+          const mediaLeft = idx % 2 === 1;
+          const tiltClass = mediaLeft ? 'md:rotate-[1.2deg]' : 'md:-rotate-[1.2deg]';
+          return (
+            <article
+              key={p.slug}
+              id={`case-${p.slug}`}
+              data-gallery-row
+              data-slug={p.slug}
+              className="grid items-center gap-8 py-14 first:pt-4 md:grid-cols-12 md:gap-12 md:py-20"
+            >
+              {/* Text Column */}
+              <div
+                className={`space-y-5 md:col-span-5 ${
+                  mediaLeft ? 'md:order-2' : 'md:order-1'
+                }`}
               >
-                {/* Playful Extrafazant Illustrated Sticker perched on top-right corner */}
-                <div className="pointer-events-none absolute -top-6 -right-4 z-20 rotate-6 transition-transform">
-                  {CORNER_STICKERS[previewIdx % CORNER_STICKERS.length]}
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6E6C65]">
+                  <span className="font-bold" style={{ color: p.theme.primary }}>
+                    FIG. {p.order} / 0{projects.length}
+                  </span>
+                  <span>·</span>
+                  <span>{lang === 'zh' ? p.category.zh : p.category.en}</span>
+                  <span>·</span>
+                  <span>{p.year}</span>
                 </div>
 
-                <div className="mb-4 flex items-center justify-between gap-3 pr-14">
-                  <span
-                    className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider"
-                    style={{
-                      backgroundColor: preview.theme.primary,
-                      color: preview.theme.primaryInk,
-                    }}
+                <h2 className="font-display text-3xl leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141413] sm:text-5xl">
+                  <a
+                    href={`/projects/${p.slug}`}
+                    data-project-link={p.slug}
+                    className="transition-colors hover:text-[#0038FF]"
                   >
-                    {preview.order} · {preview.year} · {preview.course}
-                  </span>
-                  <span className="font-mono text-[11px] text-[#6E6C65]">
-                    {lang === 'zh' ? preview.category.zh : preview.category.en}
-                  </span>
-                </div>
+                    {p.shortTitle}
+                  </a>
+                </h2>
 
-                <a
-                  href={`/projects/${preview.slug}`}
-                  data-project-link={preview.slug}
-                  data-particle-colors={preview.theme.particleColors.join(',')}
-                  className="group relative block overflow-hidden rounded-2xl border border-[#E4E0D8] bg-[#FAF8F4]"
-                >
-                  <img
-                    data-ksen-preview-img
-                    src={preview.cardImage}
-                    alt={preview.heroAlt}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <KsenAsciiHoverCanvas
-                    active={hoveredSlug === preview.slug}
-                    colors={preview.theme.particleColors}
-                  />
-                </a>
-
-                <div className="mt-5 flex items-baseline justify-between gap-3">
-                  <h2 className="font-display text-2xl font-bold text-[#141413]">{preview.shortTitle}</h2>
-                  <div className="flex gap-1.5">
-                    {preview.theme.particleColors.slice(0, 4).map((hex) => (
-                      <span
-                        key={hex}
-                        className="h-3 w-3 rounded-full border border-black/15"
-                        style={{ backgroundColor: hex }}
-                        title={hex}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <p className="mt-2 text-sm leading-relaxed text-[#4A4842]">
-                  {lang === 'zh' ? preview.tagline.zh : preview.tagline.en}
+                <p className="text-sm leading-relaxed text-[#3E3D39] sm:text-base">
+                  {lang === 'zh' ? p.tagline.zh : p.tagline.en}
                 </p>
 
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#E4E0D8] pt-4">
-                  {preview.metrics.map((m) => (
-                    <div key={m.value} className="rounded-xl bg-[#F7F6F2] p-2.5">
-                      <p className="font-display text-sm font-extrabold" style={{ color: preview.theme.primary }}>
+                {/* Concise Key Metrics */}
+                <div className="grid grid-cols-3 gap-2 border-y border-[#141413]/10 py-3.5">
+                  {p.metrics.slice(0, 3).map((m) => (
+                    <div key={m.value}>
+                      <p className="font-display text-base font-extrabold sm:text-lg" style={{ color: p.theme.primary }}>
                         {m.value}
                       </p>
-                      <p className="mt-0.5 text-[10px] leading-tight text-[#52504A]">
+                      <p className="mt-0.5 text-[10px] leading-snug text-[#52504A]">
                         {lang === 'zh' ? m.label.zh : m.label.en}
                       </p>
                     </div>
                   ))}
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      )}
 
-      {/* MODE 2: Light Extrafazant Editorial Spread */}
-      {viewMode === 'spread' && (
-        <div className="space-y-8">
-          {visible.map((p, idx) => (
-            <div
-              key={p.slug}
-              onMouseEnter={() => setHoveredSlug(p.slug)}
-              onMouseLeave={() => setHoveredSlug(null)}
-              className="group relative overflow-visible rounded-3xl border-2 bg-white p-5 shadow-xs transition-shadow hover:shadow-xl sm:p-7"
-              style={{ borderColor: p.theme.primary }}
-            >
-              {idx % 2 === 0 && (
-                <div className="pointer-events-none absolute -top-5 -right-3 z-10 hidden sm:block">
-                  {CORNER_STICKERS[idx % CORNER_STICKERS.length]}
+                {/* Tools Chips */}
+                <div className="flex flex-wrap gap-1.5">
+                  {p.tools.slice(0, 4).map((tool) => (
+                    <span
+                      key={tool}
+                      className="rounded-full border border-[#141413]/12 bg-white/80 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#3E3D39]"
+                    >
+                      {tool}
+                    </span>
+                  ))}
                 </div>
-              )}
 
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E0D8] pb-4">
-                <div className="flex flex-wrap items-baseline gap-3">
-                  <span
-                    className="rounded-full px-3 py-0.5 font-mono text-xs font-bold"
-                    style={{ backgroundColor: p.theme.primary, color: p.theme.primaryInk }}
-                  >
-                    {p.order} · {p.course}
-                  </span>
+                {/* Actions */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href={`/projects/${p.slug}`}
                     data-project-link={p.slug}
-                    data-particle-colors={p.theme.particleColors.join(',')}
-                    className="font-display text-2xl font-bold tracking-tight text-[#141413] hover:underline sm:text-3xl"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#141413] px-5 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#0038FF]"
                   >
-                    {p.shortTitle}
+                    <span>{lang === 'zh' ? '进入案例' : 'VIEW CASE'}</span>
+                    <span aria-hidden="true">→</span>
                   </a>
-                  <span className="font-mono text-xs text-[#6E6C65]">
-                    {lang === 'zh' ? p.category.zh : p.category.en}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2.5">
                   <a
                     href={`/projects/${p.slug}/process`}
-                    className="rounded-full border border-[#E4E0D8] bg-[#F7F6F2] px-3.5 py-1.5 font-mono text-xs font-medium text-[#141413] transition-colors hover:bg-[#141413] hover:text-white"
+                    className="inline-flex items-center rounded-full border border-[#141413]/18 bg-white/90 px-4 py-2.5 font-mono text-xs font-medium text-[#141413] transition-colors hover:border-[#141413]"
                   >
-                    {lang === 'zh' ? '迭代' : 'Process'}
-                  </a>
-                  <a
-                    href={`/projects/${p.slug}`}
-                    data-project-link={p.slug}
-                    data-particle-colors={p.theme.particleColors.join(',')}
-                    className="rounded-full px-4 py-1.5 font-mono text-xs font-bold transition-transform hover:-translate-y-0.5"
-                    style={{
-                      backgroundColor: p.theme.primary,
-                      color: p.theme.primaryInk,
-                    }}
-                  >
-                    {lang === 'zh' ? '查看项目 →' : 'Open →'}
+                    {lang === 'zh' ? '迭代过程' : 'Process'}
                   </a>
                 </div>
               </div>
 
-              <a
-                href={`/projects/${p.slug}`}
-                data-project-link={p.slug}
-                data-particle-colors={p.theme.particleColors.join(',')}
-                className="grid gap-4 md:grid-cols-2"
-              >
-                <div className="relative overflow-hidden rounded-2xl border border-[#E4E0D8] bg-[#FAF8F4]">
-                  <img
-                    src={p.cardImage}
-                    alt={p.heroAlt}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <KsenAsciiHoverCanvas active={hoveredSlug === p.slug} colors={p.theme.particleColors} />
-                </div>
-                <div className="relative overflow-hidden rounded-2xl border border-[#E4E0D8] bg-[#FAF8F4]">
-                  <img
-                    src={p.secondaryPreview}
-                    alt={`${p.shortTitle} detail view`}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <KsenAsciiHoverCanvas active={hoveredSlug === p.slug} colors={p.theme.particleColors} />
-                </div>
-              </a>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* MODE 3: Format Wall (Clean Light Proportioned Frames) */}
-      {viewMode === 'format' && (
-        <div className="grid gap-8 md:grid-cols-2">
-          {visible.map((p) => {
-            const spec = FORMAT_SPECS[p.slug] || { aspect: 'aspect-[4/3]', formatLabel: 'CASE STUDY' };
-            return (
-              <div
-                key={p.slug}
-                onMouseEnter={() => setHoveredSlug(p.slug)}
-                onMouseLeave={() => setHoveredSlug(null)}
-                className="group rounded-3xl border-2 bg-white p-5 shadow-xs transition-shadow hover:shadow-lg"
-                style={{ borderColor: p.theme.border }}
-              >
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6E6C65]">
-                    {p.order} · {spec.formatLabel}
-                  </span>
-                  <span
-                    className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold"
-                    style={{ backgroundColor: p.theme.primary, color: p.theme.primaryInk }}
-                  >
-                    {p.course}
-                  </span>
-                </div>
-
+              {/* Tilted Exhibition Media Frame */}
+              <div className={`md:col-span-7 ${mediaLeft ? 'md:order-1' : 'md:order-2'}`}>
                 <a
                   href={`/projects/${p.slug}`}
                   data-project-link={p.slug}
-                  data-particle-colors={p.theme.particleColors.join(',')}
-                  className={`relative block overflow-hidden rounded-2xl border border-[#E4E0D8] bg-[#FAF8F4] ${spec.aspect}`}
+                  data-gallery-media
+                  className={`group relative block transition-transform duration-500 ease-out hover:rotate-0 ${tiltClass}`}
                 >
-                  <img
-                    src={p.heroImage}
-                    alt={p.heroAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <KsenAsciiHoverCanvas active={hoveredSlug === p.slug} colors={p.theme.particleColors} />
-                </a>
-
-                <div className="mt-4 flex items-baseline justify-between gap-3">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-[#141413]">{p.shortTitle}</h3>
-                    <p className="mt-0.5 text-xs text-[#6E6C65]">
-                      {lang === 'zh' ? p.tagline.zh : p.tagline.en}
-                    </p>
-                  </div>
-                  <a
-                    href={`/projects/${p.slug}/process`}
-                    className="shrink-0 rounded-full border border-[#E4E0D8] bg-[#F7F6F2] px-3 py-1 font-mono text-[11px] font-medium text-[#141413] hover:bg-[#141413] hover:text-white"
+                  <div
+                    data-gallery-curtain
+                    className="relative overflow-hidden rounded-2xl border border-[#141413]/12 bg-white p-2.5 shadow-[0_24px_60px_-28px_rgba(20,20,19,0.22)] transition-all duration-300 group-hover:border-[#0038FF] group-hover:shadow-[0_32px_72px_-24px_rgba(0,56,255,0.22)]"
                   >
-                    {lang === 'zh' ? '迭代' : 'Process'}
-                  </a>
-                </div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EFECE6]">
+                      <img
+                        {...(idx === 0 ? { 'data-ksen-preview-img': '' } : {})}
+                        src={p.cardImage}
+                        alt={p.heroAlt}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+
+                    {/* diegogomes-style monospace bottom caption chip */}
+                    <div className="mt-2.5 flex items-center justify-between px-1 font-mono text-[11px] text-[#52504A]">
+                      <span>
+                        {p.order} · {p.course}
+                      </span>
+                      <span className="rounded bg-[#F7F6F2] px-2 py-0.5 text-[10px] font-semibold text-[#141413]">
+                        {p.year}
+                      </span>
+                    </div>
+                  </div>
+                </a>
               </div>
-            );
-          })}
-        </div>
-      )}
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

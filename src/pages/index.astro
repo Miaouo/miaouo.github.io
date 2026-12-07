@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PROJECTS } from '../data/projects';
+import { SbFigmaHero } from '../components/interactive/SbFigmaHero';
 import { HeroOpeningStage } from '../components/interactive/HeroOpeningStage';
 import { LeafthroughBook } from '../components/interactive/LeafthroughBook';
 import { WhatIMakeSection } from '../components/interactive/WhatIMakeSection';
-import { HomepagePlaygroundLayer } from '../components/interactive/HomepagePlaygroundLayer';
+import { SbDecideSection } from '../components/interactive/SbDecideSection';
+import { SbCollisionAndProcess } from '../components/interactive/SbCollisionAndProcess';
 ---
 
 <BaseLayout
@@ -13,28 +15,26 @@ import { HomepagePlaygroundLayer } from '../components/interactive/HomepagePlayg
   activeNav="home"
 >
   <div class="relative">
-    <HomepagePlaygroundLayer client:load />
+    <!-- Screen 1: Faithful sbwebdesign Opening Hero — "Mia Wang" Fluid Ink + Intro Choreography -->
+    <SbFigmaHero client:load />
 
-    <!-- Screen 1: diegogomes.nl Pinned 4-Beat 3D Perspective Grid & Figma Selection Box -->
+    <!-- Screen 2: Preserved Editorial Manifesto Band — FIELD RESEARCH THAT FEELS CALM + Stickers -->
     <HeroOpeningStage client:load />
 
-  <!-- Screen 2: Clean Light WebGL 3D Page-Turning Monograph -->
-  <section id="monograph" class="mx-auto max-w-6xl scroll-mt-20 overflow-x-clip px-5 py-10 sm:px-8 sm:py-14">
-    <LeafthroughBook client:visible projects={PROJECTS} />
-  </section>
+    <!-- Screen 3: Direct-to-Project 3D Page-Turning Monograph + Switchable sbwebdesign Hover Index -->
+    <section id="monograph" class="mx-auto max-w-6xl scroll-mt-20 overflow-x-clip px-5 py-10 sm:px-8 sm:py-14">
+      <LeafthroughBook client:load projects={PROJECTS} />
+    </section>
 
-  <!-- Curved Architectural Seam Transition -->
-  <div aria-hidden="true" class="relative mt-4 w-full overflow-hidden text-[#F7F6F2]">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" class="block h-10 w-full sm:h-14">
-      <path d="M0,64 C420,4 1020,4 1440,64 L1440,64 L0,64 Z" fill="currentColor" />
-    </svg>
-  </div>
+    <!-- Screen 4: Preserved WHAT I MAKE + Fused IN THE REAL WORLD Scroll-Spreading Polaroid Desk (All Stickers Preserved) -->
+    <section class="w-full overflow-x-clip bg-[#F7F6F2] pt-10 pb-0">
+      <WhatIMakeSection client:load />
+    </section>
 
-  <!-- Screen 3: Extrafazant Scroll-Fanned Posters (Figma / 3D Model / Isometric CODE) & Polaroid Collage -->
-  <section class="w-full overflow-x-clip bg-[#F7F6F2] pt-8 pb-14">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <WhatIMakeSection client:visible />
-    </div>
-  </section>
+    <!-- Screen 5: Light-Mode Figma 5-Step Pinned Typography Evolution ("How I Think") -->
+    <SbDecideSection client:load />
+
+    <!-- Screen 6–8: Research × Craft Collision -> Cobalt Process Winding SVG Route -> Outro Marquee CTA -->
+    <SbCollisionAndProcess client:load />
   </div>
 </BaseLayout>

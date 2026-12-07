@@ -2,104 +2,332 @@ import React, { useEffect, useRef, useState } from 'react';
 import { navigate } from 'astro:transitions/client';
 import gsap from 'gsap';
 
-const PROJECT_TRANSITION_MAP: Record<
-  string,
-  { lineColor: string; asciiTint: string; glowRgba: string }
-> = {
-  mumate: {
-    lineColor: '#1C7FA8',
-    asciiTint: '#74B6F2',
-    glowRgba: '116, 182, 242',
-  },
-  'cleanzone-insight': {
-    lineColor: '#4F46E5',
-    asciiTint: '#7B89FF',
-    glowRgba: '123, 137, 255',
-  },
-  moonphase: {
-    lineColor: '#6C5CE7',
-    asciiTint: '#B197FC',
-    glowRgba: '177, 151, 252',
-  },
-  fitrealm: {
-    lineColor: '#4F4F71',
-    asciiTint: '#9BA5D9',
-    glowRgba: '155, 165, 217',
-  },
-  'bus-station': {
-    lineColor: '#FFB400',
-    asciiTint: '#FFC247',
-    glowRgba: '255, 194, 71',
-  },
-  parkio: {
-    lineColor: '#10B981',
-    asciiTint: '#52CFA0',
-    glowRgba: '82, 207, 160',
-  },
-  'campus-fire-vr': {
-    lineColor: '#E0523C',
-    asciiTint: '#F27A63',
-    glowRgba: '242, 122, 99',
-  },
-  'balenciaga-cacao': {
-    lineColor: '#5C3A21',
-    asciiTint: '#B8C0CC',
-    glowRgba: '184, 192, 204',
-  },
+const PROJECT_LINE_COLOR: Record<string, string> = {
+  mumate: '#1C7FA8',
+  'cleanzone-insight': '#4F46E5',
+  moonphase: '#6C5CE7',
+  fitrealm: '#4F4F71',
+  'bus-station': '#FFB400',
+  parkio: '#10B981',
+  'campus-fire-vr': '#E0523C',
+  'balenciaga-cacao': '#5C3A21',
 };
 
-// Dense coiled spiral brush path covering -100..1100 in 1000x1000 viewBox
+// Coiled spiral brush path for non-project navigation (Mode B)
 const SPIRAL_PATH =
   'M -80,140 C 340,-120 1120,-60 1080,460 C 1040,980 280,1140 -60,860 C -260,640 80,60 540,80 C 960,100 940,780 500,820 C 140,840 160,260 520,280 C 800,300 760,660 480,640 C 300,620 340,420 520,460 C 660,500 840,820 1120,1080';
 
-const GLYPH_SET = ['#', '%', '*', '/', '+', '=', '-', ':', '.', '@'];
+const DENSITY_RAMP = '+=*#%@';
+const SCRAMBLE_CHARS = '#%@▒/*+=';
+const MAX_PARTICLES = 4200;
 
-interface SwarmParticle {
-  u: number;
-  v: number;
-  bx: number;
-  by: number;
-  stagger: number;
-  glyph: string;
-  isHatched: boolean;
-  color: string;
-  size: number;
+const PHASE1_FADE_MS = 85;
+const PHASE1_SCATTER_MS = 660;
+const PHASE3_CONVERGE_MS = 820;
+const PHASE3_REVEAL_MS = 240;
+const TARGET_POLL_MS = 1200;
+const FAILSAFE_MS = 6000;
+
+type Rgb = [number, number, number];
+type OverlayMode = 'idle' | 'spiral' | 'code';
+type TransitionPhase = 'idle' | 'dissolve' | 'scatter' | 'shimmer' | 'converge' | 'reveal';
+
+interface RectBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
 }
 
-function drawHatchedSquare(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  size: number,
-  color: string,
-  alpha: number
-) {
-  const x0 = cx - size * 0.5;
-  const y0 = cy - size * 0.5;
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.beginPath();
-  ctx.rect(x0, y0, size, size);
-  ctx.clip();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1;
-  for (let d = -size; d <= size * 2; d += 2.4) {
-    ctx.beginPath();
-    ctx.moveTo(x0 + d, y0 + size);
-    ctx.lineTo(x0 + d + size, y0);
-    ctx.stroke();
-  }
-  ctx.restore();
+interface GlyphSample {
+  x: number;
+  y: number;
+  ch: string;
+  rgb: Rgb;
+  alpha: number;
+}
+
+interface ActiveParticle {
+  fx: number;
+  fy: number;
+  cx: number;
+  cy: number;
+  tx: number;
+  ty: number;
+  x: number;
+  y: number;
+  ch: string;
+  targetCh: string;
+  fc: Rgb;
+  tc: Rgb;
+  fa: number;
+  ta: number;
+  delay: number;
+}
+
+interface DrawBox {
+  sx: number;
+  sy: number;
+  sw: number;
+  sh: number;
+  dx: number;
+  dy: number;
+  dw: number;
+  dh: number;
+}
+
+function clamp01(v: number): number {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+function easeOutCubic(t: number): number {
+  const c = clamp01(t);
+  return 1 - Math.pow(1 - c, 3);
 }
 
 function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const c = clamp01(t);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
 }
 
-type OverlayMode = 'idle' | 'spiral' | 'code';
+function isUsableRect(r: DOMRect | null | undefined, minW = 60, minH = 60): r is DOMRect {
+  return !!r && r.width >= minW && r.height >= minH && r.bottom > 0 && r.top < window.innerHeight;
+}
+
+function parseRgbString(str: string | null | undefined, fallback: Rgb = [247, 246, 242]): Rgb {
+  if (!str) return fallback;
+  const m = str.match(/rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?/i);
+  if (!m) return fallback;
+  if (m[4] !== undefined && parseFloat(m[4]) === 0) return fallback;
+  return [Math.round(Number(m[1])), Math.round(Number(m[2])), Math.round(Number(m[3]))];
+}
+
+function getPageBgRgb(): Rgb {
+  const themeEl = document.querySelector('[data-project-theme]') as HTMLElement | null;
+  if (themeEl) {
+    const bg = getComputedStyle(themeEl).backgroundColor;
+    if (bg && bg !== 'transparent' && !bg.endsWith(', 0)')) {
+      return parseRgbString(bg);
+    }
+  }
+  return parseRgbString(getComputedStyle(document.body).backgroundColor, [247, 246, 242]);
+}
+
+function lerpRgb(a: Rgb, b: Rgb, t: number): string {
+  const r = Math.round(a[0] + (b[0] - a[0]) * t);
+  const g = Math.round(a[1] + (b[1] - a[1]) * t);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+  return `rgb(${r},${g},${bl})`;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+function computeObjectFitBox(img: HTMLImageElement, w: number, h: number): DrawBox {
+  const nw = img.naturalWidth || w;
+  const nh = img.naturalHeight || h;
+  const fit = getComputedStyle(img).objectFit || 'fill';
+  const imgRatio = nw / nh;
+  const boxRatio = w / h;
+
+  if (fit === 'cover') {
+    if (imgRatio > boxRatio) {
+      const sw = nh * boxRatio;
+      return { sx: (nw - sw) * 0.5, sy: 0, sw, sh: nh, dx: 0, dy: 0, dw: w, dh: h };
+    }
+    const sh = nw / boxRatio;
+    return { sx: 0, sy: (nh - sh) * 0.5, sw: nw, sh, dx: 0, dy: 0, dw: w, dh: h };
+  }
+
+  if (fit === 'contain') {
+    if (imgRatio > boxRatio) {
+      const dh = w / imgRatio;
+      return { sx: 0, sy: 0, sw: nw, sh: nh, dx: 0, dy: (h - dh) * 0.5, dw: w, dh };
+    }
+    const dw = h * imgRatio;
+    return { sx: 0, sy: 0, sw: nw, sh: nh, dx: (w - dw) * 0.5, dy: 0, dw, dh: h };
+  }
+
+  return { sx: 0, sy: 0, sw: nw, sh: nh, dx: 0, dy: 0, dw: w, dh: h };
+}
+
+function drawCroppedImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  rect: RectBox,
+  radius: number,
+  alpha: number
+) {
+  if (alpha <= 0.005 || !img.complete || img.naturalWidth === 0) return;
+  const box = computeObjectFitBox(img, rect.width, rect.height);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  if (radius > 0 && typeof ctx.roundRect === 'function') {
+    ctx.roundRect(rect.left, rect.top, rect.width, rect.height, radius);
+  } else {
+    ctx.rect(rect.left, rect.top, rect.width, rect.height);
+  }
+  ctx.clip();
+  ctx.drawImage(
+    img,
+    box.sx,
+    box.sy,
+    box.sw,
+    box.sh,
+    rect.left + box.dx,
+    rect.top + box.dy,
+    box.dw,
+    box.dh
+  );
+  ctx.restore();
+}
+
+function parseHexRgb(hexStr: string, fallback: Rgb = [28, 127, 168]): Rgb {
+  const hex = hexStr.replace('#', '');
+  if (hex.length !== 6) return fallback;
+  return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+}
+
+function buildFallbackGlyphs(rect: RectBox, cell: number, accentHex: string, bgRgb: Rgb): GlyphSample[] {
+  const cols = Math.max(4, Math.floor(rect.width / cell));
+  const rows = Math.max(4, Math.floor(rect.height / cell));
+  const accentRgb = parseHexRgb(accentHex);
+  const inkRgb: Rgb = bgRgb[0] + bgRgb[1] + bgRgb[2] > 380 ? [24, 24, 22] : [235, 234, 228];
+
+  const out: GlyphSample[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (Math.random() > 0.62) continue;
+      out.push({
+        x: rect.left + (c + 0.5) * cell,
+        y: rect.top + (r + 0.5) * cell,
+        ch: DENSITY_RAMP[Math.floor(Math.random() * DENSITY_RAMP.length)],
+        rgb: Math.random() < 0.68 ? accentRgb : inkRgb,
+        alpha: 0.62 + Math.random() * 0.36,
+      });
+    }
+  }
+  if (out.length > MAX_PARTICLES) {
+    const stride = Math.ceil(out.length / MAX_PARTICLES);
+    return out.filter((_, i) => i % stride === 0);
+  }
+  return out;
+}
+
+function sampleImageToGlyphs(
+  img: HTMLImageElement,
+  rect: RectBox,
+  cell: number,
+  bgRgb: Rgb,
+  accentHex: string
+): GlyphSample[] {
+  if (!img.complete || img.naturalWidth === 0 || rect.width < 16 || rect.height < 16) {
+    return buildFallbackGlyphs(rect, cell, accentHex, bgRgb);
+  }
+
+  const cols = Math.max(1, Math.floor(rect.width / cell));
+  const rows = Math.max(1, Math.floor(rect.height / cell));
+  const off = document.createElement('canvas');
+  off.width = cols;
+  off.height = rows;
+  const octx = off.getContext('2d', { willReadFrequently: true });
+  if (!octx) return buildFallbackGlyphs(rect, cell, accentHex, bgRgb);
+
+  try {
+    octx.fillStyle = `rgb(${bgRgb[0]},${bgRgb[1]},${bgRgb[2]})`;
+    octx.fillRect(0, 0, cols, rows);
+    const box = computeObjectFitBox(img, cols, rows);
+    octx.drawImage(img, box.sx, box.sy, box.sw, box.sh, box.dx, box.dy, box.dw, box.dh);
+    const data = octx.getImageData(0, 0, cols, rows).data;
+
+    const [bgR, bgG, bgB] = bgRgb;
+    const bgLum = (0.2126 * bgR + 0.7152 * bgG + 0.0722 * bgB) / 255;
+    const isLightBg = bgLum > 0.5;
+    const accentRgb = parseHexRgb(accentHex);
+    const out: GlyphSample[] = [];
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = (r * cols + c) * 4;
+        const cr = data[idx];
+        const cg = data[idx + 1];
+        const cb = data[idx + 2];
+        const ca = data[idx + 3];
+        if (ca < 20) continue;
+
+        const lum = (0.2126 * cr + 0.7152 * cg + 0.0722 * cb) / 255;
+        const rgbDist = Math.hypot(cr - bgR, cg - bgG, cb - bgB) / 255;
+        const lumContrast = isLightBg ? 1 - lum : lum;
+        const d = Math.min(1, 1.65 * rgbDist + lumContrast * 0.4);
+        if (d < 0.06) continue;
+
+        // Slight contrast lift on light paper so pale pixels stay legible without losing original colors
+        let outR = cr;
+        let outG = cg;
+        let outB = cb;
+        if (isLightBg) {
+          const darken = lum > 0.68 ? 0.82 : 0.92;
+          const tint = lum > 0.72 ? 0.08 : 0;
+          outR = Math.round(cr * darken * (1 - tint) + accentRgb[0] * tint);
+          outG = Math.round(cg * darken * (1 - tint) + accentRgb[1] * tint);
+          outB = Math.round(cb * darken * (1 - tint) + accentRgb[2] * tint);
+        }
+
+        const rampIdx = Math.min(DENSITY_RAMP.length - 1, Math.floor(d * DENSITY_RAMP.length));
+        out.push({
+          x: rect.left + (c + 0.5) * cell,
+          y: rect.top + (r + 0.5) * cell,
+          ch: DENSITY_RAMP[rampIdx],
+          rgb: [outR, outG, outB],
+          alpha: 0.55 + 0.45 * Math.min(1, 1.45 * d),
+        });
+      }
+    }
+
+    if (!out.length) return buildFallbackGlyphs(rect, cell, accentHex, bgRgb);
+    if (out.length > MAX_PARTICLES) {
+      const stride = Math.ceil(out.length / MAX_PARTICLES);
+      return out.filter((_, i) => i % stride === 0);
+    }
+    return out;
+  } catch {
+    return buildFallbackGlyphs(rect, cell, accentHex, bgRgb);
+  }
+}
+
+async function waitForImageReady(img: HTMLImageElement, timeoutMs = TARGET_POLL_MS): Promise<void> {
+  if (!img.complete) {
+    await new Promise<void>((resolve) => {
+      const timer = window.setTimeout(done, timeoutMs);
+      function done() {
+        window.clearTimeout(timer);
+        img.removeEventListener('load', done);
+        img.removeEventListener('error', done);
+        resolve();
+      }
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+  if (typeof img.decode === 'function' && img.naturalWidth > 0) {
+    await Promise.race([
+      img.decode().catch(() => undefined),
+      new Promise<void>((r) => window.setTimeout(r, 400)),
+    ]);
+  }
+}
 
 export function PageTransitionEngine() {
   const [mode, setMode] = useState<OverlayMode>('idle');
+  const [phase, setPhase] = useState<TransitionPhase>('idle');
   const [spiralColor, setSpiralColor] = useState('#0038FF');
 
   const spiralPathRef = useRef<SVGPathElement | null>(null);
@@ -107,7 +335,8 @@ export function PageTransitionEngine() {
   const rafRef = useRef<number>(0);
   const activeRunId = useRef<number>(0);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-  const lockedHeroRef = useRef<HTMLElement | null>(null);
+  const hiddenImgsRef = useRef<HTMLImageElement[]>([]);
+  const cleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const syncLang = () => {
@@ -120,19 +349,44 @@ export function PageTransitionEngine() {
         document.documentElement.dataset.lang = 'en';
       }
     };
-
     document.addEventListener('astro:after-swap', syncLang);
-    return () => {
-      document.removeEventListener('astro:after-swap', syncLang);
-    };
+    return () => document.removeEventListener('astro:after-swap', syncLang);
   }, []);
 
   useEffect(() => {
-    const restoreHero = () => {
-      if (lockedHeroRef.current) {
-        lockedHeroRef.current.style.opacity = '1';
-        lockedHeroRef.current.style.transition = '';
-        lockedHeroRef.current = null;
+    const hideImgInstant = (img: HTMLImageElement) => {
+      img.style.transition = 'none';
+      img.style.opacity = '0';
+      // Force reflow so the instant opacity lock takes effect before canvas takes over
+      void img.offsetWidth;
+      if (!hiddenImgsRef.current.includes(img)) hiddenImgsRef.current.push(img);
+    };
+
+    const restoreHiddenImgs = () => {
+      const imgs = hiddenImgsRef.current;
+      hiddenImgsRef.current = [];
+      for (const img of imgs) {
+        if (!img.isConnected) continue;
+        img.style.opacity = '';
+        requestAnimationFrame(() => {
+          if (img.isConnected) img.style.transition = '';
+        });
+      }
+    };
+
+    const resetVisualOverlays = () => {
+      const canvas = codeCanvasRef.current;
+      if (canvas) {
+        canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      const path = spiralPathRef.current;
+      if (path) {
+        const len = path.getTotalLength();
+        gsap.set(path, {
+          strokeDasharray: `${len} ${len}`,
+          strokeDashoffset: len,
+          strokeWidth: 90,
+        });
       }
     };
 
@@ -146,147 +400,185 @@ export function PageTransitionEngine() {
         tlRef.current.kill();
         tlRef.current = null;
       }
-      restoreHero();
+      if (cleanupRef.current) {
+        cleanupRef.current();
+        cleanupRef.current = null;
+      }
+      delete document.documentElement.dataset.customTransition;
+      resetVisualOverlays();
+      restoreHiddenImgs();
+      setPhase('idle');
       setMode('idle');
     };
 
-    const animateSpiral = (color: string, onCovered: () => void, onDone: () => void) => {
-      const path = spiralPathRef.current;
-      if (!path) {
-        onCovered();
-        onDone();
-        return;
-      }
-      setSpiralColor(color);
-      const len = path.getTotalLength();
-      gsap.set(path, {
-        strokeDasharray: `${len} ${len}`,
-        strokeDashoffset: len,
-        strokeWidth: 90,
-      });
-
-      const tl = gsap.timeline({ onComplete: onDone });
-      tlRef.current = tl;
-      tl.to(path, {
-        strokeDashoffset: 0,
-        strokeWidth: 420,
-        duration: 0.44,
-        ease: 'power2.inOut',
-      })
-        .add(onCovered)
-        .to(path, {
-          strokeDashoffset: -len,
-          strokeWidth: 60,
-          duration: 0.48,
-          ease: 'power2.inOut',
-        });
-    };
-
-    // Mode B: Extrafazant Coiled SVG Spiral Brush Wipe (Project Representative Color on Exit, #0038FF Base)
     const runSpiralWipe = (href: string, color = '#0038FF') => {
-      const runId = ++activeRunId.current;
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = 0;
-      }
-      if (tlRef.current) {
-        tlRef.current.kill();
-        tlRef.current = null;
-      }
-      restoreHero();
-
+      cancelActive();
+      const runId = activeRunId.current;
+      setSpiralColor(color);
       setMode('spiral');
+
       requestAnimationFrame(() => {
         if (activeRunId.current !== runId) return;
-        animateSpiral(
-          color,
-          () => {
+        const path = spiralPathRef.current;
+        if (!path) {
+          navigate(href);
+          setMode('idle');
+          return;
+        }
+        const len = path.getTotalLength();
+        gsap.set(path, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len, strokeWidth: 90 });
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            if (activeRunId.current === runId) setMode('idle');
+          },
+        });
+        tlRef.current = tl;
+        tl.to(path, { strokeDashoffset: 0, strokeWidth: 420, duration: 0.44, ease: 'power2.inOut' })
+          .add(() => {
             if (activeRunId.current !== runId) return;
             navigate(href);
             requestAnimationFrame(() => {
               const mainEl = document.querySelector('main');
               if (mainEl) {
-                gsap.fromTo(
-                  mainEl,
-                  { y: 36 },
-                  { y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }
-                );
+                gsap.fromTo(mainEl, { y: 36 }, { y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' });
               }
             });
-          },
-          () => {
-            if (activeRunId.current === runId) setMode('idle');
-          }
-        );
+          })
+          .to(path, { strokeDashoffset: -len, strokeWidth: 60, duration: 0.48, ease: 'power2.inOut' });
       });
     };
 
-    // Mode A: Ksen Image-to-Image Particle Swarm + Gradient Glow + Converge-Back-to-Image
-    const runKsenSwarmToImageTransition = (
+    // Mode A: ksenpanchenko-style Pixel-Sampled Glyph Shared-Element Transition
+    // Phase 1A (180ms img->glyph) -> 1B (720ms Bezier scatter + bg cover) -> 2 (route swap + idle shimmer) -> 3A (850ms converge to dest cover) -> 3B (260ms glyph->img crossfade)
+    const runGlyphTransition = (
       href: string,
       slug: string,
-      rawStartRect: DOMRect
+      sourceImg: HTMLImageElement | null,
+      rawStartRect: DOMRect,
+      direction: 'enter' | 'return'
     ) => {
-      const runId = ++activeRunId.current;
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = 0;
-      }
-      if (tlRef.current) {
-        tlRef.current.kill();
-        tlRef.current = null;
-      }
-      restoreHero();
-
-      const entry = PROJECT_TRANSITION_MAP[slug] || {
-        lineColor: '#0038FF',
-        asciiTint: '#74B6F2',
-        glowRgba: '116, 182, 242',
-      };
-
+      cancelActive();
+      const runId = activeRunId.current;
+      const accentHex = PROJECT_LINE_COLOR[slug] || '#0038FF';
+      const fromBg = getPageBgRgb();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const startRect = {
-        left: rawStartRect.width > 60 ? rawStartRect.left : vw * 0.5 - 180,
-        top: rawStartRect.height > 60 ? rawStartRect.top : vh * 0.5 - 130,
-        width: Math.max(220, rawStartRect.width),
-        height: Math.max(160, rawStartRect.height),
+      const dpr = Math.min(vw < 768 ? 1.5 : 2, window.devicePixelRatio || 1);
+      const cell = vw < 768 ? 8 : 11;
+
+      const startRect: RectBox = isUsableRect(rawStartRect)
+        ? { left: rawStartRect.left, top: rawStartRect.top, width: rawStartRect.width, height: rawStartRect.height }
+        : {
+            left: vw * 0.5 - Math.min(280, vw * 0.35),
+            top: vh * 0.5 - Math.min(180, vh * 0.25),
+            width: Math.min(560, vw * 0.7),
+            height: Math.min(360, vh * 0.5),
+          };
+      const sourceRadius = sourceImg ? parseFloat(getComputedStyle(sourceImg).borderRadius) || 0 : 16;
+
+      // Sample live thumbnail pixels into color-preserving ASCII glyphs before route swap
+      const samples = sourceImg
+        ? sampleImageToGlyphs(sourceImg, startRect, cell, fromBg, accentHex)
+        : buildFallbackGlyphs(startRect, cell, accentHex, fromBg);
+
+      // Build shuffled full-viewport grid targets for scatter phase
+      const gridCols = Math.ceil(vw / cell);
+      const gridRows = Math.ceil(vh / cell);
+      const slots: [number, number][] = [];
+      for (let r = 0; r < gridRows; r++) {
+        for (let c = 0; c < gridCols; c++) {
+          slots.push([(c + 0.5) * cell, (r + 0.5) * cell]);
+        }
+      }
+      shuffle(slots);
+
+      const centerX = startRect.left + startRect.width * 0.5;
+      const centerY = startRect.top + startRect.height * 0.5;
+      const maxDist = Math.hypot(startRect.width * 0.5, startRect.height * 0.5) || 1;
+      const glyphFont = `700 ${cell + 1}px "JetBrains Mono", ui-monospace, monospace`;
+
+      let particles: ActiveParticle[] = samples.map((s, i) => {
+        const slot = slots[i % slots.length];
+        const distRatio = Math.hypot(s.x - centerX, s.y - centerY) / maxDist;
+        return {
+          fx: s.x,
+          fy: s.y,
+          cx: (s.x + slot[0]) * 0.5 + (Math.random() - 0.5) * 220,
+          cy: (s.y + slot[1]) * 0.5 + (Math.random() - 0.5) * 220,
+          tx: slot[0],
+          ty: slot[1],
+          x: s.x,
+          y: s.y,
+          ch: s.ch,
+          targetCh: s.ch,
+          fc: s.rgb,
+          tc: s.rgb,
+          fa: s.alpha,
+          ta: s.alpha,
+          delay: Math.min(0.14, 0.1 * distRatio + 0.05 * Math.random()),
+        };
+      });
+
+      document.documentElement.dataset.customTransition = 'active';
+      setMode('code');
+      setPhase('dissolve');
+
+      let failsafeTimer = 0;
+      let pollTimer = 0;
+      let swapHandler: (() => void) | null = null;
+
+      cleanupRef.current = () => {
+        window.clearTimeout(failsafeTimer);
+        window.clearTimeout(pollTimer);
+        if (swapHandler) {
+          document.removeEventListener('astro:after-swap', swapHandler);
+          swapHandler = null;
+        }
       };
 
-      // Generate 1650 dense-core ASCII & 45° hatched-square particles mapped (u, v) from source image
-      const COUNT = 1650;
-      const maxSpread = Math.min(vw, vh) * 0.44;
-      const particles: SwarmParticle[] = new Array(COUNT);
-      for (let i = 0; i < COUNT; i++) {
-        const u = Math.random();
-        const v = Math.random();
-        // Isotropic Gaussian-like radial scatter from 0px outward so the cloud core stays lush & dense (no hollow ring)
-        const angle = Math.random() * Math.PI * 2;
-        const radius = Math.pow(Math.random(), 2.15) * maxSpread;
-        const bx = Math.cos(angle) * radius * 1.18;
-        const by = Math.sin(angle) * radius * 0.92;
-        const pick = Math.random();
-        const color =
-          pick < 0.56
-            ? '#E6EEF8'
-            : pick < 0.88
-              ? entry.asciiTint
-              : '#7C8EA6';
+      failsafeTimer = window.setTimeout(() => {
+        if (activeRunId.current === runId) cancelActive();
+      }, FAILSAFE_MS);
 
-        particles[i] = {
-          u,
-          v,
-          bx,
-          by,
-          stagger: Math.random() * 0.14,
-          glyph: GLYPH_SET[Math.floor(Math.random() * GLYPH_SET.length)],
-          isHatched: Math.random() < 0.14,
-          color,
-          size: 11 + Math.floor(Math.random() * 3),
-        };
-      }
+      const findDestImg = (): HTMLImageElement | null => {
+        if (direction === 'enter') {
+          return document.querySelector('[data-hero-stage] img') as HTMLImageElement | null;
+        }
+        const preview = document.querySelector('[data-ksen-preview-img]') as HTMLImageElement | null;
+        if (preview && isUsableRect(preview.getBoundingClientRect())) return preview;
+        return document.querySelector('main a[data-project-link] img') as HTMLImageElement | null;
+      };
 
-      setMode('code');
+      const renderFrame = (
+        ctx: CanvasRenderingContext2D,
+        bgStr: string,
+        bgAlpha: number,
+        glyphAlphaMult = 1
+      ) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, vw, vh);
+        if (bgAlpha > 0.005) {
+          ctx.globalAlpha = bgAlpha;
+          ctx.fillStyle = bgStr;
+          ctx.fillRect(0, 0, vw, vh);
+        }
+        ctx.font = glyphFont;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (glyphAlphaMult > 0.005) {
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const a = p.fa * glyphAlphaMult;
+            if (a < 0.02) continue;
+            ctx.globalAlpha = a;
+            ctx.fillStyle = `rgb(${p.fc[0]},${p.fc[1]},${p.fc[2]})`;
+            ctx.fillText(p.ch, p.x, p.y);
+          }
+        }
+        ctx.globalAlpha = 1;
+      };
 
       requestAnimationFrame(() => {
         if (activeRunId.current !== runId) return;
@@ -297,156 +589,319 @@ export function PageTransitionEngine() {
           return;
         }
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.max(1, Math.round(vw * dpr));
         canvas.height = Math.max(1, Math.round(vh * dpr));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          navigate(href);
+          cancelActive();
+          return;
+        }
 
-        let targetRect = {
-          left: vw * 0.5 - 240,
-          top: 180,
-          width: 480,
-          height: 340,
-        };
-        let navigated = false;
-        let targetLocked = false;
+        if (sourceImg) hideImgInstant(sourceImg);
+        const fromBgStr = `rgb(${fromBg[0]},${fromBg[1]},${fromBg[2]})`;
+        const leaveStart = performance.now();
+        let scatterEntered = false;
 
-        const totalMs = 1320;
-        const start = performance.now();
-
-        const tick = (now: number) => {
+        // Phase 2: Idle shimmer loop while destination DOM & cover image settle
+        const startIdleAndSwap = () => {
           if (activeRunId.current !== runId) return;
-          const p = Math.min(1, (now - start) / totalMs);
+          setPhase('shimmer');
+          let idleRunning = true;
 
-          // Route swap at p = 0.40 right inside the suspended hold beat!
-          if (p >= 0.40 && !navigated) {
-            navigated = true;
-            navigate(href);
-          }
+          const idleTick = () => {
+            if (!idleRunning || activeRunId.current !== runId) return;
+            for (let k = 0; k < 40 && particles.length > 0; k++) {
+              const p = particles[Math.floor(Math.random() * particles.length)];
+              p.ch = SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+            }
+            renderFrame(ctx, fromBgStr, 1, 1);
+            rafRef.current = requestAnimationFrame(idleTick);
+          };
+          rafRef.current = requestAnimationFrame(idleTick);
 
-          // Lock onto destination [data-hero-stage] image so swarm converges directly back into it
-          if (navigated && !targetLocked) {
-            const heroEl = (
-              document.querySelector('[data-hero-stage] img') ||
-              document.querySelector('[data-hero-stage]')
-            ) as HTMLElement | null;
-            if (heroEl) {
-              const r = heroEl.getBoundingClientRect();
-              if (r.width > 60 && r.height > 60) {
-                targetRect = { left: r.left, top: r.top, width: r.width, height: r.height };
-                lockedHeroRef.current = heroEl;
-                heroEl.style.transition = 'none';
-                heroEl.style.opacity = '0';
-                targetLocked = true;
+          const beginConverge = async () => {
+            if (activeRunId.current !== runId) return;
+            // Instant scroll reset bypasses Lenis & smooth-scroll so getBoundingClientRect is exact
+            (window as unknown as { __lenis?: { scrollTo: (y: number, o?: { immediate?: boolean; force?: boolean }) => void } }).__lenis?.scrollTo(0, { immediate: true, force: true });
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+            const toBg = getPageBgRgb();
+
+            // Poll briefly for destination hero image to mount & lay out
+            const pollDeadline = performance.now() + TARGET_POLL_MS;
+            let destImg = findDestImg();
+            while (!destImg && performance.now() < pollDeadline) {
+              await new Promise<void>((r) => {
+                pollTimer = window.setTimeout(r, 40);
+              });
+              if (activeRunId.current !== runId) return;
+              destImg = findDestImg();
+            }
+
+            let destRect: RectBox | null = null;
+            let destRadius = 16;
+            let targets: GlyphSample[] = [];
+
+            if (destImg) {
+              hideImgInstant(destImg);
+              await waitForImageReady(destImg, TARGET_POLL_MS);
+              if (activeRunId.current !== runId) return;
+              const r = destImg.getBoundingClientRect();
+              if (isUsableRect(r)) {
+                destRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+                destRadius = parseFloat(getComputedStyle(destImg).borderRadius) || 0;
+                targets = sampleImageToGlyphs(destImg, destRect, cell, toBg, accentHex);
               }
             }
+
+            idleRunning = false;
+            cancelAnimationFrame(rafRef.current);
+
+            if (!destRect || !targets.length) {
+              // Destination has no visible hero in first fold: fade curtain out cleanly
+              const fadeStart = performance.now();
+              setPhase('reveal');
+              const fadeOut = (now: number) => {
+                if (activeRunId.current !== runId) return;
+                const p = clamp01((now - fadeStart) / 320);
+                const k = 1 - easeInOutCubic(p);
+                renderFrame(ctx, lerpRgb(fromBg, toBg, p), k, k);
+                if (p < 1) {
+                  rafRef.current = requestAnimationFrame(fadeOut);
+                } else {
+                  cancelActive();
+                }
+              };
+              rafRef.current = requestAnimationFrame(fadeOut);
+              return;
+            }
+
+            // Pair live viewport particles with shuffled destination cover glyphs
+            shuffle(targets);
+            const destCx = destRect.left + destRect.width * 0.5;
+            const destCy = destRect.top + destRect.height * 0.5;
+            const maxDestDist = Math.hypot(vw * 0.5, vh * 0.5) || 1;
+            const count = Math.max(particles.length, targets.length);
+            const paired: ActiveParticle[] = new Array(count);
+
+            for (let i = 0; i < count; i++) {
+              const cur = particles[i];
+              const tgt = targets[i];
+              const fx = cur ? cur.x : Math.random() * vw;
+              const fy = cur ? cur.y : Math.random() * vh;
+              const tx = tgt ? tgt.x : fx + (Math.random() - 0.5) * 120;
+              const ty = tgt ? tgt.y : fy + (Math.random() - 0.5) * 120;
+              const distFromCenter = Math.hypot(fx - destCx, fy - destCy) / maxDestDist;
+
+              paired[i] = {
+                fx,
+                fy,
+                cx: (fx + tx) * 0.5 + (Math.random() - 0.5) * 200,
+                cy: (fy + ty) * 0.5 + (Math.random() - 0.5) * 200,
+                tx,
+                ty,
+                x: fx,
+                y: fy,
+                ch: cur ? cur.ch : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)],
+                targetCh: tgt ? tgt.ch : cur.ch,
+                fc: cur ? cur.fc : tgt.rgb,
+                tc: tgt ? tgt.rgb : cur.fc,
+                fa: cur ? cur.fa : 0,
+                ta: tgt ? tgt.alpha : 0,
+                // Outer particles converge slightly earlier toward center cover
+                delay: Math.min(0.28, (1 - clamp01(distFromCenter)) * 0.18 + 0.1 * Math.random()),
+              };
+            }
+            particles = paired;
+
+            setPhase('converge');
+            const convStart = performance.now();
+            let revealEntered = false;
+
+            const enterTick = (now: number) => {
+              if (activeRunId.current !== runId) return;
+              const elapsed = now - convStart;
+
+              if (elapsed < PHASE3_CONVERGE_MS) {
+                const p = clamp01(elapsed / PHASE3_CONVERGE_MS);
+                const bgColor = lerpRgb(fromBg, toBg, easeInOutCubic(clamp01(p / 0.45)));
+                const bgAlpha = 1 - easeInOutCubic(clamp01((p - 0.35) / 0.6));
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, vw, vh);
+                if (bgAlpha > 0.005) {
+                  ctx.globalAlpha = bgAlpha;
+                  ctx.fillStyle = bgColor;
+                  ctx.fillRect(0, 0, vw, vh);
+                }
+
+                ctx.font = glyphFont;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i < particles.length; i++) {
+                  const pt = particles[i];
+                  const localP = clamp01((p - pt.delay) / (1 - pt.delay));
+                  const t = easeInOutCubic(localP);
+                  const inv = 1 - t;
+                  pt.x = inv * inv * pt.fx + 2 * inv * t * pt.cx + t * t * pt.tx;
+                  pt.y = inv * inv * pt.fy + 2 * inv * t * pt.cy + t * t * pt.ty;
+                  const a = pt.fa + (pt.ta - pt.fa) * t;
+                  if (a < 0.02) continue;
+
+                  if (localP < 0.92 && Math.random() < 0.28) {
+                    pt.ch = SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+                  } else if (localP >= 0.92) {
+                    pt.ch = pt.targetCh;
+                  }
+
+                  ctx.globalAlpha = a;
+                  ctx.fillStyle = lerpRgb(pt.fc, pt.tc, t);
+                  ctx.fillText(pt.ch, pt.x, pt.y);
+                }
+                ctx.globalAlpha = 1;
+                rafRef.current = requestAnimationFrame(enterTick);
+                return;
+              }
+
+              // Phase 3B (260ms): Crossfade settled glyphs into crisp destination image
+              if (!revealEntered) {
+                revealEntered = true;
+                setPhase('reveal');
+                for (let i = 0; i < particles.length; i++) {
+                  particles[i].x = particles[i].tx;
+                  particles[i].y = particles[i].ty;
+                  particles[i].ch = particles[i].targetCh;
+                  particles[i].fc = particles[i].tc;
+                  particles[i].fa = particles[i].ta;
+                }
+              }
+
+              const rp = clamp01((elapsed - PHASE3_CONVERGE_MS) / PHASE3_REVEAL_MS);
+              const e = easeInOutCubic(rp);
+
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              ctx.clearRect(0, 0, vw, vh);
+              if (destImg && destRect) {
+                drawCroppedImage(ctx, destImg, destRect, destRadius, e);
+              }
+              if (1 - e > 0.01) {
+                ctx.font = glyphFont;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (let i = 0; i < particles.length; i++) {
+                  const pt = particles[i];
+                  const a = pt.fa * (1 - e);
+                  if (a < 0.02) continue;
+                  ctx.globalAlpha = a;
+                  ctx.fillStyle = `rgb(${pt.fc[0]},${pt.fc[1]},${pt.fc[2]})`;
+                  ctx.fillText(pt.ch, pt.x, pt.y);
+                }
+                ctx.globalAlpha = 1;
+              }
+
+              if (rp < 1) {
+                rafRef.current = requestAnimationFrame(enterTick);
+              } else {
+                // Hand back crisp real DOM image, then clear canvas cleanly
+                restoreHiddenImgs();
+                requestAnimationFrame(() => {
+                  if (activeRunId.current === runId) cancelActive();
+                });
+              }
+            };
+
+            rafRef.current = requestAnimationFrame(enterTick);
+          };
+
+          swapHandler = () => {
+            if (activeRunId.current !== runId) return;
+            if (swapHandler) {
+              document.removeEventListener('astro:after-swap', swapHandler);
+              swapHandler = null;
+            }
+            window.setTimeout(() => {
+              void beginConverge();
+            }, 40);
+          };
+          document.addEventListener('astro:after-swap', swapHandler);
+
+          // Route swap fires ONLY after the 900ms leave animation has sealed the viewport
+          navigate(href);
+        };
+
+        const leaveTick = (now: number) => {
+          if (activeRunId.current !== runId) return;
+          const elapsed = now - leaveStart;
+
+          // Overlap fast image dissolve (0..85ms) with smooth immediate particle scatter
+          const fadeP = easeOutCubic(elapsed / PHASE1_FADE_MS);
+          if (!scatterEntered && elapsed >= PHASE1_FADE_MS * 0.5) {
+            scatterEntered = true;
+            setPhase('scatter');
           }
 
-          // Re-materialize destination hero image as particles condense back into it (Beat 3)
-          if (lockedHeroRef.current) {
-            if (p >= 0.78) {
-              const fadeIn = Math.min(1, (p - 0.78) / 0.18);
-              lockedHeroRef.current.style.opacity = fadeIn.toFixed(3);
-            } else {
-              lockedHeroRef.current.style.opacity = '0';
-            }
-          }
+          const sp = clamp01(elapsed / PHASE1_SCATTER_MS);
+          const bgAlpha = easeOutCubic(clamp01((sp - 0.06) / 0.62));
 
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, vw, vh);
-
-            // 1. Clean matte Ksen dark scrim (#121316) with smooth hold across route swap
-            let scrimAlpha: number;
-            if (p < 0.22) {
-              scrimAlpha = (p / 0.22) * 0.93;
-            } else if (p < 0.78) {
-              scrimAlpha = 0.93;
-            } else {
-              scrimAlpha = Math.max(0, 0.93 * (1 - (p - 0.78) / 0.22));
-            }
-            ctx.fillStyle = `rgba(18, 19, 22, ${scrimAlpha.toFixed(3)})`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, vw, vh);
+          if (bgAlpha > 0.005) {
+            ctx.globalAlpha = bgAlpha;
+            ctx.fillStyle = fromBgStr;
             ctx.fillRect(0, 0, vw, vh);
-
-            // 2. Draw 3-beat dense-core ASCII & 45° hatched-square swarm
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            const swarmFadeIn = Math.min(1, p / 0.10);
-            const swarmFadeOut = p > 0.84 ? Math.max(0, 1 - (p - 0.84) / 0.16) : 1;
-            const baseParticleAlpha = swarmFadeIn * swarmFadeOut;
-            const shimmerTick = Math.floor(now / 110);
-
-            for (let i = 0; i < COUNT; i++) {
-              const pt = particles[i];
-              const sx = startRect.left + pt.u * startRect.width;
-              const sy = startRect.top + pt.v * startRect.height;
-              const tx = targetRect.left + pt.u * targetRect.width;
-              const ty = targetRect.top + pt.v * targetRect.height;
-
-              let tFlight: number;
-              let billow: number;
-              if (p < 0.24) {
-                const lp1 = Math.max(0, Math.min(1, (p - pt.stagger * 0.35) / (0.24 - pt.stagger * 0.35)));
-                const burst = 1 - Math.pow(1 - lp1, 4);
-                tFlight = burst * 0.45;
-                billow = burst;
-              } else if (p <= 0.60) {
-                // Beat 2 ("顿一下"): Suspended in mid-air with gentle zero-gravity breathing float
-                tFlight = 0.45;
-                billow = 1.0;
-              } else {
-                const lp3 = Math.max(0, Math.min(1, (p - 0.60 - pt.stagger * 0.35) / (0.34 - pt.stagger * 0.35)));
-                const pull = easeInOutCubic(lp3);
-                tFlight = 0.45 + pull * 0.55;
-                billow = 1.0 - pull;
-              }
-
-              // Subtle zero-gravity drift during the hold beat
-              const holdFloat = p >= 0.22 && p <= 0.64 ? Math.sin(now * 0.0055 + i * 0.7) * 3.5 : 0;
-              const holdFloatY = p >= 0.22 && p <= 0.64 ? Math.cos(now * 0.0048 + i * 0.9) * 3.5 : 0;
-
-              const px = sx + (tx - sx) * tFlight + pt.bx * billow + holdFloat;
-              const py = sy + (ty - sy) * tFlight + pt.by * billow + holdFloatY;
-
-              if (px < -20 || px > vw + 20 || py < -20 || py > vh + 20) continue;
-
-              const pAlpha = baseParticleAlpha * (0.68 + 0.32 * billow);
-
-              if (pt.isHatched) {
-                drawHatchedSquare(
-                  ctx,
-                  px,
-                  py,
-                  10,
-                  pt.color === '#E2ECF8' ? '#94A3B8' : pt.color,
-                  pAlpha * 0.85
-                );
-              } else {
-                // Subtle glyph shimmer on ~12% of glyphs during the suspended hold beat
-                const glyph =
-                  p >= 0.24 && p <= 0.60 && i % 8 === 0
-                    ? GLYPH_SET[(i + shimmerTick) % GLYPH_SET.length]
-                    : pt.glyph;
-                ctx.globalAlpha = pAlpha;
-                ctx.fillStyle = pt.color;
-                ctx.font = `600 ${pt.size}px "JetBrains Mono", monospace`;
-                ctx.fillText(glyph, px, py);
-              }
-            }
-            ctx.globalAlpha = 1;
           }
 
-          if (p < 1) {
-            rafRef.current = requestAnimationFrame(tick);
+          if (sourceImg && fadeP < 0.995) {
+            drawCroppedImage(ctx, sourceImg, startRect, sourceRadius, 1 - fadeP);
+          }
+
+          ctx.font = glyphFont;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          for (let i = 0; i < particles.length; i++) {
+            const pt = particles[i];
+            const localP = clamp01((sp - pt.delay) / (1 - pt.delay));
+            const t = easeOutCubic(localP);
+            const inv = 1 - t;
+            pt.x = inv * inv * pt.fx + 2 * inv * t * pt.cx + t * t * pt.tx;
+            pt.y = inv * inv * pt.fy + 2 * inv * t * pt.cy + t * t * pt.ty;
+            if (localP > 0.04 && localP < 0.94 && Math.random() < 0.3) {
+              pt.ch = SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+            }
+            const a = pt.fa * Math.min(1, fadeP * 1.15);
+            if (a < 0.02) continue;
+            ctx.globalAlpha = a;
+            ctx.fillStyle = `rgb(${pt.fc[0]},${pt.fc[1]},${pt.fc[2]})`;
+            ctx.fillText(pt.ch, pt.x, pt.y);
+          }
+          ctx.globalAlpha = 1;
+
+          if (sp < 1) {
+            rafRef.current = requestAnimationFrame(leaveTick);
           } else {
-            restoreHero();
-            setMode('idle');
+            startIdleAndSwap();
           }
         };
 
-        rafRef.current = requestAnimationFrame(tick);
+        rafRef.current = requestAnimationFrame(leaveTick);
       });
+    };
+
+    const findSourceImage = (anchor: HTMLAnchorElement, target: HTMLElement | null): HTMLImageElement | null => {
+      const candidates = [
+        target?.closest('img') as HTMLImageElement | null,
+        anchor.querySelector('img') as HTMLImageElement | null,
+        anchor.closest('.group')?.querySelector('img') as HTMLImageElement | null,
+        document.querySelector('[data-ksen-preview-img]') as HTMLImageElement | null,
+      ];
+      for (const img of candidates) {
+        if (img && img.complete && img.naturalWidth > 0 && isUsableRect(img.getBoundingClientRect())) {
+          return img;
+        }
+      }
+      return null;
     };
 
     const onClick = (e: MouseEvent) => {
@@ -468,11 +923,8 @@ export function PageTransitionEngine() {
       }
       if (url.origin !== window.location.origin) return;
       if (url.pathname.startsWith('/demos/')) return;
-      if (url.pathname === window.location.pathname && url.hash) return;
       if (url.pathname === window.location.pathname) return;
-
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -488,43 +940,44 @@ export function PageTransitionEngine() {
         targetProjectSlug ||
         (targetCaseMatch && !/^\/projects\/[^/]+\/process/.test(url.pathname) ? targetCaseMatch[1] : null);
       const targetProcessMatch = url.pathname.match(/^\/projects\/([^/]+)\/process\/?$/);
+      const isReturningToProjectList =
+        !!currentSlug && !isCurrentlyInProcess && /^\/projects\/?$/.test(url.pathname);
 
-      // Mode A: Entering a project -> Ksen Image-to-Image Particle Swarm + Gradient + Converge-Back-to-Image
+      // Mode A1: Entering a project -> Pixel-sampled glyph transition
       if (targetSlug && !(isCurrentlyInProcess && currentSlug === targetSlug)) {
-        const directImg =
-          (target?.closest('img') as HTMLImageElement | null) ||
-          (anchor.querySelector('img') as HTMLImageElement | null);
-        const previewImg = document.querySelector('[data-ksen-preview-img]') as HTMLImageElement | null;
+        const srcImg = findSourceImage(anchor, target);
         const bookStage = anchor.closest('#monograph')?.querySelector('[data-ksen-book-stage]') as HTMLElement | null;
+        const startRect = srcImg
+          ? srcImg.getBoundingClientRect()
+          : bookStage && isUsableRect(bookStage.getBoundingClientRect(), 80, 60)
+            ? bookStage.getBoundingClientRect()
+            : anchor.getBoundingClientRect();
 
-        let startRect = anchor.getBoundingClientRect();
-        if (directImg && directImg.getBoundingClientRect().width > 60) {
-          startRect = directImg.getBoundingClientRect();
-        } else if (previewImg && previewImg.getBoundingClientRect().width > 80) {
-          startRect = previewImg.getBoundingClientRect();
-        } else if (bookStage && bookStage.getBoundingClientRect().width > 80) {
-          startRect = bookStage.getBoundingClientRect();
-        }
-
-        runKsenSwarmToImageTransition(url.pathname + url.search + url.hash, targetSlug, startRect);
+        runGlyphTransition(url.pathname + url.search + url.hash, targetSlug, srcImg, startRect, 'enter');
         return;
       }
 
-      // Mode B1: Entering /process -> Project representative color spiral
+      // Mode A2: Returning from a project detail page to /projects
+      if (isReturningToProjectList && currentSlug) {
+        const heroImg = document.querySelector('[data-hero-stage] img') as HTMLImageElement | null;
+        const usableHero =
+          heroImg && heroImg.complete && heroImg.naturalWidth > 0 && isUsableRect(heroImg.getBoundingClientRect())
+            ? heroImg
+            : null;
+        const startRect = usableHero ? usableHero.getBoundingClientRect() : anchor.getBoundingClientRect();
+        runGlyphTransition(url.pathname + url.search + url.hash, currentSlug, usableHero, startRect, 'return');
+        return;
+      }
+
+      // Mode B: SVG Spiral Brush Wipe for /process & top-level navigation
       if (targetProcessMatch) {
-        const pSlug = targetProcessMatch[1];
-        const col = PROJECT_TRANSITION_MAP[pSlug]?.lineColor || '#0038FF';
-        runSpiralWipe(url.pathname + url.search + url.hash, col);
+        runSpiralWipe(url.pathname + url.search + url.hash, PROJECT_LINE_COLOR[targetProcessMatch[1]] || '#0038FF');
         return;
       }
-
-      // Mode B2: Cutting OUT from a project -> Project representative color spiral
-      if (currentSlug && PROJECT_TRANSITION_MAP[currentSlug]) {
-        runSpiralWipe(url.pathname + url.search + url.hash, PROJECT_TRANSITION_MAP[currentSlug].lineColor);
+      if (currentSlug && PROJECT_LINE_COLOR[currentSlug]) {
+        runSpiralWipe(url.pathname + url.search + url.hash, PROJECT_LINE_COLOR[currentSlug]);
         return;
       }
-
-      // Mode B3: Base top-level navigation -> #0038FF cobalt blue spiral
       runSpiralWipe(url.pathname + url.search + url.hash, '#0038FF');
     };
 
@@ -538,8 +991,13 @@ export function PageTransitionEngine() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      {/* Mode B: Extrafazant Coiled SVG Spiral Brush Wipe */}
+    <div
+      aria-hidden="true"
+      data-transition-mode={mode}
+      data-transition-phase={phase}
+      style={{ width: '100vw', height: '100vh' }}
+      className="pointer-events-none fixed inset-0 z-[10000] overflow-hidden"
+    >
       <svg
         viewBox="0 0 1000 1000"
         preserveAspectRatio="none"
@@ -556,10 +1014,10 @@ export function PageTransitionEngine() {
         />
       </svg>
 
-      {/* Mode A: Ksen Image-to-Image Particle Swarm + Gradient Glow */}
       <canvas
         ref={codeCanvasRef}
-        className={`fixed inset-0 z-20 h-full w-full ${mode === 'code' ? 'block' : 'hidden'}`}
+        style={{ width: '100vw', height: '100vh' }}
+        className={`fixed inset-0 z-20 ${mode === 'code' ? 'block' : 'hidden'}`}
       />
     </div>
   );

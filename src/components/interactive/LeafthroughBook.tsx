@@ -1,4 +1,5 @@
 import React, { Component, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { LeafThrough, type LeafThroughHandle, type PageChangeDetail } from 'leafthrough/react';
 import type { CaseStudy } from '../../data/projects';
 import { useLang } from '../../lib/useLang';
@@ -33,6 +34,78 @@ export function LeafthroughBook({ projects }: Props) {
   const [mounted, setMounted] = useState(false);
   const [webglError, setWebglError] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [viewMode, setViewMode] = useState<'book' | 'list'>('book');
+  const previewBoxRef = useRef<HTMLDivElement | null>(null);
+  const previewImgRef = useRef<HTMLImageElement | null>(null);
+  const listWrapRef = useRef<HTMLOListElement | null>(null);
+
+  useEffect(() => {
+    if (viewMode !== 'list') return;
+    const box = previewBoxRef.current;
+    const img = previewImgRef.current;
+    const list = listWrapRef.current;
+    if (!box || !img || !list) return;
+
+    const qx = gsap.quickTo(box, 'x', { duration: 0.45, ease: 'power3' });
+    const qy = gsap.quickTo(box, 'y', { duration: 0.45, ease: 'power3' });
+    const qrot = gsap.quickTo(box, 'rotation', { duration: 0.7, ease: 'power3' });
+    gsap.set(box, { rotation: -4, scale: 0.65, autoAlpha: 0 });
+
+    let lastX = 0;
+    let rotTimer = 0;
+    let activeRow: HTMLElement | null = null;
+
+    const toggleShow = (on: boolean) =>
+      gsap.to(box, {
+        scale: on ? 1 : 0.65,
+        autoAlpha: on ? 1 : 0,
+        duration: on ? 0.36 : 0.22,
+        ease: on ? 'expo.out' : 'power2.in',
+        overwrite: 'auto',
+      });
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      const row = (document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-sb-work-row]') as HTMLElement | null);
+      if (row !== activeRow) {
+        activeRow?.classList.remove('is-active');
+        activeRow = row;
+        if (!row) {
+          toggleShow(false);
+        } else {
+          row.classList.add('is-active');
+          const src = row.dataset.image || '';
+          if (src && img.getAttribute('src') !== src) img.src = src;
+          gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 0.65, ease: 'expo.out' });
+          toggleShow(true);
+        }
+      }
+      const w = box.offsetWidth || 380;
+      const h = box.offsetHeight || 220;
+      const px = e.clientX + 36 + w <= window.innerWidth - 16 ? e.clientX + 36 : Math.max(16, e.clientX - 36 - w);
+      const py = gsap.utils.clamp(16, Math.max(16, window.innerHeight - h - 16), e.clientY - h * 0.52);
+      qx(px);
+      qy(py);
+      qrot(-4 + gsap.utils.clamp(-9, 9, (e.clientX - lastX) * 0.38));
+      lastX = e.clientX;
+      window.clearTimeout(rotTimer);
+      rotTimer = window.setTimeout(() => qrot(-4), 130);
+    };
+
+    const onLeave = () => {
+      activeRow?.classList.remove('is-active');
+      activeRow = null;
+      toggleShow(false);
+    };
+
+    list.addEventListener('pointermove', onMove);
+    list.addEventListener('pointerleave', onLeave);
+    return () => {
+      window.clearTimeout(rotTimer);
+      list.removeEventListener('pointermove', onMove);
+      list.removeEventListener('pointerleave', onLeave);
+    };
+  }, [viewMode]);
 
   useEffect(() => {
     setMounted(true);
@@ -92,13 +165,78 @@ export function LeafthroughBook({ projects }: Props) {
           </h2>
         </div>
 
-        <a
-          href="/projects"
-          className="inline-flex w-fit items-center gap-1.5 font-mono text-xs font-medium text-[#141413] underline decoration-[#C8C3B8] underline-offset-4 transition-colors hover:decoration-[#141413]"
-        >
-          {lang === 'zh' ? `全部项目 (0${projects.length}) →` : `All Projects (0${projects.length}) →`}
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex rounded-full border border-[#DDD6C7] bg-white p-1 font-mono text-[11px] font-semibold">
+            <button
+              type="button"
+              onClick={() => setViewMode('book')}
+              className={`rounded-full px-3 py-1 transition-colors ${
+                viewMode === 'book' ? 'bg-[#141413] text-white' : 'text-[#6E6C65] hover:text-[#141413]'
+              }`}
+            >
+              {lang === 'zh' ? '3D 画册' : '3D Monograph'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              className={`rounded-full px-3 py-1 transition-colors ${
+                viewMode === 'list' ? 'bg-[#0038FF] text-white' : 'text-[#6E6C65] hover:text-[#141413]'
+              }`}
+            >
+              {lang === 'zh' ? '极简索引' : 'Quick Index'}
+            </button>
+          </div>
+          <a
+            href="/projects"
+            className="inline-flex w-fit items-center gap-1.5 font-mono text-xs font-medium text-[#141413] underline decoration-[#C8C3B8] underline-offset-4 transition-colors hover:decoration-[#141413]"
+          >
+            {lang === 'zh' ? `全部项目 (0${projects.length}) →` : `All Projects (0${projects.length}) →`}
+          </a>
+        </div>
       </div>
+
+      {viewMode === 'list' ? (
+        <div className="relative">
+          <ol ref={listWrapRef} className="m-0 list-none border-b border-[#141413]/15 p-0">
+            {projects.map((p) => (
+              <li
+                key={p.slug}
+                data-sb-work-row
+                data-image={p.cardImage}
+                className="border-t border-[#141413]/15 transition-colors [&.is-active_a]:pl-4 [&.is-active_a]:text-[#0038FF]"
+              >
+                <a
+                  href={`/projects/${p.slug}`}
+                  data-project-link={p.slug}
+                  className="grid grid-cols-[1fr_auto] items-baseline gap-4 py-5 transition-all duration-300 md:grid-cols-[minmax(max-content,1fr)_auto_4rem]"
+                >
+                  <span className="font-display text-2xl font-bold tracking-tight sm:text-4xl">
+                    <span className="mr-3 font-mono text-xs font-medium text-[#6E6C65]">{p.order}</span>
+                    {p.shortTitle}
+                  </span>
+                  <span className="hidden flex-wrap justify-end gap-1.5 font-mono text-[11px] md:flex">
+                    {p.tools.slice(0, 4).map((t) => (
+                      <span key={t} className="rounded-full border border-[#141413]/15 bg-white px-2.5 py-0.5 text-[#3E3D39]">
+                        {t}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="text-right font-mono text-xs text-[#6E6C65]">{p.year}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+
+          <div
+            ref={previewBoxRef}
+            aria-hidden="true"
+            className="pointer-events-none fixed left-0 top-0 z-30 hidden aspect-[16/10] w-[min(36vw,440px)] overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl md:block"
+          >
+            <img ref={previewImgRef} alt="" className="h-full w-full object-cover" />
+          </div>
+        </div>
+      ) : (
+        <>
 
       {/* Real WebGL Three.js Leafthrough Magazine Stage */}
       <div data-ksen-book-stage className="relative mx-auto w-full py-2">
@@ -198,10 +336,22 @@ export function LeafthroughBook({ projects }: Props) {
         </div>
       </div>
 
-      {/* 01–08 Quick-Jump Strip */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Project quick jump">
+      {/* 01–08 Compact Single-Row Quick-Jump Strip (never wraps to 2 awkward rows on desktop) */}
+      <div
+        className="mt-4 flex flex-nowrap items-center justify-start gap-1.5 overflow-x-auto pb-1 lg:justify-between"
+        role="tablist"
+        aria-label="Project quick jump"
+      >
         {projects.map((p, i) => {
           const active = i === activeIdx;
+          const compactLabel =
+            p.slug === 'bus-station'
+              ? 'First Aid Kit'
+              : p.slug === 'balenciaga-cacao'
+                ? 'Cacao'
+                : p.slug === 'campus-fire-vr'
+                  ? 'Fire VR'
+                  : p.shortTitle;
           return (
             <button
               key={p.slug}
@@ -209,19 +359,21 @@ export function LeafthroughBook({ projects }: Props) {
               role="tab"
               aria-selected={active}
               onClick={() => jumpToProject(i)}
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs transition-all ${
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-all ${
                 active
                   ? 'border-[#141413] bg-[#141413] text-[#F7F6F2]'
                   : 'border-[#DDD6C7] bg-white text-[#3E3D39] hover:border-[#141413]'
               }`}
             >
-              <span className="h-2.5 w-2.5 rounded-full border border-black/10" style={{ backgroundColor: p.theme.primary }} />
-              <span>{p.order}</span>
-              <span className="hidden sm:inline">{p.shortTitle}</span>
+              <span className="h-2 w-2 shrink-0 rounded-full border border-black/10" style={{ backgroundColor: p.theme.primary }} />
+              <span className="font-semibold">{p.order}</span>
+              <span>{compactLabel}</span>
             </button>
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }

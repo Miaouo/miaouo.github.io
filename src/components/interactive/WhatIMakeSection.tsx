@@ -61,103 +61,32 @@ const POLAROIDS_RIGHT = [
   },
 ];
 
-/** Bright Extrafazant-inspired animated isometric geometric block tower for CODE card */
-function ExtrafazantIsometricCodePoster() {
-  const [hoverShift, setHoverShift] = useState({ x: 0, y: 0 });
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    let start = performance.now();
-    const loop = (now: number) => {
-      setTick((now - start) / 1000);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const layers = [
-    { left: '#0038FF', right: '#0F172A', top: '#38BDF8', dy: 0 },
-    { left: '#10B981', right: '#065F46', top: '#6EE7B7', dy: 24 },
-    { left: '#FF5A00', right: '#9A3412', top: '#FFB400', dy: 48 },
-    { left: '#F3F2EC', right: '#0038FF', top: '#93C5FD', dy: 72 },
-    { left: '#141413', right: '#FF77CD', top: '#FBCFE8', dy: 96 },
-    { left: '#0038FF', right: '#10B981', top: '#A7F3D0', dy: 120 },
-  ];
-
+/** Real project visual showcase for CODE card (replaces code-drawn geometric graphic) */
+function RealCodeWorksPoster() {
   return (
-    <div
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        setHoverShift({
-          x: ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 14,
-          y: ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 10,
-        });
-      }}
-      onMouseLeave={() => setHoverShift({ x: 0, y: 0 })}
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#F3F2EC] p-3 text-[#141413]"
-    >
-      {/* Subtle geometric dot matrix */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-35"
-        style={{
-          backgroundImage: 'radial-gradient(#CBD5E1 1px, transparent 1px)',
-          backgroundSize: '14px 14px',
-        }}
-      />
-
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#FFF6F0] p-3 text-[#141413]">
       <div className="relative z-10 flex items-center justify-between">
         <span className="bg-[#FF5A00] px-2 py-0.5 font-mono text-[9px] font-bold text-white">
-          INTERACTIVE
+          LIVE CODE
         </span>
         <span className="font-mono text-[9px] font-bold text-[#141413]">D3 · P5 · VR</span>
       </div>
 
-      {/* Animated Isometric Stacked Geometric Tower */}
-      <div className="relative z-10 flex flex-1 items-center justify-center">
-        <svg viewBox="0 0 220 220" className="h-44 w-44 drop-shadow-md sm:h-48 sm:w-48">
-          {/* Top Isometric Cap */}
-          <polygon
-            points="110,18 164,46 110,74 56,46"
-            fill="#10B981"
-            stroke="#141413"
-            strokeWidth="2"
+      <div className="relative z-10 my-2 grid flex-1 grid-rows-2 gap-2">
+        <div className="overflow-hidden border-2 border-[#FF5A00] bg-white p-1 shadow-sm transition-transform duration-500 group-hover:-translate-y-1">
+          <img
+            src="/images/projects/cleanzone/smart-recommendations.webp"
+            alt="CleanZone Live Telemetry Dashboard"
+            className="h-full w-full object-cover"
           />
-          {layers.map((l, i) => {
-            const glideX = Math.sin(tick * 2.1 + i * 0.85) * 7 + hoverShift.x * ((i % 2 === 0 ? 1 : -1) * 0.45);
-            const glideY = l.dy + Math.cos(tick * 1.6 + i) * 1.5 + hoverShift.y * 0.2;
-            const y0 = 46 + glideY;
-            return (
-              <g key={i} transform={`translate(${glideX.toFixed(2)}, 0)`}>
-                {/* Left isometric face */}
-                <polygon
-                  points={`56,${y0} 110,${y0 + 28} 110,${y0 + 50} 56,${y0 + 22}`}
-                  fill={l.left}
-                  stroke="#141413"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                />
-                {/* Right isometric face */}
-                <polygon
-                  points={`110,${y0 + 28} 164,${y0} 164,${y0 + 22} 110,${y0 + 50}`}
-                  fill={l.right}
-                  stroke="#141413"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                />
-                {/* Top highlight lip */}
-                <polygon
-                  points={`110,${y0 - 2} 164,${y0} 110,${y0 + 28} 56,${y0}`}
-                  fill={l.top}
-                  opacity="0.35"
-                />
-              </g>
-            );
-          })}
-        </svg>
+        </div>
+        <div className="overflow-hidden border border-black/15 bg-black p-1 shadow-sm transition-transform duration-500 group-hover:translate-y-1">
+          <img
+            src="/images/projects/campus-fire-vr/hero-corridor-fire.webp"
+            alt="EmberEscape Unity SteamVR"
+            className="h-full w-full object-cover"
+          />
+        </div>
       </div>
 
       <div className="relative z-10 flex items-center justify-between bg-white/95 px-2.5 py-1 font-mono text-[9px] font-bold text-[#FF5A00]">
@@ -168,16 +97,52 @@ function ExtrafazantIsometricCodePoster() {
   );
 }
 
+const REAL_WORLD_CARDS = [
+  ...POLAROIDS_LEFT.map((p, i) => ({
+    ...p,
+    badgePos: '-top-5 -left-2' as const,
+    spreadDesktop: i === 0 ? { left: 5, top: 3, rot: -4 } : { left: 8, top: 44, rot: 3 },
+  })),
+  ...POLAROIDS_RIGHT.map((p, i) => ({
+    ...p,
+    badgePos: '-top-5 -right-2' as const,
+    spreadDesktop: i === 0 ? { left: 56, top: 2, rot: 4 } : { left: 57, top: 43, rot: -3 },
+  })),
+];
+
 export function WhatIMakeSection() {
   const lang = useLang();
   const [modal, setModal] = useState<ModalType>(null);
   const fanRowRef = useRef<HTMLDivElement | null>(null);
-  const polaroidRef = useRef<HTMLDivElement | null>(null);
+  const makeTitleRef = useRef<HTMLHeadingElement | null>(null);
+  const deskSectionRef = useRef<HTMLDivElement | null>(null);
+  const deskPinRef = useRef<HTMLDivElement | null>(null);
+  const deskRibbonRef = useRef<SVGPathElement | null>(null);
+  const deskTableRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
+      // Character-by-character scroll lift on "WHAT I MAKE" heading (diegogomes-style)
+      const heading = makeTitleRef.current;
+      if (heading) {
+        const chars = heading.querySelectorAll<HTMLElement>('[data-make-ch]');
+        if (chars.length) {
+          gsap.fromTo(
+            chars,
+            { yPercent: 115, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.68,
+              stagger: 0.032,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: heading, start: 'top 86%', once: true, refreshPriority: 45 },
+            }
+          );
+        }
+      }
       const row = fanRowRef.current;
       if (row) {
         const cards = row.querySelectorAll('[data-fan-card]');
@@ -190,7 +155,7 @@ export function WhatIMakeSection() {
               rotate: -3.5,
               y: 0,
               ease: 'none',
-              scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 36%', scrub: 0.5 },
+              scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 36%', scrub: 0.5, refreshPriority: 44 },
             }
           );
           gsap.fromTo(
@@ -200,7 +165,7 @@ export function WhatIMakeSection() {
               y: 0,
               scale: 1,
               ease: 'none',
-              scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 36%', scrub: 0.5 },
+              scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 36%', scrub: 0.5, refreshPriority: 44 },
             }
           );
           gsap.fromTo(
@@ -211,37 +176,75 @@ export function WhatIMakeSection() {
               rotate: 3.5,
               y: 0,
               ease: 'none',
-              scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 36%', scrub: 0.5 },
+              scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 36%', scrub: 0.5, refreshPriority: 44 },
             }
           );
         }
       }
 
-      // Opposing vertical parallax on Extrafazant Polaroid columns
-      const pWrap = polaroidRef.current;
-      if (pWrap) {
-        const leftCol = pWrap.querySelector('[data-polaroid-left]');
-        const rightCol = pWrap.querySelector('[data-polaroid-right]');
-        if (leftCol && rightCol) {
-          gsap.fromTo(
-            leftCol,
-            { y: 36 },
-            {
-              y: -32,
-              ease: 'none',
-              scrollTrigger: { trigger: pWrap, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-            }
-          );
-          gsap.fromTo(
-            rightCol,
-            { y: -24 },
-            {
-              y: 44,
-              ease: 'none',
-              scrollTrigger: { trigger: pWrap, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-            }
-          );
-        }
+      // Fuse sbwebdesign "Jede davon von Hand" pinned scroll-spread with Mia's 4 real-world polaroids + stickers
+      const deskSec = deskSectionRef.current;
+      const deskPin = deskPinRef.current;
+      const deskRibbon = deskRibbonRef.current;
+      const deskTable = deskTableRef.current;
+      if (deskSec && deskPin && deskTable) {
+        const prints = Array.from(deskTable.querySelectorAll<HTMLElement>('[data-real-print]'));
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 900px)', () => {
+          const ribLen = deskRibbon ? deskRibbon.getTotalLength() : 0;
+          if (deskRibbon && ribLen > 0) {
+            deskRibbon.style.strokeDasharray = `${ribLen} ${ribLen}`;
+            deskRibbon.style.strokeDashoffset = `${ribLen}`;
+          }
+          prints.forEach((el, i) => {
+            gsap.set(el, {
+              left: '50%',
+              top: '50%',
+              xPercent: -50,
+              yPercent: -50,
+              rotation: (i % 2 === 0 ? -1 : 1) * (3 + i * 2.5),
+              zIndex: i + 1,
+            });
+          });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: deskSec,
+              pin: deskPin,
+              pinSpacing: true,
+              start: 'top top',
+              end: '+=125%',
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+              refreshPriority: 40,
+            },
+          });
+
+          if (deskRibbon && ribLen > 0) {
+            tl.to(deskRibbon, { strokeDashoffset: 0, duration: 1, ease: 'none' }, 0);
+          }
+
+          prints.forEach((el, i) => {
+            const target = REAL_WORLD_CARDS[i].spreadDesktop;
+            tl.to(
+              el,
+              {
+                left: `${target.left}%`,
+                top: `${target.top}%`,
+                xPercent: 0,
+                yPercent: 0,
+                rotation: target.rot,
+                duration: 1,
+                ease: 'power3.inOut',
+              },
+              i * 0.08
+            );
+          });
+
+          return () => {
+            prints.forEach((el) => gsap.set(el, { clearProps: 'all' }));
+          };
+        });
       }
     });
 
@@ -260,7 +263,7 @@ export function WhatIMakeSection() {
   return (
     <div className="w-full space-y-24">
       {/* Part A: Extrafazant "WAT WE DOEN" 3 Bold Color-Bordered Posters + Orbiting Lines & Stickers */}
-      <div className="relative">
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative mb-10 text-center">
           <div className="pointer-events-none hidden md:block absolute -top-4 left-12 -rotate-12">
             <MiaOvalBadgeSvg className="w-20 h-14 drop-shadow-md" />
@@ -272,8 +275,26 @@ export function WhatIMakeSection() {
           <p className="font-art text-xl italic text-[#3E3D39]">
             {lang === 'zh' ? '核心能力' : 'What I Do'}
           </p>
-          <h2 className="mt-1 font-display text-4xl font-black tracking-tight text-[#141413] sm:text-5xl">
-            WHAT I <span className="font-art font-normal">MAKE</span>
+          <h2
+            ref={makeTitleRef}
+            className="mt-1 font-display text-4xl font-black tracking-tight text-[#141413] sm:text-5xl"
+          >
+            {[...'WHAT I '].map((ch, idx) => (
+              <span key={`a-${idx}`} className="inline-block overflow-hidden align-bottom">
+                <span data-make-ch className="inline-block">
+                  {ch === ' ' ? '\u00A0' : ch}
+                </span>
+              </span>
+            ))}
+            <span className="font-art font-normal">
+              {[...'MAKE'].map((ch, idx) => (
+                <span key={`b-${idx}`} className="inline-block overflow-hidden align-bottom">
+                  <span data-make-ch className="inline-block">
+                    {ch}
+                  </span>
+                </span>
+              ))}
+            </span>
           </h2>
         </div>
 
@@ -368,8 +389,8 @@ export function WhatIMakeSection() {
               onClick={() => setModal('code')}
               className="group relative flex flex-col overflow-hidden bg-[#FF5A00] p-3.5 pb-6 text-left text-white shadow-[0_24px_45px_-20px_rgba(255,90,0,0.45)] transition-shadow duration-300 hover:z-10 hover:shadow-2xl"
             >
-              <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#F3F2EC]">
-                <ExtrafazantIsometricCodePoster />
+              <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#FFF6F0]">
+                <RealCodeWorksPoster />
               </div>
               <div className="mt-5 px-2 text-center">
                 <p className="font-display text-3xl font-black tracking-tight">CODE</p>
@@ -409,111 +430,113 @@ export function WhatIMakeSection() {
         </div>
       </div>
 
-      {/* Part B: Extrafazant Staggered Polaroid Collage + Bubble Tags + Overlapping Bird Club Sticker */}
-      <div className="relative mx-auto max-w-5xl border-t border-[#DDD6C7] pt-16">
-        <div className="relative mb-12 text-center">
-          <p className="font-art text-xl italic text-[#3E3D39]">
-            {lang === 'zh' ? '屏幕之外，动手造物' : 'Beyond the Screen'}
-          </p>
-          <h2 className="mt-1 font-display text-4xl font-black tracking-tight text-[#141413] sm:text-5xl">
-            IN THE REAL <span className="font-art font-normal">WORLD</span>
-          </h2>
+      {/* Part B: "IN THE REAL WORLD" × sbwebdesign "Jede davon von Hand" Pinned Scroll-Spreading Polaroid Desk (All Stickers Preserved!) */}
+      <div
+        ref={deskSectionRef}
+        className="relative w-full border-t border-[#DDD6C7] bg-[#EFECE6]"
+      >
+        <div
+          ref={deskPinRef}
+          className="relative w-full overflow-hidden bg-[#EFECE6] px-5 py-14 sm:px-8 lg:h-[100svh] lg:pt-20 lg:pb-8"
+        >
+          <svg
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+          >
+            <path
+              ref={deskRibbonRef}
+              d="M1480 -40 C1220 190 1300 390 1000 520 C700 650 380 510 180 720 C60 840 40 920 -100 980"
+              stroke="#0038FF"
+              strokeWidth={44}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ vectorEffect: 'non-scaling-stroke', opacity: 0.78 }}
+            />
+          </svg>
 
-          {/* Rotating Extrafazant Circular Stamp */}
+          <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col">
+
+          <div className="relative z-10 mb-6 flex flex-wrap items-end justify-between gap-4 lg:mb-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#52504A]">
+                // {lang === 'zh' ? '屏幕之外 · 每一件都亲手打磨' : 'BEYOND THE SCREEN · EVERY PIECE BY HAND'}
+              </p>
+              <h2 className="mt-1.5 font-display text-4xl font-black tracking-tight text-[#141413] sm:text-6xl">
+                IN THE REAL <span className="font-art font-normal italic">WORLD</span>
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex h-16 w-16 items-center justify-center rounded-full bg-[#C7D2FE] text-[#0038FF] shadow-md animate-[spin_20s_linear_infinite]"
+              >
+                <svg viewBox="0 0 100 100" className="h-full w-full">
+                  <defs>
+                    <path id="realWorldCircle" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+                  </defs>
+                  <text fill="currentColor" fontSize="9.5" fontWeight="800" letterSpacing="2" className="font-mono uppercase">
+                    <textPath href="#realWorldCircle">FIELD TESTED · SYDNEY · </textPath>
+                  </text>
+                </svg>
+              </div>
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block rotate-3 rounded-full border-2 border-[#FF5A00] bg-[#FFB400] px-3 py-1 font-mono text-[10px] font-black tracking-wider text-[#141413] shadow-md"
+              >
+                DMAF LAB CERTIFIED
+              </span>
+            </div>
+          </div>
+
           <div
-            aria-hidden="true"
-            className="hidden sm:flex absolute -top-3 left-4 h-20 w-20 items-center justify-center rounded-full bg-[#C7D2FE] text-[#0038FF] shadow-md animate-[spin_20s_linear_infinite]"
+            ref={deskTableRef}
+            className="relative z-10 grid flex-1 grid-cols-1 gap-8 md:grid-cols-2 lg:block lg:min-h-0"
           >
-            <svg viewBox="0 0 100 100" className="h-full w-full">
-              <defs>
-                <path id="realWorldCircle" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
-              </defs>
-              <text fill="currentColor" fontSize="9.5" fontWeight="800" letterSpacing="2" className="font-mono uppercase">
-                <textPath href="#realWorldCircle">FIELD TESTED · SYDNEY · </textPath>
-              </text>
-            </svg>
-          </div>
+            {/* Center Overlapping Pink Bird Club Sticker */}
+            <div className="pointer-events-none hidden lg:block absolute top-1/2 left-1/2 z-30 -translate-x-1/2 -translate-y-1/2">
+              <PinkBirdClubSvg className="h-28 w-40 drop-shadow-xl" />
+            </div>
 
-          <span
-            aria-hidden="true"
-            className="hidden sm:inline-block absolute top-2 right-6 rotate-6 rounded-full border-2 border-[#FF5A00] bg-[#FFB400] px-3 py-1 font-mono text-[10px] font-black tracking-wider text-[#141413] shadow-md"
-          >
-            DMAF LAB CERTIFIED
-          </span>
-        </div>
-
-        <div ref={polaroidRef} className="relative grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
-          {/* Center Overlapping Extrafazant Pink Bird Club Sticker bridging both columns */}
-          <div className="pointer-events-none hidden md:block absolute top-[46%] left-1/2 z-30 -translate-x-1/2 -translate-y-1/2">
-            <PinkBirdClubSvg className="w-36 h-26 drop-shadow-xl" />
-          </div>
-
-          <div data-polaroid-left className="space-y-12">
-            {POLAROIDS_LEFT.map((p) => (
+            {REAL_WORLD_CARDS.map((p, idx) => (
               <figure
                 key={p.src}
+                data-real-print
                 data-zoom
                 data-caption-en={p.descEn}
                 data-caption-zh={p.descZh}
-                className={`group relative overflow-visible cursor-pointer bg-white p-3.5 pb-6 shadow-[0_20px_50px_-24px_rgba(20,20,19,0.28)] transition-all duration-300 ${p.tilt} hover:rotate-0 hover:-translate-y-1`}
+                className={`group relative overflow-visible cursor-pointer bg-white p-3 pb-4 shadow-[0_22px_50px_-20px_rgba(20,20,19,0.28)] transition-shadow duration-300 hover:z-[60]! hover:shadow-[0_36px_75px_-18px_rgba(20,20,19,0.42)] lg:absolute lg:w-[min(34vw,380px)] ${p.tilt}`}
               >
-                <div className="pointer-events-none absolute -top-6 -left-3 z-20 drop-shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                <div className={`pointer-events-none absolute ${p.badgePos} z-20 drop-shadow-xl transition-transform duration-300 group-hover:scale-110`}>
                   {p.sticker}
                 </div>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFECE6]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFECE6]">
                   <img
                     src={p.src}
                     alt={p.descEn}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <figcaption className="mt-4 px-1">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413]">
+                <figcaption className="mt-3 px-1">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#141413]">
                     {lang === 'zh' ? p.roleZh : p.roleEn}
                   </p>
-                  <p className="mt-1 font-art text-lg text-[#3E3D39]">
-                    {lang === 'zh' ? p.descZh : p.descEn}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div data-polaroid-right className="relative space-y-12 md:mt-16">
-            {POLAROIDS_RIGHT.map((p, idx) => (
-              <figure
-                key={p.src}
-                data-zoom
-                data-caption-en={p.descEn}
-                data-caption-zh={p.descZh}
-                className={`group relative overflow-visible cursor-pointer bg-white p-3.5 pb-6 shadow-[0_20px_50px_-24px_rgba(20,20,19,0.28)] transition-all duration-300 ${p.tilt} hover:rotate-0 hover:-translate-y-1`}
-              >
-                <div className="pointer-events-none absolute -top-6 -right-3 z-20 drop-shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                  {p.sticker}
-                </div>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFECE6]">
-                  <img
-                    src={p.src}
-                    alt={p.descEn}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <figcaption className="mt-4 px-1">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413]">
-                    {lang === 'zh' ? p.roleZh : p.roleEn}
-                  </p>
-                  <p className="mt-1 font-art text-lg text-[#3E3D39]">
+                  <p className="mt-0.5 font-art text-base leading-snug text-[#3E3D39]">
                     {lang === 'zh' ? p.descZh : p.descEn}
                   </p>
                 </figcaption>
 
-                {idx === 1 && (
-                  <div className="pointer-events-none hidden sm:block absolute -bottom-7 -right-5 z-20 rotate-6">
-                    <GreenOkMakerSvg className="w-24 h-20 drop-shadow-lg" />
+                {idx === 3 && (
+                  <div className="pointer-events-none hidden sm:block absolute -right-5 -bottom-7 z-20 rotate-6">
+                    <GreenOkMakerSvg className="h-18 w-22 drop-shadow-lg" />
                   </div>
                 )}
               </figure>
             ))}
+          </div>
           </div>
         </div>
       </div>

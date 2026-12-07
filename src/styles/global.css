@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-display: "Space Grotesk", "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-art: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-bricolage: "Bricolage Grotesque", "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  --font-art: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-serif: "Newsreader", "Noto Serif SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-canvas: #F7F6F2;
@@ -33,6 +34,15 @@ html[data-lang="zh"] [data-en] {
     -webkit-font-smoothing: antialiased;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   html[data-lang="zh"] body {
     line-height: 1.72;
     letter-spacing: 0.01em;
@@ -47,12 +57,17 @@ html[data-lang="zh"] [data-en] {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
+
+  .font-bricolage {
+    font-family: var(--font-bricolage);
+  }
 }
 
 html:not([data-lang="zh"]) .font-art {
   font-family: var(--font-art);
   font-style: italic;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
 html[data-lang="zh"] h1,
@@ -60,15 +75,15 @@ html[data-lang="zh"] h2,
 html[data-lang="zh"] h3,
 html[data-lang="zh"] .font-display {
   letter-spacing: -0.015em;
-  line-height: 1.18;
+  line-height: 1.16;
   font-weight: 700;
 }
 
 html[data-lang="zh"] .font-art {
-  font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-family: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.015em;
 }
 
 /* Element-level Motion Choreography */
@@ -174,10 +189,171 @@ span.hero-line-inner {
 }
 
 /* Disable default Astro view transition crossfade when our custom transition engine drives */
+::view-transition-group(root),
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
+  animation-duration: 0s;
   mix-blend-mode: normal;
+}
+
+/* sbwebdesign-inspired Floating Pill Header + Sliding Blob */
+.sb-bar {
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sb-bar.is-away {
+  transform: translateY(-130%);
+}
+.sb-bar__pill {
+  border: 1px solid rgba(20, 20, 19, 0.12);
+  border-radius: 999px;
+  background: rgba(247, 246, 242, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: 0 10px 28px -18px rgba(20, 20, 19, 0.42);
+}
+.sb-bar__nav {
+  position: relative;
+}
+.sb-bar__nav a {
+  position: relative;
+  z-index: 1;
+  transition: color 0.32s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sb-bar__nav a.is-lit {
+  color: #F7F6F2;
+}
+.sb-bar__blob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: var(--w, 0px);
+  transform: translateX(var(--x, 0px));
+  border-radius: 999px;
+  background: #0038FF;
+  opacity: 0;
+  transition:
+    transform 0.46s cubic-bezier(0.7, 0, 0.2, 1),
+    width 0.46s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.25s ease;
+}
+.sb-bar__blob.is-on {
+  opacity: 1;
+}
+.sb-bar__blob.is-snap {
+  transition: opacity 0.2s ease;
+}
+
+/* Full Dual Figma Ghost Cursors */
+.ghosts {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.ghost svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+}
+.ghost__tag {
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  padding: 3px 9px;
+  border-radius: 4px 10px 10px 10px;
+  background: var(--tag, var(--tone));
+  color: #FFFFFF;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.92);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ghost__say {
+  position: absolute;
+  left: 17px;
+  top: 43px;
+  max-width: 240px;
+  width: max-content;
+  padding: 7px 12px;
+  border-radius: 4px 14px 14px 14px;
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  background: #FFFFFF;
+  color: #141413;
+  box-shadow: 0 8px 26px rgba(20, 20, 19, 0.14);
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.92);
+  transform-origin: top left;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.ghost.is-saying .ghost__say {
+  opacity: 1;
+  transform: none;
+}
+.ghost.is-left .ghost__say {
+  left: auto;
+  right: -4px;
+  border-radius: 14px 4px 14px 14px;
+  transform-origin: top right;
+}
+
+/* Light-Mode Figma Decide Workbench */
+.decide-light {
+  background-color: #EFECE6;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.12) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Process SVG Rider & Pulse Animations */
+@keyframes rider-pulse {
+  50% {
+    transform: scale(1.55);
+    opacity: 0.35;
+  }
+}
+@keyframes dot-ring {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+.process-rider-halo {
+  animation: rider-pulse 1.25s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.process-step-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #F7F6F2;
+  border-radius: 999px;
+  opacity: 0;
+}
+.process-step.is-reached .process-step-dot::after {
+  animation: dot-ring 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+@media (max-width: 760px) {
+  .sb-ribbon path {
+    stroke-width: 22 !important;
+    opacity: 0.55 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
