@@ -31,7 +31,9 @@ class BookErrorBoundary extends Component<{ children: React.ReactNode; fallback:
 export function LeafthroughBook({ projects }: Props) {
   const lang = useLang();
   const bookRef = useRef<LeafThroughHandle>(null);
+  const stageWrapRef = useRef<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [nearViewport, setNearViewport] = useState(false);
   const [webglError, setWebglError] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewMode, setViewMode] = useState<'book' | 'list'>('book');
@@ -113,6 +115,23 @@ export function LeafthroughBook({ projects }: Props) {
     document.addEventListener('astro:before-swap', onSwap);
     return () => document.removeEventListener('astro:before-swap', onSwap);
   }, []);
+
+  // Only boot the Three.js 3D book & its 18 page textures when the user scrolls near it
+  useEffect(() => {
+    const el = stageWrapRef.current;
+    if (!el || nearViewport) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '280px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [nearViewport]);
 
   const current = projects[activeIdx] || projects[0];
 
@@ -238,9 +257,9 @@ export function LeafthroughBook({ projects }: Props) {
       ) : (
         <>
 
-      {/* Real WebGL Three.js Leafthrough Magazine Stage */}
-      <div data-ksen-book-stage className="relative mx-auto w-full py-2">
-        {mounted && !webglError ? (
+      {/* Real WebGL Three.js Leafthrough Magazine Stage (Deferred until near viewport) */}
+      <div ref={stageWrapRef} data-ksen-book-stage className="relative mx-auto w-full py-2">
+        {mounted && nearViewport && !webglError ? (
           <BookErrorBoundary fallback={fallbackView}>
             <div className="h-[440px] w-full sm:h-[520px] lg:h-[580px]">
               <LeafThrough

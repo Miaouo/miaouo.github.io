@@ -38,25 +38,58 @@ const themeVars = [
   <article
     data-project-theme={project.slug}
     style={`${themeVars}; background-color: var(--p-bg); color: var(--p-ink);`}
-    class="min-h-screen px-5 pt-10 pb-20 sm:px-8"
+    class="min-h-screen overflow-x-clip pt-[66px] pb-20"
   >
-    <div class="mx-auto max-w-5xl">
-      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <!-- Unified Top Utility Bar with Dual-State [ Overview | Process ] Segmented Switcher -->
+    <div
+      class="no-print border-b"
+      style="border-color: var(--p-border); background-color: var(--p-bg);"
+    >
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
         <a
-          href={`/projects/${project.slug}`}
-          class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-medium transition-transform hover:-translate-x-0.5"
-          style="border-color: var(--p-border); background-color: var(--p-surface); color: var(--p-ink);"
+          href="/projects"
+          data-sweep
+          class="mia-btn-sweep inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-medium"
+          style="border-color: var(--p-border); background-color: var(--p-surface); color: var(--p-ink); --sweep-bg: var(--p-primary); --sweep-fg: var(--p-primary-ink);"
         >
-          ← <Bi en={project.shortTitle} zh={`返回 ${project.shortTitle}`} />
+          ← <Bi en="All Projects" zh="全部项目" />
         </a>
-        <span class="font-mono text-xs uppercase tracking-[0.14em]" style="color: var(--p-primary);">
-          {project.order} · {project.course} · <Bi en="Process" zh="迭代" />
-        </span>
-      </div>
 
+        <div class="flex items-center gap-3">
+          <span class="hidden font-mono text-xs md:inline" style="color: var(--p-muted);">
+            {project.order} · {project.shortTitle}
+          </span>
+          <nav
+            aria-label="Project view mode"
+            class="inline-flex items-center rounded-full border p-0.5 font-mono text-xs font-semibold"
+            style="border-color: var(--p-border); background-color: var(--p-surface);"
+          >
+            <a
+              href={`/projects/${project.slug}`}
+              class="rounded-full px-3.5 py-1 transition-opacity hover:opacity-80"
+              style="color: var(--p-muted);"
+            >
+              <Bi en="Overview" zh="作品介绍" />
+            </a>
+            <span
+              aria-current="page"
+              class="rounded-full px-3.5 py-1 shadow-xs"
+              style="background-color: var(--p-primary); color: var(--p-primary-ink);"
+            >
+              <Bi en="Process" zh="迭代档案" />
+            </span>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
       <header class="mb-8 border-b pb-6" style="border-color: var(--p-border);">
-        <h1 class="font-display text-3xl font-bold sm:text-4xl">
-          {project.shortTitle} — <Bi en="Process & Iterations" zh="设计与迭代档案" />
+        <p class="font-mono text-xs uppercase tracking-[0.16em]" style="color: var(--p-primary);">
+          {project.order} · {project.year} · <Bi en="Design Iterations & Process Archive" zh="设计与迭代档案" />
+        </p>
+        <h1 class="mt-2 font-display text-3xl font-bold sm:text-4xl">
+          {project.shortTitle} — <Bi en="Process & Iterations" zh="迭代过程" />
         </h1>
         <p class="mt-2.5 max-w-2xl text-sm leading-relaxed sm:text-base" style="color: var(--p-muted);">
           <Bi en={project.processIntro.en} zh={project.processIntro.zh} />
@@ -65,6 +98,7 @@ const themeVars = [
 
       <ProcessArchiveView
         client:load
+        slug={project.slug}
         iterations={project.iterations}
         theme={project.theme}
       />
@@ -75,7 +109,7 @@ const themeVars = [
           class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 font-mono text-sm font-semibold transition-transform hover:-translate-y-0.5"
           style="background-color: var(--p-primary); color: var(--p-primary-ink);"
         >
-          ← <Bi en={`Back to ${project.shortTitle}`} zh={`返回 ${project.shortTitle}`} />
+          ← <Bi en={`Back to ${project.shortTitle} Overview`} zh={`返回 ${project.shortTitle} 作品介绍`} />
         </a>
       </div>
     </div>

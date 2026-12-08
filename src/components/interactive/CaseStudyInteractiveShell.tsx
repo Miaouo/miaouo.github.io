@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLang } from '../../lib/useLang';
 
 interface RailProps {
@@ -43,29 +43,43 @@ export function CaseStudyRail({
   mutedColor,
 }: RailProps) {
   const lang = useLang();
-  const [rotY, setRotY] = useState(0);
+  const markRef = useRef<HTMLDivElement | null>(null);
   const [activeSec, setActiveSec] = useState<'stage' | 'context' | 'process'>('stage');
+  const activeSecRef = useRef<'stage' | 'context' | 'process'>('stage');
 
   useEffect(() => {
-    const onScroll = () => {
-      // Upright Y-axis rotation on scroll ONLY (never sideways flip!)
-      setRotY((window.scrollY * 0.2) % 360);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (markRef.current) {
+        markRef.current.style.transform = `perspective(420px) rotateY(${((window.scrollY * 0.2) % 360).toFixed(1)}deg)`;
+      }
 
       const sec2 = document.getElementById('sec-context');
       const sec3 = document.getElementById('sec-process');
       const threshold = window.innerHeight * 0.42;
+      let next: 'stage' | 'context' | 'process' = 'stage';
       if (sec3 && sec3.getBoundingClientRect().top <= threshold) {
-        setActiveSec('process');
+        next = 'process';
       } else if (sec2 && sec2.getBoundingClientRect().top <= threshold) {
-        setActiveSec('context');
-      } else {
-        setActiveSec('stage');
+        next = 'context';
+      }
+      if (next !== activeSecRef.current) {
+        activeSecRef.current = next;
+        setActiveSec(next);
       }
     };
 
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const navItems: { id: 'stage' | 'context' | 'process'; href: string; num: string; en: string; zh: string }[] = [
@@ -82,9 +96,10 @@ export function CaseStudyRail({
         style={{ borderColor, backgroundColor: surfaceColor }}
       >
         <div
+          ref={markRef}
           style={{
-            transform: `perspective(420px) rotateY(${rotY}deg)`,
-            transition: 'transform 60ms linear',
+            transform: 'perspective(420px) rotateY(0deg)',
+            willChange: 'transform',
           }}
         >
           <MuMateDoubleRibbonSvg />
@@ -102,7 +117,20 @@ export function CaseStudyRail({
             <a
               key={item.id}
               href={item.href}
-              className="flex items-center justify-between py-3 font-mono text-[11px] transition-opacity"
+              onClick={(e) => {
+                e.preventDefault();
+                const targetId = item.href.replace(/^#/, '');
+                const targetEl = document.getElementById(targetId);
+                if (!targetEl) return;
+                setActiveSec(item.id);
+                if (window.__lenis) {
+                  window.__lenis.scrollTo(targetEl, { offset: -88, duration: 0.9 });
+                } else {
+                  const y = targetEl.getBoundingClientRect().top + window.scrollY - 88;
+                  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                }
+              }}
+              className="flex items-center justify-between py-3 font-mono text-[11px] transition-opacity hover:opacity-80"
               style={{
                 color: active ? primaryColor : mutedColor,
                 fontWeight: active ? 700 : 400,
@@ -135,21 +163,34 @@ export function CaseStudyRail({
 }
 
 export function CacaoDiamondMark() {
-  const [rotY, setRotY] = useState(0);
+  const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const onScroll = () => setRotY((window.scrollY * 0.2) % 360);
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (svgRef.current) {
+          svgRef.current.style.transform = `perspective(360px) rotateY(${((window.scrollY * 0.2) % 360).toFixed(1)}deg)`;
+        }
+      });
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
     <svg
+      ref={svgRef}
       viewBox="0 0 64 64"
       fill="none"
       className="h-11 w-11 text-[#3D2314]"
-      style={{ transform: `perspective(360px) rotateY(${rotY}deg)` }}
+      style={{ transform: 'perspective(360px) rotateY(0deg)', willChange: 'transform' }}
     >
       <polygon points="32,4 58,24 32,60 6,24" stroke="currentColor" strokeWidth="1.5" />
       <polyline points="6,24 32,32 58,24" stroke="currentColor" strokeWidth="1.2" />

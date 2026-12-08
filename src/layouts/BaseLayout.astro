@@ -5,6 +5,7 @@ import Bi from '../components/Bi.astro';
 import { PageTransitionEngine } from '../components/interactive/PageTransitionEngine';
 import { GlobalMotionRig } from '../components/interactive/GlobalMotionRig';
 import { GlobalPixelBuddy } from '../components/interactive/GlobalPixelBuddy';
+import { TactileInteractionEngine } from '../components/interactive/TactileInteractionEngine';
 
 interface Props {
   title?: string;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const {
-  title = 'Mengjiao (Mia) Wang — Interaction & Product Design Portfolio',
+  title = 'Mia Wang — Interaction Design Portfolio',
   description = 'Portfolio of Mengjiao (Mia) Wang (Sydney): UX/UI systems, multi-device product design, interactive data visualization, participatory co-design, and VR.',
   activeNav = 'home',
   hideChrome = false,
@@ -27,6 +28,10 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#3A1FFF" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -47,15 +52,33 @@ const {
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141413]">
-    <PageTransitionEngine client:load transition:persist="mia-transition-engine-v12" />
+    <PageTransitionEngine client:idle transition:persist="mia-transition-engine-v12" />
     <GlobalMotionRig client:load transition:persist="mia-motion-rig-v1" />
-    <GlobalPixelBuddy client:load transition:persist="mia-pixel-buddy-v1" />
+    <GlobalPixelBuddy client:idle transition:persist="mia-pixel-buddy-v2" />
+    <TactileInteractionEngine client:idle transition:persist="mia-tactile-v1" />
 
     <div
       id="scroll-progress"
@@ -77,7 +100,7 @@ const {
               <Bi en="Mia" zh="王梦娇" /><span class="font-light transition-all duration-300 group-hover:font-bold"><Bi en=" Wang" zh=" · Mia" /></span>
             </span>
             <span class="hidden font-mono text-[10px] uppercase tracking-wider text-[#6E6C65] lg:inline">
-              / Interaction Design
+              <Bi en="/ Interaction Design" zh="/ 交互设计" />
             </span>
           </a>
 
@@ -111,6 +134,17 @@ const {
               </a>
             </nav>
 
+            <button
+              data-sound-toggle
+              type="button"
+              aria-pressed="false"
+              title="Toggle subtle UI click sound"
+              class="sb-bar__pill pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#52504A] transition-colors hover:text-[#0038FF]"
+            >
+              <span data-sound-dot class="h-1.5 w-1.5 rounded-full bg-[#9A978F] transition-all"></span>
+              <span data-sound-label>SFX OFF</span>
+            </button>
+
             <div
               class="sb-bar__pill pointer-events-auto inline-flex items-center p-1 font-mono text-[11px] font-semibold"
               role="group"
@@ -134,6 +168,16 @@ const {
           </div>
 
           <div class="pointer-events-auto flex items-center gap-2 md:hidden">
+            <button
+              data-sound-toggle
+              type="button"
+              aria-pressed="false"
+              aria-label="Toggle UI sound"
+              class="sb-bar__pill inline-flex items-center gap-1 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#52504A]"
+            >
+              <span data-sound-dot class="h-1.5 w-1.5 rounded-full bg-[#9A978F]"></span>
+              <span data-sound-label>SFX</span>
+            </button>
             <div
               class="sb-bar__pill inline-flex items-center p-0.5 font-mono text-[11px] font-semibold"
               role="group"
@@ -182,12 +226,22 @@ const {
               <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6C65]">
                 // <Bi en="Say Hello" zh="欢迎联系" />
               </p>
-              <a
-                href="mailto:qw1ko.mua@gmail.com"
-                class="mt-2 block font-display text-3xl font-bold tracking-tight text-[#141413] transition-colors hover:text-[#0038FF] sm:text-5xl"
-              >
-                qw1ko.mua@gmail.com
-              </a>
+              <div class="mt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href="mailto:qw1ko.mua@gmail.com"
+                  class="block font-display text-3xl font-bold tracking-tight text-[#141413] transition-colors hover:text-[#0038FF] sm:text-5xl"
+                >
+                  qw1ko.mua@gmail.com
+                </a>
+                <button
+                  type="button"
+                  data-sweep
+                  data-copy-text="qw1ko.mua@gmail.com"
+                  class="mia-btn-sweep inline-flex items-center rounded-full border border-[#141413]/20 bg-white px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#141413]"
+                >
+                  <Bi en="Copy" zh="复制" />
+                </button>
+              </div>
             </div>
             <a
               href="#top"
@@ -220,6 +274,9 @@ const {
       </footer>
     )}
 
+    <!-- Global Copy Toast -->
+    <div id="mia-toast" role="status" aria-live="polite" class="mia-toast no-print"></div>
+
     <!-- Global Lightbox -->
     <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#141413]/88 p-4 backdrop-blur-sm">
       <button
@@ -248,10 +305,7 @@ const {
           sessionStorage.setItem('mia_session_lang', next);
         } catch {}
         document.querySelectorAll('[data-set-lang]').forEach((b) => {
-          const isMatch = b.getAttribute('data-set-lang') === next;
-          b.classList.toggle('bg-[#141413]', isMatch);
-          b.classList.toggle('text-white', isMatch);
-          b.classList.toggle('text-[#6E6C65]', !isMatch);
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === next));
         });
       }
 
@@ -262,10 +316,6 @@ const {
         } catch {
           applyLang('en');
         }
-
-        document.querySelectorAll('[data-set-lang]').forEach((b) => {
-          (b as HTMLElement).onclick = () => applyLang(b.getAttribute('data-set-lang') || 'en');
-        });
 
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
@@ -331,6 +381,12 @@ const {
 
         document.addEventListener('click', (e) => {
           const target = e.target as HTMLElement | null;
+          const langBtn = target?.closest('[data-set-lang]') as HTMLElement | null;
+          if (langBtn) {
+            applyLang(langBtn.getAttribute('data-set-lang') || 'en');
+            return;
+          }
+
           const lb = document.getElementById('lightbox');
           const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
           const lbCap = document.getElementById('lightbox-caption');

@@ -33,6 +33,7 @@ interface GhostState {
 }
 
 export function GlobalMotionRig() {
+  const ghostsWrapRef = useRef<HTMLDivElement | null>(null);
   const g0Ref = useRef<HTMLDivElement | null>(null);
   const g1Ref = useRef<HTMLDivElement | null>(null);
   const say0Ref = useRef<HTMLSpanElement | null>(null);
@@ -60,32 +61,38 @@ export function GlobalMotionRig() {
         lenis?.raf(time * 1000);
       };
       gsap.ticker.add(rafTicker);
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(500, 33);
     }
 
-    // Keep all pinned ScrollTriggers strictly synchronized if images/fonts/islands change <main> height
+    // Keep ScrollTriggers synced on major height changes, ignoring startup micro-shifts
     let mainRo: ResizeObserver | null = null;
     let mainRefreshTimer = 0;
     let lastMainH = 0;
     let isRefreshingSelf = false;
+    const bootTime = performance.now();
     const mainEl = document.querySelector('main');
     if (mainEl) {
       lastMainH = mainEl.offsetHeight;
       mainRo = new ResizeObserver(() => {
         if (isRefreshingSelf) return;
+        if (document.documentElement.dataset.customTransition === 'active') return;
         const h = mainEl.offsetHeight;
-        if (Math.abs(h - lastMainH) > 6) {
+        if (Math.abs(h - lastMainH) > 24) {
           lastMainH = h;
           window.clearTimeout(mainRefreshTimer);
+          const delay = performance.now() - bootTime < 1500 ? 420 : 220;
           mainRefreshTimer = window.setTimeout(() => {
+            if (document.documentElement.dataset.customTransition === 'active') return;
             isRefreshingSelf = true;
-            ScrollTrigger.refresh();
-            lenis?.resize();
-            lastMainH = mainEl.offsetHeight;
-            window.setTimeout(() => {
-              isRefreshingSelf = false;
-            }, 80);
-          }, 90);
+            requestAnimationFrame(() => {
+              ScrollTrigger.refresh();
+              lenis?.resize();
+              lastMainH = mainEl.offsetHeight;
+              window.setTimeout(() => {
+                isRefreshingSelf = false;
+              }, 120);
+            });
+          }, delay);
         }
       });
       mainRo.observe(mainEl);
@@ -135,6 +142,14 @@ export function GlobalMotionRig() {
       const onResize = () => moveBlobTo(activeLink(), true);
       window.addEventListener('resize', onResize, { passive: true });
 
+      const langObs = new MutationObserver(() => {
+        requestAnimationFrame(() => moveBlobTo(activeLink(), true));
+      });
+      langObs.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-lang'],
+      });
+
       const onScroll = () => {
         if (!header) return;
         const y = window.scrollY;
@@ -155,6 +170,7 @@ export function GlobalMotionRig() {
         nav?.removeEventListener('pointerleave', onLeave);
         window.removeEventListener('resize', onResize);
         window.removeEventListener('scroll', onScroll);
+        langObs.disconnect();
       };
     };
 
@@ -234,8 +250,18 @@ export function GlobalMotionRig() {
     };
     window.__miaGhosts = api;
 
+    const syncGhostVisibility = () => {
+      const wrap = ghostsWrapRef.current;
+      if (!wrap) return;
+      const hideOnProjects = window.location.pathname.startsWith('/projects');
+      wrap.style.display = hideOnProjects ? 'none' : '';
+    };
+    syncGhostVisibility();
+
     const ghostTick = (time: number) => {
-      if (reduced || window.innerWidth < 860) return;
+      if (reduced || document.hidden || window.innerWidth < 860) return;
+      if (document.documentElement.dataset.customTransition === 'active') return;
+      if (window.location.pathname.startsWith('/projects')) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
@@ -272,15 +298,30 @@ export function GlobalMotionRig() {
 
     gsap.ticker.add(ghostTick);
 
+    let deferredRefreshTimer = 0;
+    const scheduleRefreshAfterTransition = () => {
+      window.clearTimeout(deferredRefreshTimer);
+      if (document.documentElement.dataset.customTransition === 'active') {
+        deferredRefreshTimer = window.setTimeout(scheduleRefreshAfterTransition, 180);
+        return;
+      }
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        lenis?.resize();
+      });
+    };
+
     const onPageLoad = () => {
       lastScrollY = window.scrollY;
+      syncGhostVisibility();
       bindHeader();
       api.idle(0);
       api.idle(1);
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      scheduleRefreshAfterTransition();
     };
     const onAfterSwap = () => {
       lastScrollY = 0;
+      syncGhostVisibility();
       document.querySelector<HTMLElement>('[data-sb-header]')?.classList.remove('is-away');
       api.idle(0);
       api.idle(1);
@@ -292,6 +333,7 @@ export function GlobalMotionRig() {
     return () => {
       mainRo?.disconnect();
       window.clearTimeout(mainRefreshTimer);
+      window.clearTimeout(deferredRefreshTimer);
       headerCleanup?.();
       document.removeEventListener('astro:page-load', onPageLoad);
       document.removeEventListener('astro:after-swap', onAfterSwap);
@@ -304,7 +346,7 @@ export function GlobalMotionRig() {
   }, []);
 
   return (
-    <div className="ghosts hidden md:block" aria-hidden="true">
+    <div ref={ghostsWrapRef} className="ghosts hidden md:block" aria-hidden="true">
       <div
         ref={g0Ref}
         className="ghost"

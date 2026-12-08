@@ -2,21 +2,23 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { IterationStage, ProjectIteration, ProjectTheme } from '../../data/projects';
 import { ProjectCarousel } from './ProjectCarousel';
+import { BusRhinoEvolutionStepper, MoonPhaseEthicalRoadmap } from './ProjectWorldStages';
 import { useLang } from '../../lib/useLang';
 
 interface Props {
+  slug?: string;
   iterations: ProjectIteration[];
   theme: ProjectTheme;
 }
 
 const STAGES: { id: 'all' | IterationStage; en: string; zh: string }[] = [
   { id: 'all', en: 'All', zh: '全部' },
-  { id: 'early', en: '01 Early & A1', zh: '01 初期调研' },
-  { id: 'testing', en: '02 Testing', zh: '02 测试与结构' },
-  { id: 'final', en: '03 Final', zh: '03 终版定稿' },
+  { id: 'early', en: '01 Research & Concepts', zh: '01 调研与概念' },
+  { id: 'testing', en: '02 Testing & Pivots', zh: '02 测试与重构' },
+  { id: 'final', en: '03 Refinements', zh: '03 细化与演进' },
 ];
 
-export function ProcessArchiveView({ iterations, theme }: Props) {
+export function ProcessArchiveView({ slug, iterations, theme }: Props) {
   const lang = useLang();
   const [stage, setStage] = useState<'all' | IterationStage>('all');
 
@@ -115,21 +117,35 @@ export function ProcessArchiveView({ iterations, theme }: Props) {
                   data-zoom
                   data-caption-en={it.images[0].captionEn}
                   data-caption-zh={it.images[0].captionZh}
-                  className="overflow-hidden rounded-2xl border p-2.5"
+                  className="overflow-hidden rounded-2xl border p-3"
                   style={{ borderColor: theme.border, backgroundColor: theme.bg }}
                 >
-                  <img
-                    src={it.images[0].src}
-                    alt={it.images[0].captionEn}
-                    className="mx-auto max-h-[660px] w-auto max-w-full rounded-xl bg-white object-contain"
-                  />
-                  <figcaption className="mt-2 px-1 font-mono text-xs" style={{ color: theme.muted }}>
+                  <div className="flex justify-center rounded-xl bg-white/95 p-2">
+                    <img
+                      src={it.images[0].src}
+                      alt={it.images[0].captionEn}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-[620px] w-auto max-w-full rounded-lg object-contain"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 px-1 font-mono text-xs" style={{ color: theme.muted }}>
                     {lang === 'zh' ? it.images[0].captionZh : it.images[0].captionEn}
                   </figcaption>
                 </figure>
               ) : null}
             </section>
           ))}
+
+          {/* Interactive Rhino 3D 4-Stage Color & Form Evolution (Defaults to Stage 01 Pure White!) */}
+          {slug === 'bus-station' && (stage === 'all' || stage === 'final') && (
+            <BusRhinoEvolutionStepper />
+          )}
+
+          {/* MoonPhase 6-Step Ethical Co-Design Roadmap (Moved cleanly into Iterations!) */}
+          {slug === 'moonphase' && (stage === 'all' || stage === 'final') && (
+            <MoonPhaseEthicalRoadmap />
+          )}
         </motion.div>
       </AnimatePresence>
     </div>

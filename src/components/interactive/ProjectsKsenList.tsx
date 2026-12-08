@@ -158,8 +158,8 @@ export function ProjectsKsenList({ projects }: Props) {
         {lang === 'zh' ? '进入案例 ↗' : 'VIEW CASE ↗'}
       </div>
 
-      {/* diegogomes-inspired Sticky Filter + Numbered Quick-Jump Bar */}
-      <div className="sticky top-[68px] z-30 -mx-2 mb-10 rounded-2xl border border-[#141413]/10 bg-white/85 px-4 py-3 backdrop-blur-md">
+      {/* Clean Non-Sticky Two-Row Filter & Numbered Quick-Jump Bar (Never floats mid-screen when main nav hides) */}
+      <div className="mb-10 space-y-3 rounded-2xl border border-[#141413]/10 bg-white/90 px-4 py-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">
             {filterTabs.map((t) => {
@@ -184,26 +184,29 @@ export function ProjectsKsenList({ projects }: Props) {
               );
             })}
           </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6C65]">
+            {lang === 'zh' ? `快速定位 · ${visible.length} 个项目` : `QUICK JUMP · ${visible.length} CASES`}
+          </span>
+        </div>
 
-          <div className="hidden items-center gap-1 overflow-x-auto lg:flex">
-            {visible.map((p) => {
-              const isCur = activeSlug === p.slug;
-              return (
-                <button
-                  key={p.slug}
-                  type="button"
-                  onClick={() => jumpToCase(p.slug)}
-                  className={`cursor-pointer rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold whitespace-nowrap transition-colors ${
-                    isCur
-                      ? 'bg-[#141413] text-white'
-                      : 'text-[#6E6C65] hover:bg-[#EFECE6] hover:text-[#141413]'
-                  }`}
-                >
-                  {p.order} {p.shortTitle}
-                </button>
-              );
-            })}
-          </div>
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-[#141413]/8 pt-3">
+          {visible.map((p) => {
+            const isCur = activeSlug === p.slug;
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                onClick={() => jumpToCase(p.slug)}
+                className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] font-semibold whitespace-nowrap transition-colors ${
+                  isCur
+                    ? 'bg-[#0038FF] text-white'
+                    : 'border border-[#141413]/10 bg-[#F7F6F2] text-[#52504A] hover:border-[#0038FF]/40 hover:text-[#0038FF]'
+                }`}
+              >
+                {p.order} {p.shortTitle}
+              </button>
+            );
+          })}
         </div>
       </div>
 

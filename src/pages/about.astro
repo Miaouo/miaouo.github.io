@@ -7,7 +7,7 @@ import { AboutDeskStage, InteractiveToolkitLedger } from '../components/interact
 import {
   AboutManifestoReveal,
   AboutValuesDeck,
-  SpringPhysicalToolbox,
+  OffTheClockCloud,
 } from '../components/interactive/AboutSbMotionSections';
 
 const highlights: TimelineEntry[] = [
@@ -107,7 +107,7 @@ const toolkitGroups = [
 ---
 
 <BaseLayout
-  title="About — Mengjiao (Mia) Wang"
+  title="About — Mia Wang"
   description="About Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate."
   activeNav="about"
 >
@@ -129,15 +129,15 @@ const toolkitGroups = [
       <ChronologicalTimeline client:visible items={highlights} />
     </div>
 
-    <!-- Preserved Untouched: Wave Magnification Toolbox Dock -->
+    <!-- Off the Clock: Spring-Repulsion Personal Interests Cloud (Before Toolbox Dock) -->
+    <OffTheClockCloud client:visible />
+
+    <!-- Wave Magnification Toolbox Dock -->
     <div data-reveal="mask-up" class="mt-16 border-t border-[#E4E0D8] pt-12">
       <ToolboxWaveDock client:visible />
     </div>
 
-    <!-- New (sbwebdesign "Womit wir bauen"): Spring-Repulsion Physical Toolbox Playground -->
-    <SpringPhysicalToolbox client:visible />
-
-    <!-- Preserved Untouched: Complete 5-Category Tools, Methods & Languages Ledger -->
+    <!-- Complete 5-Category Tools, Methods & Languages Ledger -->
     <InteractiveToolkitLedger client:visible groups={toolkitGroups} />
 
     <!-- CV & Contact -->

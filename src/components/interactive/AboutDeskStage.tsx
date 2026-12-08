@@ -92,33 +92,27 @@ export function AboutDeskStage() {
     setTilt({ rx: (0.5 - py) * 7, ry: (px - 0.5) * 9 });
   };
 
-  const principles = [
+  const quickFacts = [
     {
-      num: '01',
-      badgeBg: '#0038FF',
-      badgeFg: '#FFFFFF',
-      en: 'Listen to real people first',
-      zh: '先听真实的人怎么说',
-      subEn: 'Contextual inquiry, Think-Aloud sessions & co-design before drawing pixels.',
-      subZh: '在画第一根线之前，先做田野访谈、出声思考与共创工坊。',
+      labelEn: 'BASED IN',
+      labelZh: '坐标',
+      valEn: 'Sydney, Australia',
+      valZh: '悉尼 · 澳大利亚',
+      accent: '#0038FF',
     },
     {
-      num: '02',
-      badgeBg: '#FF77CD',
-      badgeFg: '#141413',
-      en: 'Use the right craft to bring ideas to life',
-      zh: '用趁手的工艺把想法做出来',
-      subEn: 'Figma systems, D3.js telemetry, Blender / Rhino CAD, sheet-metal & Unity VR.',
-      subZh: 'Figma 组件、D3.js 数据可视化、Blender/Rhino 建模、金工木作与 Unity VR 按需上阵。',
+      labelEn: 'EDUCATION',
+      labelZh: '专业背景',
+      valEn: 'B.Des Interaction · USyd',
+      valZh: '悉尼大学 · 交互设计',
+      accent: '#FF5A00',
     },
     {
-      num: '03',
-      badgeBg: '#FFB400',
-      badgeFg: '#141413',
-      en: 'Make things that feel calm',
-      zh: '做让人安心、不制造焦虑的设计',
-      subEn: 'Plain-language privacy, gentle pacing, WCAG AAA contrast & tactile clarity.',
-      subZh: '用大白话讲清隐私，用克制的节奏与高对比度减少界面焦虑。',
+      labelEn: 'LANGUAGES',
+      labelZh: '语言',
+      valEn: 'EN · 中文 · 日本語',
+      valZh: '中文 · EN · 日本語',
+      accent: '#141413',
     },
   ];
 
@@ -158,33 +152,26 @@ export function AboutDeskStage() {
           className="mt-6 max-w-xl text-base leading-relaxed text-[#3E3D39] sm:text-lg"
         >
           {lang === 'zh'
-            ? '刚从悉尼大学交互设计专业毕业。相比让人刷到停不下来的界面，我更喜欢做那些让人觉得舒服的软件和实体交互。'
-            : 'Recent Interaction Design graduate from the University of Sydney. Instead of building interfaces that keep people endlessly scrolling, I prefer making software and physical objects that feel calm and comfortable.'}
+            ? '悉尼大学交互设计学士毕业生。相比让人刷到停不下来的界面，我更喜欢做那些让人觉得舒服的软件和实体交互。'
+            : 'Interaction Design graduate from the University of Sydney. Instead of building interfaces that keep people endlessly scrolling, I prefer making software and physical objects that feel calm and comfortable.'}
         </motion.p>
 
-        {/* Extrafazant Colored Numbered Manifesto Slabs */}
-        <div className="mt-10 divide-y divide-[#E4E0D8] border-y border-[#E4E0D8]">
-          {principles.map((item, idx) => (
+        {/* Clean 3-Column Personal Meta Strip (Design Principles live exclusively in the flingable card deck below) */}
+        <div className="mt-10 grid gap-4 border-y border-[#E4E0D8] py-6 sm:grid-cols-3">
+          {quickFacts.map((item, idx) => (
             <motion.div
-              key={item.num}
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: 0.16 + idx * 0.08 }}
-              whileHover={{ x: 6 }}
-              className="group grid gap-3 py-5 sm:grid-cols-[64px_1fr] sm:items-center"
+              key={item.labelEn}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.16 + idx * 0.06 }}
+              className="space-y-1"
             >
-              <span
-                className="inline-flex h-8 w-12 items-center justify-center rounded-full font-mono text-xs font-black shadow-xs transition-transform group-hover:scale-110"
-                style={{ backgroundColor: item.badgeBg, color: item.badgeFg }}
-              >
-                {item.num}
-              </span>
-              <div>
-                <p className="font-display text-lg font-bold text-[#141413]">
-                  {lang === 'zh' ? item.zh : item.en}
-                </p>
-                <p className="mt-0.5 text-xs text-[#6E6C65]">{lang === 'zh' ? item.subZh : item.subEn}</p>
-              </div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: item.accent }}>
+                {lang === 'zh' ? item.labelZh : item.labelEn}
+              </p>
+              <p className="font-display text-sm font-bold text-[#141413] sm:text-base">
+                {lang === 'zh' ? item.valZh : item.valEn}
+              </p>
             </motion.div>
           ))}
         </div>

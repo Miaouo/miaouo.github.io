@@ -53,14 +53,16 @@ export function ProjectCarousel({ slides, accentColor = '#141413', dark = false 
                 data-zoom
                 data-caption-en={s.captionEn}
                 data-caption-zh={s.captionZh}
-                className={`group relative flex cursor-zoom-in items-center justify-center overflow-hidden rounded-xl p-2 sm:p-3 ${
-                  dark ? 'bg-black/35' : 'bg-white'
+                className={`group relative flex min-h-[260px] cursor-zoom-in items-center justify-center overflow-hidden rounded-xl p-3 sm:p-4 ${
+                  dark ? 'bg-[#121110]' : 'bg-[#F3F2EE]'
                 }`}
               >
                 <img
                   src={s.src}
                   alt={s.captionEn}
-                  className="mx-auto max-h-[680px] w-auto max-w-full rounded-lg object-contain shadow-xs transition-transform duration-300 group-hover:scale-[1.01]"
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto max-h-[600px] w-auto max-w-full rounded-lg bg-white object-contain shadow-sm transition-transform duration-300 group-hover:scale-[1.01]"
                 />
                 <span
                   className={`pointer-events-none absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold opacity-80 transition-opacity group-hover:opacity-100 ${
@@ -124,13 +126,15 @@ export function ProjectCarousel({ slides, accentColor = '#141413', dark = false 
                 key={`thumb-${s.src}-${idx}`}
                 type="button"
                 onClick={() => emblaApi?.scrollTo(idx)}
-                className={`h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
-                  isSel ? 'scale-105 opacity-100' : 'border-transparent opacity-55 hover:opacity-90'
+                className={`h-14 w-16 shrink-0 overflow-hidden rounded-lg border-2 p-0.5 transition-all ${
+                  dark ? 'bg-black/40' : 'bg-white'
+                } ${
+                  isSel ? 'scale-105 opacity-100' : 'border-transparent opacity-60 hover:opacity-95'
                 }`}
                 style={{ borderColor: isSel ? accentColor : 'transparent' }}
                 aria-label={`Slide ${idx + 1}`}
               >
-                <img src={s.src} alt="" className="h-full w-full object-cover" />
+                <img src={s.src} alt="" loading="lazy" decoding="async" className="h-full w-full rounded object-contain" />
               </button>
             );
           })}

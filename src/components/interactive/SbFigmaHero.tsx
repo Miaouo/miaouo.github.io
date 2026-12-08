@@ -3,8 +3,9 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { useLang } from '../../lib/useLang';
 
-// Faithful sbwebdesign.ch HeroLiquid: Three.js WebGL ping-pong velocity FBO displacing crisp typography
+// Zero-lag GPU-scaled HeroLiquid: Three.js WebGL ping-pong velocity FBO displacing crisp typography
 // with cobalt (#3A1FFF) body + vivid orange (#FF5B2E) viscous fluid smear trail on pointer drag.
+// Scaling (intro 0.42->1.0 & interactive corner-handle drag 0.35..1.45) executes 100% on GPU via uScale!
 const VERT = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -24,12 +25,10 @@ const FLUID_FRAG = /* glsl */ `
   uniform float uDecay;
 
   void main() {
-    // Semi-Lagrangian self-advection for organic liquid drag
     vec2 curVel = texture2D(uPrev, vUv).xy;
     vec2 advUv = vUv - curVel * 0.0085;
     vec2 vel = texture2D(uPrev, clamp(advUv, 0.0, 1.0)).xy * uDecay;
 
-    // Gentle radial diffusion for smooth liquid tendrils
     vec2 px = vec2(1.0 / 256.0, 1.0 / 144.0);
     vec2 blur = (
       texture2D(uPrev, clamp(advUv + vec2(px.x, 0.0), 0.0, 1.0)).xy +
@@ -39,7 +38,6 @@ const FLUID_FRAG = /* glsl */ `
     ) * 0.25 * uDecay;
     vel = mix(vel, blur, 0.28);
 
-    // Inject pointer velocity impulse
     vec2 diff = vUv - uPointer;
     diff.x *= uAspect;
     float d2 = dot(diff, diff);
@@ -58,27 +56,31 @@ const DISPLAY_FRAG = /* glsl */ `
   uniform sampler2D uVel;
   uniform float uTint;
   uniform float uLeave;
+  uniform float uScale;
+  uniform vec2 uCenter;
+
+  float sampleScaledText(vec2 uv) {
+    vec2 sUv = (uv - uCenter) / max(0.05, uScale) + uCenter;
+    if (sUv.x < 0.0 || sUv.x > 1.0 || sUv.y < 0.0 || sUv.y > 1.0) return 0.0;
+    return texture2D(uText, sUv).a;
+  }
 
   void main() {
     vec2 v = texture2D(uVel, vUv).xy;
     float mag = length(v);
 
-    // Scroll-leave upward drift
     vec2 scrollOff = vec2(0.0, -uLeave * 0.14);
 
-    // Viscous orange smear trail pulled furthest by the fluid field
-    vec2 uvTrail1 = clamp(vUv - v * 0.105 + scrollOff, 0.0, 1.0);
-    vec2 uvTrail2 = clamp(vUv - v * 0.165 + scrollOff, 0.0, 1.0);
+    vec2 uvTrail1 = vUv - v * 0.105 + scrollOff;
+    vec2 uvTrail2 = vUv - v * 0.165 + scrollOff;
     float trailA = max(
-      texture2D(uText, uvTrail1).a,
-      texture2D(uText, uvTrail2).a * 0.85
+      sampleScaledText(uvTrail1),
+      sampleScaledText(uvTrail2) * 0.85
     );
 
-    // Main letter body slightly pulled & elastic
-    vec2 uvMain = clamp(vUv - v * 0.042 + scrollOff, 0.0, 1.0);
-    float mainA = texture2D(uText, uvMain).a;
+    vec2 uvMain = vUv - v * 0.042 + scrollOff;
+    float mainA = sampleScaledText(uvMain);
 
-    // Color palette matching sbwebdesign.ch: charcoal (#141413) -> electric cobalt (#3A1FFF) + orange smear (#FF5B2E)
     vec3 inkDark = vec3(0.078, 0.078, 0.075);
     vec3 inkBrand = vec3(0.227, 0.122, 1.0);
     vec3 inkHot = vec3(1.0, 0.357, 0.180);
@@ -86,7 +88,6 @@ const DISPLAY_FRAG = /* glsl */ `
     vec3 mainCol = mix(inkDark, inkBrand, uTint);
     float orangeShow = smoothstep(0.035, 0.24, mag) * trailA;
 
-    // Composite orange fluid smear underneath, crisp cobalt letterforms on top
     float outA = max(mainA, orangeShow * 0.96);
     vec3 col = mix(inkHot, mainCol, clamp(mainA * 1.15, 0.0, 1.0));
     outA *= (1.0 - smoothstep(0.55, 1.0, uLeave));
@@ -95,6 +96,20 @@ const DISPLAY_FRAG = /* glsl */ `
     gl_FragColor = vec4(col, outA);
   }
 `;
+
+const QUIPS_EN = [
+  'Back to the grid 😉',
+  'Nice try, 100% looked better',
+  'Pixel-perfect, please',
+  'I spent hours aligning that!',
+];
+
+const QUIPS_ZH = [
+  '回到网格上 😉',
+  '挺好玩，但原尺寸更好看',
+  '请保持像素级对齐',
+  '我调了好久的版式！',
+];
 
 export function SbFigmaHero() {
   const lang = useLang();
@@ -105,11 +120,13 @@ export function SbFigmaHero() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wordRef = useRef<HTMLHeadingElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
+  const frameDeviceRef = useRef<HTMLElement | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const sizeRef = useRef<HTMLSpanElement | null>(null);
   const paletteRef = useRef<HTMLDivElement | null>(null);
   const guideRef = useRef<HTMLDivElement | null>(null);
   const claimRef = useRef<HTMLParagraphElement | null>(null);
+  const markWrapRef = useRef<HTMLSpanElement | null>(null);
   const markPathRef = useRef<SVGPathElement | null>(null);
 
   useEffect(() => {
@@ -130,38 +147,75 @@ export function SbFigmaHero() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const letterSpans = Array.from(word.querySelectorAll<HTMLElement>('[data-hero-ch]'));
 
-    const placeRect = (el: HTMLElement, r: { left: number; top: number; width: number; height: number }) => {
-      const sr = section.getBoundingClientRect();
-      el.style.transform = `translate(${(r.left - sr.left).toFixed(1)}px, ${(r.top - sr.top).toFixed(1)}px)`;
-      el.style.width = `${Math.max(0, r.width).toFixed(1)}px`;
-      el.style.height = `${Math.max(0, r.height).toFixed(1)}px`;
+    // Cached geometry relative to section (updated ONLY on init & debounced resize -> ZERO per-frame reflow!)
+    let secW = section.clientWidth || window.innerWidth;
+    let secH = section.clientHeight || window.innerHeight;
+    let baseFontSize = 120;
+    let baseWordBox = { cx: secW * 0.5, cy: secH * 0.5, width: secW * 0.72, height: 140 };
+
+    const updateDeviceLabel = () => {
+      if (frameDeviceRef.current) {
+        frameDeviceRef.current.textContent = window.innerWidth < 760 ? 'Mobile' : 'Desktop';
+      }
     };
 
-    const getLettersBounds = () => {
-      const rects = letterSpans.map((el) => el.getBoundingClientRect());
-      const left = Math.min(...rects.map((r) => r.left));
-      const top = Math.min(...rects.map((r) => r.top));
-      const right = Math.max(...rects.map((r) => r.right));
-      const bottom = Math.max(...rects.map((r) => r.bottom));
-      return { left, top, width: right - left, height: bottom - top, right, bottom };
-    };
+    const fitWordAndMeasure = () => {
+      secW = section.clientWidth || window.innerWidth;
+      secH = section.clientHeight || window.innerHeight;
+      updateDeviceLabel();
 
-    const fitWord = () => {
-      const w = section.clientWidth;
-      const pad = Math.max(24, Math.min(48, w * 0.04));
+      const pad = Math.max(24, Math.min(48, secW * 0.04));
+      word.style.transform = '';
       word.style.fontSize = '100px';
       const first = letterSpans[0];
       const last = letterSpans[letterSpans.length - 1];
       if (!first || !last) return;
       const spanW = Math.max(1, last.offsetLeft + last.offsetWidth - first.offsetLeft);
-      const targetW = Math.max(240, w - pad * 2);
-      const nextSize = Math.min(260, (100 * targetW) / spanW);
-      word.style.fontSize = `${nextSize.toFixed(1)}px`;
+      const targetW = Math.max(240, secW - pad * 2);
+      baseFontSize = Math.min(260, (100 * targetW) / spanW);
+      word.style.fontSize = `${baseFontSize.toFixed(1)}px`;
+
+      const sr = section.getBoundingClientRect();
+      const rects = letterSpans.map((el) => el.getBoundingClientRect());
+      const left = Math.min(...rects.map((r) => r.left)) - sr.left;
+      const top = Math.min(...rects.map((r) => r.top)) - sr.top;
+      const right = Math.max(...rects.map((r) => r.right)) - sr.left;
+      const bottom = Math.max(...rects.map((r) => r.bottom)) - sr.top;
+      baseWordBox = {
+        cx: (left + right) * 0.5,
+        cy: (top + bottom) * 0.5,
+        width: Math.max(40, right - left),
+        height: Math.max(30, bottom - top),
+      };
     };
 
-    fitWord();
+    const getScaledWordLocal = (s: number) => {
+      const w = baseWordBox.width * s;
+      const h = baseWordBox.height * s;
+      return {
+        left: baseWordBox.cx - w * 0.5,
+        top: baseWordBox.cy - h * 0.5,
+        width: w,
+        height: h,
+        right: baseWordBox.cx + w * 0.5,
+        bottom: baseWordBox.cy + h * 0.5,
+      };
+    };
 
-    // --- Three.js HeroLiquid WebGL Pipeline ---
+    const getFrameTargetLocal = () => {
+      const pad = Math.max(16, Math.min(36, secW * 0.025));
+      return { left: pad, top: 82, width: Math.max(120, secW - pad * 2), height: Math.max(220, secH - 104) };
+    };
+
+    const placeLocalBox = (el: HTMLElement, r: { left: number; top: number; width: number; height: number }) => {
+      el.style.transform = `translate3d(${r.left.toFixed(1)}px, ${r.top.toFixed(1)}px, 0)`;
+      el.style.width = `${Math.max(0, r.width).toFixed(1)}px`;
+      el.style.height = `${Math.max(0, r.height).toFixed(1)}px`;
+    };
+
+    fitWordAndMeasure();
+
+    // --- Zero-Lag Three.js HeroLiquid WebGL Pipeline ---
     let renderer: THREE.WebGLRenderer | null = null;
     let textCanvas: HTMLCanvasElement | null = null;
     let textTex: THREE.CanvasTexture | null = null;
@@ -174,38 +228,46 @@ export function SbFigmaHero() {
     let orthoCam: THREE.OrthographicCamera | null = null;
     let quadGeo: THREE.PlaneGeometry | null = null;
 
-    const inkState = { tint: reduced ? 1 : 0, leave: 0 };
+    const inkState = { tint: reduced ? 1 : 0, leave: 0, scale: reduced ? 1 : 0.42 };
     const ptrUv = new THREE.Vector2(-10, -10);
     const ptrDelta = new THREE.Vector2(0, 0);
+    const textCenterUv = new THREE.Vector2(0.5, 0.5);
     let lastClient = { x: 0, y: 0, active: false };
     let pointerTime = -Infinity;
     let autoSweepTime = -Infinity;
     let inView = true;
     let introRunning = false;
     let webglReady = false;
+    // Active frames counter for WebGL idle sleep (0% GPU usage when calm!)
+    let activeFrames = 12;
 
-    const redrawTextTexture = () => {
+    const wakeWebGL = (frames = 90) => {
+      if (frames > activeFrames) activeFrames = frames;
+    };
+
+    // Draw scale=1.0 text ONCE onto capped offscreen canvas (NEVER called per-frame!)
+    const redrawBaseTextTexture = () => {
       if (!textCanvas || !textTex) return;
-      const sr = section.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = Math.max(1, Math.round(sr.width * dpr));
-      const ch = Math.max(1, Math.round(sr.height * dpr));
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const maxDim = 1920;
+      const scaleCap = Math.min(dpr, maxDim / Math.max(1, secW), maxDim / Math.max(1, secH));
+      const cw = Math.max(1, Math.round(secW * scaleCap));
+      const ch = Math.max(1, Math.round(secH * scaleCap));
       if (textCanvas.width !== cw || textCanvas.height !== ch) {
         textCanvas.width = cw;
         textCanvas.height = ch;
       }
       const ctx = textCanvas.getContext('2d');
       if (!ctx) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, sr.width, sr.height);
+      ctx.setTransform(scaleCap, 0, 0, scaleCap, 0, 0);
+      ctx.clearRect(0, 0, secW, secH);
 
-      // Draw each letter span at its exact live DOM position so scaling/intro matches pixel-for-pixel
-      const cs = getComputedStyle(word);
-      const baseFs = parseFloat(cs.fontSize) || 120;
-      const trMat = cs.transform && cs.transform !== 'none' ? new DOMMatrix(cs.transform) : null;
-      const scale = trMat ? trMat.a : 1;
+      const prevTransform = word.style.transform;
+      word.style.transform = '';
+      const sr = section.getBoundingClientRect();
+
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 ${(baseFs * scale).toFixed(2)}px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif`;
+      ctx.font = `800 ${baseFontSize.toFixed(2)}px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -217,14 +279,24 @@ export function SbFigmaHero() {
         const cy = r.top - sr.top + r.height * 0.54;
         ctx.fillText(chText, cx, cy);
       }
+
+      word.style.transform = prevTransform;
+      textCenterUv.set(baseWordBox.cx / Math.max(1, secW), 1 - baseWordBox.cy / Math.max(1, secH));
+      if (displayMat) displayMat.uniforms.uCenter.value.copy(textCenterUv);
       textTex.needsUpdate = true;
+      wakeWebGL(4);
     };
 
     if (!reduced) {
       try {
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(section.clientWidth, section.clientHeight, false);
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: false,
+          powerPreference: 'high-performance',
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(secW, secH, false);
 
         const hasHalfFloat = renderer.capabilities.isWebGL2 || renderer.extensions.has('OES_texture_half_float');
         const rtOpts: THREE.RenderTargetOptions = {
@@ -253,7 +325,7 @@ export function SbFigmaHero() {
             uPrev: { value: rtA.texture },
             uPointer: { value: ptrUv },
             uDelta: { value: ptrDelta },
-            uAspect: { value: section.clientWidth / Math.max(1, section.clientHeight) },
+            uAspect: { value: secW / Math.max(1, secH) },
             uRadius: { value: 0.085 },
             uDecay: { value: 0.935 },
           },
@@ -270,6 +342,8 @@ export function SbFigmaHero() {
             uVel: { value: rtB.texture },
             uTint: { value: inkState.tint },
             uLeave: { value: 0 },
+            uScale: { value: inkState.scale },
+            uCenter: { value: textCenterUv.clone() },
           },
           depthTest: false,
           depthWrite: false,
@@ -283,32 +357,59 @@ export function SbFigmaHero() {
 
         webglReady = true;
         word.style.color = 'transparent';
-        redrawTextTexture();
+        redrawBaseTextTexture();
       } catch {
         webglReady = false;
         word.style.color = '#3A1FFF';
       }
     }
 
-    const handleResize = () => {
-      fitWord();
-      if (renderer && fluidMat) {
-        renderer.setSize(section.clientWidth, section.clientHeight, false);
-        fluidMat.uniforms.uAspect.value = section.clientWidth / Math.max(1, section.clientHeight);
+    // Pure GPU scale updater (0 CPU canvas redraws, 0 getBoundingClientRect!)
+    const applyScale = (scaleVal: number) => {
+      inkState.scale = scaleVal;
+      if (!webglReady) {
+        word.style.transform = scaleVal === 1 ? '' : `scale(${scaleVal.toFixed(4)})`;
+      } else {
+        wakeWebGL(4);
       }
-      redrawTextTexture();
+      const b = getScaledWordLocal(scaleVal);
+      placeLocalBox(box, { left: b.left - 10, top: b.top - 10, width: b.width + 20, height: b.height + 20 });
+      sizeLabel.textContent = `Bricolage · ${Math.round(baseFontSize * scaleVal)} px`;
+      return b;
+    };
+
+    let resizeTimer = 0;
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        fitWordAndMeasure();
+        if (renderer && fluidMat) {
+          renderer.setSize(secW, secH, false);
+          fluidMat.uniforms.uAspect.value = secW / Math.max(1, secH);
+        }
+        redrawBaseTextTexture();
+        if (box.classList.contains('is-on')) {
+          applyScale(inkState.scale);
+        }
+      }, 90);
     };
 
     const ro = new ResizeObserver(handleResize);
     ro.observe(section);
-    document.fonts?.ready.then(handleResize);
+    // Refresh once when Bricolage font finishes loading (lightweight, single texture pass)
+    document.fonts?.load('800 100px "Bricolage Grotesque"', 'Mia Wang').then(() => {
+      fitWordAndMeasure();
+      redrawBaseTextTexture();
+      if (box.classList.contains('is-on')) applyScale(inkState.scale);
+    }).catch(() => {});
 
     const io = new IntersectionObserver(([entry]) => {
       inView = entry?.isIntersecting ?? true;
+      if (inView) wakeWebGL(6);
     });
     io.observe(section);
 
-    const injectFluidAt = (clientX: number, clientY: number, dx: number, dy: number) => {
+    const injectFluidAtClient = (clientX: number, clientY: number, dx: number, dy: number) => {
       const sr = section.getBoundingClientRect();
       const nx = (clientX - sr.left) / Math.max(1, sr.width);
       const ny = 1 - (clientY - sr.top) / Math.max(1, sr.height);
@@ -317,56 +418,149 @@ export function SbFigmaHero() {
         gsap.utils.clamp(-1.4, 1.4, (dx / Math.max(1, sr.width)) * 26),
         gsap.utils.clamp(-1.4, 1.4, (-dy / Math.max(1, sr.height)) * 26)
       );
+      wakeWebGL(95);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
+    // Post-intro interactive draggable Figma bounding box (faithful sbwebdesign ft(t))
+    let interactiveReady = reduced;
+    let dragging = false;
+    let dragStartScale = 1;
+    let dragStartDist = 1;
+    const dragState = { scale: 1 };
+
+    const onSectionPointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       pointerTime = performance.now();
+
+      if (dragging) {
+        const sr = section.getBoundingClientRect();
+        const cx = sr.left + baseWordBox.cx;
+        const cy = sr.top + baseWordBox.cy;
+        const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+        dragState.scale = gsap.utils.clamp(0.35, 1.45, (dragStartScale * dist) / Math.max(20, dragStartDist));
+        applyScale(dragState.scale);
+        return;
+      }
+
       const dx = lastClient.active ? e.clientX - lastClient.x : 0;
       const dy = lastClient.active ? e.clientY - lastClient.y : 0;
       lastClient = { x: e.clientX, y: e.clientY, active: true };
-      injectFluidAt(e.clientX, e.clientY, dx, dy);
-    };
-    section.addEventListener('pointermove', onPointerMove);
+      injectFluidAtClient(e.clientX, e.clientY, dx, dy);
 
-    // Ambient gentle fluid wave across the letters when idle (just like sbwebdesign.ch)
+      if (interactiveReady && !introRunning && !reduced) {
+        const sr = section.getBoundingClientRect();
+        const lx = e.clientX - sr.left;
+        const ly = e.clientY - sr.top;
+        const b = getScaledWordLocal(dragState.scale);
+        const near =
+          inkState.leave < 0.01 &&
+          lx > b.left - 40 &&
+          lx < b.right + 40 &&
+          ly > b.top - 40 &&
+          ly < b.bottom + 40;
+        if (near && !box.classList.contains('is-on')) {
+          applyScale(dragState.scale);
+        }
+        box.classList.toggle('is-on', near);
+        box.classList.toggle('is-live', near);
+      }
+    };
+
+    const hideLiveBox = () => {
+      if (dragging || introRunning) return;
+      box.classList.remove('is-on', 'is-live');
+    };
+
+    const onBoxPointerDown = (e: PointerEvent) => {
+      if (!interactiveReady || introRunning) return;
+      if (!(e.target as HTMLElement | null)?.closest('[data-handle]')) return;
+      e.preventDefault();
+      gsap.killTweensOf(dragState);
+      dragging = true;
+      dragStartScale = dragState.scale;
+      const sr = section.getBoundingClientRect();
+      const cx = sr.left + baseWordBox.cx;
+      const cy = sr.top + baseWordBox.cy;
+      dragStartDist = Math.max(20, Math.hypot(e.clientX - cx, e.clientY - cy));
+      section.classList.add('cursor-grabbing');
+    };
+
+    const onWindowPointerUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      section.classList.remove('cursor-grabbing');
+      const movedEnough = Math.abs(dragState.scale - 1) > 0.06;
+      gsap.to(dragState, {
+        scale: 1,
+        duration: 1.1,
+        ease: 'elastic.out(1, 0.45)',
+        onUpdate: () => {
+          applyScale(dragState.scale);
+        },
+      });
+      if (movedEnough) {
+        const pool = langRef.current === 'zh' ? QUIPS_ZH : QUIPS_EN;
+        const msg = pool[Math.floor(Math.random() * pool.length)];
+        window.__miaGhosts?.say(1, msg, 2400);
+      }
+    };
+
+    section.addEventListener('pointermove', onSectionPointerMove);
+    section.addEventListener('pointerleave', hideLiveBox);
+    box.addEventListener('pointerdown', onBoxPointerDown);
+    window.addEventListener('pointerup', onWindowPointerUp);
+
+    // Ambient gentle fluid wave across the letters when idle
     let sweepDir = true;
+    let sweepTween: gsap.core.Tween | null = null;
     const sweepInterval = window.setInterval(() => {
-      if (!inView || !webglReady || introRunning) return;
+      if (!inView || !webglReady || introRunning || dragging || document.hidden) return;
       const now = performance.now();
-      if (now - pointerTime < 5500 || now - autoSweepTime < 6500) return;
+      if (now - pointerTime < 5800 || now - autoSweepTime < 6800) return;
       autoSweepTime = now;
       const dir = sweepDir;
       sweepDir = !sweepDir;
-      const b = getLettersBounds();
+      const sr = section.getBoundingClientRect();
+      const b = getScaledWordLocal(1);
       const sweep = { t: 0 };
-      let prevX = b.left + b.width * (dir ? 0.04 : 0.96);
-      let prevY = b.top + b.height * 0.5;
-      gsap.to(sweep, {
+      let prevX = sr.left + b.left + b.width * (dir ? 0.04 : 0.96);
+      let prevY = sr.top + b.top + b.height * 0.5;
+      sweepTween?.kill();
+      sweepTween = gsap.to(sweep, {
         t: 1,
         duration: 2.1,
         ease: 'power1.inOut',
         onUpdate: () => {
           const prog = dir ? sweep.t : 1 - sweep.t;
-          const sx = b.left + b.width * (0.04 + 0.92 * prog);
-          const sy = b.top + b.height * (0.5 + 0.25 * Math.sin(sweep.t * Math.PI * 3));
-          injectFluidAt(sx, sy, (sx - prevX) * 1.4, (sy - prevY) * 1.4);
+          const sx = sr.left + b.left + b.width * (0.04 + 0.92 * prog);
+          const sy = sr.top + b.top + b.height * (0.5 + 0.25 * Math.sin(sweep.t * Math.PI * 3));
+          injectFluidAtClient(sx, sy, (sx - prevX) * 1.4, (sy - prevY) * 1.4);
           prevX = sx;
           prevY = sy;
         },
+        onComplete: () => {
+          sweepTween = null;
+        },
       });
-    }, 1200);
+    }, 1400);
 
     const onScrollLeave = () => {
+      hideLiveBox();
       const sr = section.getBoundingClientRect();
-      inkState.leave = gsap.utils.clamp(0, 1, -sr.top / Math.max(1, sr.height * 0.72));
+      const nextLeave = gsap.utils.clamp(0, 1, -sr.top / Math.max(1, sr.height * 0.72));
+      if (Math.abs(nextLeave - inkState.leave) > 0.001) {
+        inkState.leave = nextLeave;
+        wakeWebGL(4);
+      }
     };
     window.addEventListener('scroll', onScrollLeave, { passive: true });
 
     const renderTick = () => {
-      if (!inView || !webglReady || !renderer || !rtA || !rtB || !fluidMat || !displayMat || !fluidScene || !displayScene || !orthoCam) {
-        return;
-      }
+      if (!inView || !webglReady || document.hidden || activeFrames <= 0) return;
+      if (!renderer || !rtA || !rtB || !fluidMat || !displayMat || !fluidScene || !displayScene || !orthoCam) return;
+
+      activeFrames -= 1;
+
       fluidMat.uniforms.uPrev.value = rtA.texture;
       renderer.setRenderTarget(rtB);
       renderer.render(fluidScene, orthoCam);
@@ -374,10 +568,10 @@ export function SbFigmaHero() {
       displayMat.uniforms.uVel.value = rtB.texture;
       displayMat.uniforms.uTint.value = inkState.tint;
       displayMat.uniforms.uLeave.value = inkState.leave;
+      displayMat.uniforms.uScale.value = inkState.scale;
       renderer.setRenderTarget(null);
       renderer.render(displayScene, orthoCam);
 
-      // Swap ping-pong FBO targets & decay pointer impulse
       const tmp = rtA;
       rtA = rtB;
       rtB = tmp;
@@ -385,151 +579,189 @@ export function SbFigmaHero() {
     };
     gsap.ticker.add(renderTick);
 
-    const applyIntroScale = (scaleVal: number) => {
-      word.style.transform = scaleVal === 1 ? '' : `scale(${scaleVal.toFixed(4)})`;
-      redrawTextTexture();
-      const b = getLettersBounds();
-      placeRect(box, { left: b.left - 10, top: b.top - 10, width: b.width + 20, height: b.height + 20 });
-      const fs = parseFloat(getComputedStyle(word).fontSize) || 120;
-      sizeLabel.textContent = `Bricolage · ${Math.round(fs * scaleVal)} px`;
-    };
-
-    const markLen = markPath.getTotalLength();
+    // Orange hand-drawn underline hover replay
+    const markLen = markPath.getTotalLength() || 335;
     markPath.style.strokeDasharray = `${markLen} ${markLen}`;
     markPath.style.strokeDashoffset = reduced ? '0' : `${markLen}`;
 
+    const onMarkEnter = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || introRunning || gsap.isTweening(markPath)) return;
+      gsap.fromTo(markPath, { strokeDashoffset: markLen }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' });
+    };
+    const markWrap = markWrapRef.current;
+    markWrap?.addEventListener('pointerenter', onMarkEnter);
+
+    // Helper: screen coordinates of a point along the orange SVG underline path (exact sbwebdesign _(s))
+    const getMarkScreenPoint = (t: number) => {
+      const pt = markPath.getPointAtLength(markLen * gsap.utils.clamp(0, 1, t));
+      const ctm = markPath.getScreenCTM();
+      return ctm ? new DOMPoint(pt.x, pt.y).matrixTransform(ctm) : new DOMPoint(0, 0);
+    };
+
+    // Light-Canvas Faithful Figma Intro Choreography (NO black preloader, NO uIntro hide!)
     let introTl: gsap.core.Timeline | null = null;
     if (!reduced) {
       const seen = sessionStorage.getItem('mia_figma_hero_seen') === '1';
       sessionStorage.setItem('mia_figma_hero_seen', '1');
-      const speed = seen ? 0.5 : 1;
+      const speed = seen ? 0.55 : 1;
+      const isTouch = !window.matchMedia('(hover: hover)').matches;
       const ghosts = window.__miaGhosts;
 
       introRunning = true;
-      const anim = { frame: 0, scale: 0.45, line: 0 };
-      const getFrameTarget = () => {
-        const sr = section.getBoundingClientRect();
-        const pad = Math.max(16, Math.min(36, sr.width * 0.025));
-        return { left: sr.left + pad, top: sr.top + 92, width: sr.width - pad * 2, height: sr.height - 112 };
-      };
+      const anim = { frame: 0, scale: 0.42, line: 0 };
+      const ft = getFrameTargetLocal();
 
       gsap.set(section.querySelectorAll('[data-hero-meta]'), { opacity: 0, y: 18 });
       inkState.tint = 0;
       if (!webglReady) word.style.color = '#141413';
-      applyIntroScale(anim.scale);
+      applyScale(anim.scale);
 
       introTl = gsap.timeline({
         onComplete: () => {
           introRunning = false;
-          word.style.transform = '';
-          redrawTextTexture();
-          box.classList.remove('is-on');
+          interactiveReady = true;
+          dragState.scale = 1;
+          inkState.scale = 1;
+          if (!webglReady) word.style.transform = '';
+          box.classList.remove('is-on', 'is-live');
           frame.classList.remove('is-on');
           guide.classList.remove('is-on');
           palette.classList.remove('is-on', 'is-picked');
+          wakeWebGL(4);
         },
       });
 
       introTl
         .call(() => {
-          const ft = getFrameTarget();
-          ghosts?.place(0, ft.left, ft.top, true);
+          const sr = section.getBoundingClientRect();
+          ghosts?.place(0, sr.left + ft.left, sr.top + ft.top, true);
           frame.classList.add('is-on');
-          placeRect(frame, { ...ft, width: 0, height: 0 });
-        }, [], 0.05)
+          placeLocalBox(frame, { ...ft, width: 0, height: 0 });
+        }, [], 0.04)
         .to(anim, {
           frame: 1,
-          duration: 0.7 * speed,
+          duration: 0.72 * speed,
           ease: 'power2.inOut',
           onUpdate: () => {
-            const ft = getFrameTarget();
             const w = ft.width * anim.frame;
             const h = ft.height * anim.frame;
-            placeRect(frame, { left: ft.left, top: ft.top, width: w, height: h });
-            ghosts?.place(0, ft.left + w, ft.top + h);
+            placeLocalBox(frame, { left: ft.left, top: ft.top, width: w, height: h });
+            const srTop = section.getBoundingClientRect().top;
+            ghosts?.place(0, ft.left + w, srTop + ft.top + h);
           },
-        }, 0.15 * speed)
+        }, 0.14 * speed)
         .call(() => {
-          const b = getLettersBounds();
-          ghosts?.place(1, b.left + b.width * 0.56, b.top + b.height * 0.45);
-          ghosts?.say(1, langRef.current === 'zh' ? 'Bricolage，特粗' : 'Bricolage, bold', 1400);
+          const sr = section.getBoundingClientRect();
+          const b = getScaledWordLocal(anim.scale);
+          ghosts?.place(1, sr.left + b.left + b.width * 0.56, sr.top + b.top + b.height * 0.55);
+          ghosts?.say(1, langRef.current === 'zh' ? 'Bricolage，特粗' : 'Bricolage, bold', 1500);
           box.classList.add('is-on');
-          applyIntroScale(anim.scale);
-          const br = box.getBoundingClientRect();
-          ghosts?.place(0, br.right, br.bottom);
-        }, [], 0.9 * speed)
+          const b2 = applyScale(anim.scale);
+          ghosts?.place(0, sr.left + b2.right + 10, sr.top + b2.bottom + 10);
+        }, [], 0.92 * speed)
         .to(anim, {
           scale: 1,
           duration: 0.95 * speed,
           ease: 'power2.inOut',
           onUpdate: () => {
-            applyIntroScale(anim.scale);
-            const br = box.getBoundingClientRect();
-            ghosts?.place(0, br.right, br.bottom);
+            const b = applyScale(anim.scale);
+            const srTop = section.getBoundingClientRect().top;
+            ghosts?.place(0, b.right + 10, srTop + b.bottom + 10);
           },
         }, 1.2 * speed)
         .call(() => {
-          const br = box.getBoundingClientRect();
-          const sr = section.getBoundingClientRect();
-          palette.style.transform = `translate(${Math.min(br.right - sr.left - 118, sr.width - 180)}px, ${Math.max(88, br.top - sr.top - 52)}px)`;
+          const b = getScaledWordLocal(1);
+          palette.style.transform = `translate3d(${Math.min(b.right - 108, secW - 180)}px, ${Math.max(88, b.top - 56)}px, 0)`;
           palette.classList.add('is-on');
           const lastSwatch = palette.lastElementChild?.getBoundingClientRect();
-          if (lastSwatch) ghosts?.place(1, lastSwatch.left + lastSwatch.width / 2, lastSwatch.top + lastSwatch.height / 2);
-        }, [], 2.2 * speed)
+          if (lastSwatch) {
+            ghosts?.place(1, lastSwatch.left + lastSwatch.width / 2, lastSwatch.top + lastSwatch.height / 2);
+          }
+        }, [], 2.25 * speed)
         .call(() => {
           palette.classList.add('is-picked');
-          ghosts?.say(1, '#3A1FFF 💙', 1300);
+          ghosts?.say(1, '#3A1FFF 💙', 1400);
           if (!webglReady) word.style.color = '#3A1FFF';
-          const b = getLettersBounds();
-          injectFluidAt(b.left + b.width * 0.42, b.top + b.height * 0.5, 45, -24);
-        }, [], 2.6 * speed)
-        .to(inkState, { tint: 1, duration: 0.5, ease: 'power1.inOut' }, 2.6 * speed)
+          const sr = section.getBoundingClientRect();
+          const b = getScaledWordLocal(1);
+          injectFluidAtClient(sr.left + b.left + b.width * 0.42, sr.top + b.top + b.height * 0.5, 45, -24);
+        }, [], 2.68 * speed)
+        .to(inkState, {
+          tint: 1,
+          duration: 0.52,
+          ease: 'power1.inOut',
+          onUpdate: () => wakeWebGL(6),
+        }, 2.68 * speed)
         .call(() => {
           palette.classList.remove('is-on');
           box.classList.remove('is-on');
           gsap.to(section.querySelectorAll('[data-hero-meta]'), {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            duration: 0.78,
             ease: 'power3.out',
             stagger: 0.08,
           });
-        }, [], 3.05 * speed)
+        }, [], 3.18 * speed)
+        // Ghost 0 flies to exact start of orange underline & physically draws it!
+        .call(() => {
+          const pt = getMarkScreenPoint(0);
+          if (pt.x > 0 && pt.y > 0) ghosts?.place(0, pt.x, pt.y);
+        }, [], 3.45 * speed)
         .to(anim, {
           line: 1,
-          duration: 0.75 * speed,
+          duration: 0.82 * speed,
           ease: 'power2.inOut',
           onUpdate: () => {
             markPath.style.strokeDashoffset = `${markLen * (1 - anim.line)}`;
+            const pt = getMarkScreenPoint(anim.line);
+            if (pt.x > 0 && pt.y > 0) ghosts?.place(0, pt.x, pt.y);
           },
-        }, 3.25 * speed)
+        }, 3.72 * speed)
         .call(() => {
-          const b = getLettersBounds();
+          const b = getScaledWordLocal(1);
           const cr = claim.getBoundingClientRect();
           const sr = section.getBoundingClientRect();
-          guide.style.transform = `translate(${cr.left - sr.left + 32}px, ${b.bottom - sr.top}px)`;
-          guide.style.height = `${Math.max(0, cr.top - b.bottom)}px`;
+          const dist = Math.max(0, cr.top - (sr.top + b.bottom));
+          guide.style.transform = `translate3d(${cr.left - sr.left + 36}px, ${b.bottom}px, 0)`;
+          guide.style.height = `${dist}px`;
           const sp = guide.querySelector('span');
-          if (sp) sp.textContent = `${Math.max(0, Math.round(cr.top - b.bottom))}`;
+          if (sp) sp.textContent = `${Math.round(dist)}`;
           guide.classList.add('is-on');
-        }, [], 3.85 * speed)
+        }, [], 4.62 * speed)
         .call(() => {
           guide.classList.remove('is-on');
           frame.classList.remove('is-on');
           ghosts?.idle(1);
-          ghosts?.say(0, langRef.current === 'zh' ? '完成 ✓' : 'Ready ✓', 1800);
-        }, [], 4.3 * speed)
-        .call(() => ghosts?.idle(0), [], 5.6 * speed);
+          ghosts?.say(
+            0,
+            isTouch
+              ? langRef.current === 'zh'
+                ? '完成 ✓'
+                : 'Ready ✓'
+              : langRef.current === 'zh'
+                ? '完成，试着拖动边框 👆'
+                : 'Ready. Drag the frame 👆',
+            2600
+          );
+        }, [], 5.25 * speed)
+        .call(() => ghosts?.idle(0), [], 7.45 * speed);
     }
 
     return () => {
       introTl?.kill();
+      sweepTween?.kill();
+      window.clearTimeout(resizeTimer);
       ro.disconnect();
       io.disconnect();
       window.clearInterval(sweepInterval);
       window.removeEventListener('scroll', onScrollLeave);
       gsap.ticker.remove(renderTick);
-      section.removeEventListener('pointermove', onPointerMove);
+      section.removeEventListener('pointermove', onSectionPointerMove);
+      section.removeEventListener('pointerleave', hideLiveBox);
+      box.removeEventListener('pointerdown', onBoxPointerDown);
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      markWrap?.removeEventListener('pointerenter', onMarkEnter);
       rtA?.dispose();
       rtB?.dispose();
       textTex?.dispose();
@@ -554,7 +786,7 @@ export function SbFigmaHero() {
         className="pointer-events-none absolute inset-0 z-10 h-full w-full"
       />
 
-      {/* Intro-only Figma choreography chrome */}
+      {/* Figma choreography & post-intro draggable resize chrome */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
         <div
           ref={frameRef}
@@ -564,18 +796,18 @@ export function SbFigmaHero() {
             <svg viewBox="0 0 12 12" className="h-3 w-3 fill-none stroke-current stroke-[1.2]">
               <path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10" />
             </svg>
-            Hero · Desktop
+            Hero · <em ref={frameDeviceRef} className="not-italic">Desktop</em>
           </span>
         </div>
 
         <div
           ref={boxRef}
-          className="absolute left-0 top-0 border-[1.5px] border-[#3A1FFF] opacity-0 transition-opacity duration-300 [&.is-on]:opacity-100"
+          className="absolute left-0 top-0 border-[1.5px] border-[#3A1FFF] opacity-0 transition-opacity duration-200 [&.is-live_i]:pointer-events-auto [&.is-on]:opacity-100"
         >
-          <i className="absolute -top-1.5 -left-1.5 h-3 w-3 border-[1.5px] border-[#3A1FFF] bg-white" />
-          <i className="absolute -top-1.5 -right-1.5 h-3 w-3 border-[1.5px] border-[#3A1FFF] bg-white" />
-          <i className="absolute -bottom-1.5 -left-1.5 h-3 w-3 border-[1.5px] border-[#3A1FFF] bg-white" />
-          <i className="absolute -right-1.5 -bottom-1.5 h-3 w-3 border-[1.5px] border-[#3A1FFF] bg-white" />
+          <i data-handle="nw" className="absolute -top-1.5 -left-1.5 h-3 w-3 cursor-nwse-resize border-[1.5px] border-[#3A1FFF] bg-white" />
+          <i data-handle="ne" className="absolute -top-1.5 -right-1.5 h-3 w-3 cursor-nesw-resize border-[1.5px] border-[#3A1FFF] bg-white" />
+          <i data-handle="sw" className="absolute -bottom-1.5 -left-1.5 h-3 w-3 cursor-nesw-resize border-[1.5px] border-[#3A1FFF] bg-white" />
+          <i data-handle="se" className="absolute -right-1.5 -bottom-1.5 h-3 w-3 cursor-nwse-resize border-[1.5px] border-[#3A1FFF] bg-white" />
           <span
             ref={sizeRef}
             className="absolute top-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded bg-[#3A1FFF] px-2 py-0.5 font-mono text-[11px] font-semibold whitespace-nowrap text-white shadow-sm"
@@ -595,7 +827,7 @@ export function SbFigmaHero() {
 
         <div
           ref={guideRef}
-          className="absolute left-0 top-0 w-px bg-[#FF5B2E] opacity-0 transition-opacity duration-300 [&.is-on]:opacity-100"
+          className="absolute left-0 top-0 w-px bg-[#FF5B2E] opacity-0 transition-opacity duration-300 before:absolute before:top-0 before:-left-1 before:h-px before:w-2.5 before:bg-[#FF5B2E] before:content-[''] after:absolute after:bottom-0 after:-left-1 after:h-px after:w-2.5 after:bg-[#FF5B2E] after:content-[''] [&.is-on]:opacity-100"
         >
           <span className="absolute top-1/2 left-2 -translate-y-1/2 rounded bg-[#FF5B2E] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white" />
         </div>
@@ -633,8 +865,8 @@ export function SbFigmaHero() {
           >
             {lang === 'zh' ? (
               <>
-                把调研做成让人
-                <span className="relative inline-block text-[#3A1FFF]">
+                把界面与实体原型，做成让人
+                <span ref={markWrapRef} className="pointer-events-auto relative inline-block text-[#3A1FFF]">
                   安心且难忘的体验。
                   <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-2 left-0 h-3 w-full overflow-visible">
                     <path
@@ -652,7 +884,7 @@ export function SbFigmaHero() {
             ) : (
               <>
                 Interfaces &amp; tactile prototypes you{' '}
-                <span className="relative inline-block text-[#3A1FFF]">
+                <span ref={markWrapRef} className="pointer-events-auto relative inline-block text-[#3A1FFF]">
                   don&apos;t forget.
                   <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-2 left-0 h-3 w-full overflow-visible">
                     <path
@@ -671,7 +903,10 @@ export function SbFigmaHero() {
           </p>
 
           <p data-hero-meta className="font-mono text-xs text-[#6E6C65]">
-            {lang === 'zh' ? '向下滚动 ↓' : 'Scroll ↓'}
+            {lang === 'zh' ? '向下滚动 ' : 'Scroll '}
+            <span aria-hidden="true" className="inline-block animate-bounce">
+              ↓
+            </span>
           </p>
         </div>
       </div>

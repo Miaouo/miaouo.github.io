@@ -222,26 +222,33 @@ export function AboutValuesDeck() {
     const onNext = () => fling(1);
     nextBtn.addEventListener('click', onNext);
 
-    let drag: { x: number; card: HTMLElement } | null = null;
+    let drag: { x: number; y: number; maxMove: number; card: HTMLElement } | null = null;
     const onDown = (e: PointerEvent) => {
       const top = order[0];
       if (!top || busy || !(e.target instanceof Node) || !top.contains(e.target)) return;
       deck.setPointerCapture(e.pointerId);
-      drag = { x: e.clientX, card: top };
+      drag = { x: e.clientX, y: e.clientY, maxMove: 0, card: top };
       top.classList.add('cursor-grabbing');
     };
     const onMove = (e: PointerEvent) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      gsap.set(drag.card, { x: dx, rotation: dx * 0.06 });
+      const dy = e.clientY - drag.y;
+      drag.maxMove = Math.max(drag.maxMove, Math.hypot(dx, dy));
+      if (drag.maxMove >= 6) {
+        gsap.set(drag.card, { x: dx, rotation: dx * 0.06 });
+      }
     };
     const onUp = (e: PointerEvent) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
+      const maxMove = drag.maxMove;
       const card = drag.card;
       card.classList.remove('cursor-grabbing');
       drag = null;
-      if (Math.abs(dx) > 110 || (Math.abs(dx) > 30 && Math.abs(e.movementX) > 7)) {
+      if (e.type === 'pointerup' && maxMove < 8) {
+        fling(1);
+      } else if (Math.abs(dx) > 110 || (Math.abs(dx) > 30 && Math.abs(e.movementX) > 7)) {
         fling(Math.sign(dx) || 1, dx, dx * 0.06);
       } else {
         gsap.to(card, { x: 0, rotation: 0, duration: 0.78, ease: 'elastic.out(1, 0.5)' });
@@ -261,7 +268,7 @@ export function AboutValuesDeck() {
           once: true,
           onEnter: () => {
             window.__miaGhosts?.follow(0, deck, 0.45, 0.35);
-            window.__miaGhosts?.say(0, lang === 'zh' ? '把卡片拖走试试 →' : 'Drag & fling a card →', 2600);
+            window.__miaGhosts?.say(0, lang === 'zh' ? '点击或拖走卡片试试 →' : 'Click or drag a card →', 2600);
             gsap.delayedCall(2.8, () => window.__miaGhosts?.idle(0));
           },
         });
@@ -312,7 +319,7 @@ export function AboutValuesDeck() {
             )}
           </h2>
           <p className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs text-[#52504A]">
-            <span>{lang === 'zh' ? '按住拖拽甩飞卡片 ·' : 'Drag & fling a card ·'}</span>
+            <span>{lang === 'zh' ? '点击或拖拽卡片切换 ·' : 'Click or drag a card ·'}</span>
             <button
               ref={nextBtnRef}
               type="button"
@@ -352,85 +359,145 @@ export function AboutValuesDeck() {
 }
 
 // ============================================================================
-// 3. Open 1:1 sbwebdesign.ch "Womit wir bauen" Spring-Repulsion Toolbox
+// 3. Off the Clock — Spring-Repulsion Personal Interests Cloud
 // ============================================================================
-interface PhysicalTool {
-  label: string;
-  projects?: { slug: string; title: string }[];
+type PillStyle = 'brand' | 'hot' | 'outline' | 'plain';
+
+interface InterestPill {
+  id: string;
+  en: string;
+  zh: string;
+  style: PillStyle;
+  noteEn: string;
+  noteZh: string;
+  buddyExpr: 'happy' | 'love' | 'laughing' | 'wink' | 'cool' | '3d' | 'research';
 }
 
-const SB_STYLE_CYCLE = ['plain', 'brand', 'plain', 'hot', 'plain', 'outline'] as const;
-
-const CURATED_TOOLS: PhysicalTool[] = [
-  { label: 'VS Code' },
+// Ordered intentionally for balanced 4 + 4 + 3 staggered desktop composition
+// matching sbwebdesign.ch visual rhythm: 2 indigo : 2 orange : 2 thin-outline : 5 airy plain words
+const PERSONAL_INTERESTS: InterestPill[] = [
+  // Row 1 (4): plain · brand · plain · hot
   {
-    label: 'Figma',
-    projects: [
-      { slug: 'mumate', title: '01 MuMate' },
-      { slug: 'fitrealm', title: '04 FitRealm' },
-      { slug: 'parkio', title: '06 PARKIO' },
-    ],
-  },
-  { label: 'GSAP' },
-  {
-    label: 'D3.js',
-    projects: [{ slug: 'cleanzone-insight', title: '02 CleanZone' }],
+    id: 'music',
+    en: 'Music',
+    zh: '音乐',
+    style: 'plain',
+    noteEn: 'Pop, Hip-Hop, R&B, Guofeng, and ACG all living together on one chaotic shuffle playlist.',
+    noteZh: '流行、嘻哈说唱、R&B、古风和二次元全都在随机播放。',
+    buddyExpr: 'happy',
   },
   {
-    label: 'Think-Aloud',
-    projects: [
-      { slug: 'mumate', title: '01 MuMate' },
-      { slug: 'cleanzone-insight', title: '02 CleanZone' },
-    ],
-  },
-  { label: 'Astro' },
-  { label: 'HTML' },
-  {
-    label: 'Blender',
-    projects: [{ slug: 'balenciaga-cacao', title: '08 Balenciaga Cacao' }],
-  },
-  { label: 'CSS' },
-  {
-    label: 'Unity VR',
-    projects: [{ slug: 'campus-fire-vr', title: '07 EmberEscape VR' }],
+    id: 'cats',
+    en: 'Cats',
+    zh: '猫咪',
+    style: 'brand',
+    noteEn: 'Living with a 4-year-old Silver Shaded cat, and yes, I always carry cat treats in my bag.',
+    noteZh: '家里养着一只 4 岁的银渐层，出门随身携带猫条',
+    buddyExpr: 'love',
   },
   {
-    label: 'Co-Design',
-    projects: [{ slug: 'moonphase', title: '03 MoonPhase' }],
+    id: 'food-hunting',
+    en: 'Food Hunting',
+    zh: '探店',
+    style: 'plain',
+    noteEn: 'Certified foodie. My favorite weekend plan is wandering around to find hidden spots and great eats.',
+    noteZh: '资深吃货一枚，周末最大的快乐之一就是到处挖宝藏小店和好吃的。',
+    buddyExpr: 'happy',
   },
   {
-    label: 'Rhino 3D',
-    projects: [{ slug: 'bus-station', title: '05 First Aid Kit' }],
+    id: 'lolita',
+    en: 'Lolita',
+    zh: 'Lolita',
+    style: 'hot',
+    noteEn: 'Ten years into Lolita fashion. Half my closet is permanently reserved for dresses.',
+    noteZh: '十年资深 lo 娘，衣柜里永远为小裙子留着位置',
+    buddyExpr: 'love',
+  },
+  // Row 2 (4): outline · plain · brand · plain
+  {
+    id: 'diy',
+    en: 'DIY',
+    zh: 'DIY',
+    style: 'outline',
+    noteEn: 'Perler beads, paint-by-numbers, cross-stitch, clay, and woodworking. If it involves making things by hand, I have probably tried it.',
+    noteZh: '拼豆、数字油画、十字绣、泥塑、木工全都折腾过',
+    buddyExpr: '3d',
   },
   {
-    label: 'SUS & HE',
-    projects: [
-      { slug: 'bus-station', title: '05 First Aid Kit' },
-      { slug: 'parkio', title: '06 PARKIO' },
-    ],
+    id: 'novels',
+    en: 'Novels',
+    zh: '小说',
+    style: 'plain',
+    noteEn: 'My personal record is finishing a 200,000-word novel in a single day.',
+    noteZh: '最快一天就能啃完 20 万字的小说',
+    buddyExpr: 'happy',
   },
   {
-    label: 'Fusion 360',
-    projects: [{ slug: 'balenciaga-cacao', title: '08 Balenciaga Cacao' }],
+    id: 'sillytavern',
+    en: 'SillyTavern',
+    zh: 'SillyTavern',
+    style: 'brand',
+    noteEn: 'Spending my free time tinkering with local LLM front-ends, character cards, and custom UI themes.',
+    noteZh: '业余爱折腾大模型前端和角色卡配置还有美化',
+    buddyExpr: 'research',
   },
   {
-    label: 'p5.js',
-    projects: [{ slug: 'cleanzone-insight', title: '02 CleanZone' }],
+    id: 'anime',
+    en: 'Anime',
+    zh: '动漫',
+    style: 'plain',
+    noteEn: 'Just a casual watcher, not a hardcore completionist. Good recommendations are always welcome!',
+    noteZh: '不是硬核追番党，平时偶尔看看，有好看的随时欢迎安利！',
+    buddyExpr: 'laughing',
+  },
+  // Row 3 (3): outline · plain · hot (balanced bottom row, zero orphan)
+  {
+    id: 'jk',
+    en: 'JK Uniform',
+    zh: 'JK',
+    style: 'outline',
+    noteEn: 'Worn JK uniforms for eight years. I own a whole closet of plaid skirts, but sailor collars are still my favorite :)',
+    noteZh: '穿了八年 JK，有一衣柜的格裙，但最喜欢水手服：）',
+    buddyExpr: 'wink',
+  },
+  {
+    id: 'night-owl',
+    en: 'Night Owl',
+    zh: '熬夜',
+    style: 'plain',
+    noteEn: 'Most of my good ideas show up after midnight, and that is usually when real work begins.',
+    noteZh: '晚上的灵感充沛，工作大部分都在晚上开启',
+    buddyExpr: 'wink',
+  },
+  {
+    id: 'gaming',
+    en: 'Gaming',
+    zh: '游戏',
+    style: 'hot',
+    noteEn: 'Valorant, Naraka: Bladepoint, League of Legends, plus everything on Steam from big AAA titles to tiny indie games.',
+    noteZh: '瓦罗兰特、永劫无间、英雄联盟，Steam 里从 3A 大作到独立小游戏',
+    buddyExpr: 'cool',
   },
 ];
 
-const TOOL_CLASS: Record<(typeof SB_STYLE_CYCLE)[number], string> = {
-  brand: 'bg-[#0038FF] text-white font-bold',
-  hot: 'bg-[#FF5A00] text-[#141413] font-bold',
-  outline: 'border-2 border-[#141413] text-[#141413] font-bold',
-  plain: 'text-[#141413] font-light',
+const TOOL_CLASS: Record<PillStyle, string> = {
+  brand: 'bg-[#3A1FFF] text-white font-bold px-[0.82em] py-[0.24em] shadow-xs',
+  hot: 'bg-[#FF5A00] text-[#141413] font-bold px-[0.82em] py-[0.24em] shadow-xs',
+  outline: 'border-[1.5px] border-[#141413] bg-[#F7F6F2]/80 text-[#141413] font-bold px-[0.82em] py-[0.24em]',
+  plain: 'text-[#141413] font-normal px-[0.3em] py-[0.14em]',
 };
 
-export function SpringPhysicalToolbox() {
+const ROW_STAGGER_Y = [
+  [-10, -26, 6, -18],
+  [8, -6, 18, -14],
+  [12, -10, -4],
+];
+
+export function OffTheClockCloud() {
   const lang = useLang();
   const secRef = useRef<HTMLElement | null>(null);
   const fieldRef = useRef<HTMLDivElement | null>(null);
-  const [picked, setPicked] = useState<PhysicalTool | null>(null);
+  const [picked, setPicked] = useState<InterestPill | null>(null);
 
   useEffect(() => {
     const field = fieldRef.current;
@@ -440,6 +507,8 @@ export function SpringPhysicalToolbox() {
 
     const bodies = els.map((el) => ({
       el,
+      w: el.offsetWidth || 100,
+      h: el.offsetHeight || 44,
       homeX: 0,
       homeY: 0,
       x: 0,
@@ -448,30 +517,101 @@ export function SpringPhysicalToolbox() {
       vy: 0,
     }));
 
-    // Exact 1:1 sbwebdesign.ch 5-column staggered home layout
     const computeHomes = () => {
-      const w = field.clientWidth;
-      const h = field.clientHeight;
-      const cols = w < 480 ? 2 : w < 700 ? 3 : 5;
-      const rows = Math.ceil(bodies.length / cols);
+      const fw = field.clientWidth;
+      const fh = field.clientHeight;
+      if (fw < 40 || fh < 40) return;
 
-      bodies.forEach((b, i) => {
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        const jx = Math.sin(i * 12.9898) * 0.28;
-        const jy = Math.cos(i * 78.233) * 0.25;
-        const rawX = ((col + 0.5 + jx + (row % 2) * 0.35) / (cols + 0.35)) * w - b.el.offsetWidth / 2;
-        const rawY = ((row + 0.5 + jy) / rows) * h - b.el.offsetHeight / 2;
-        b.homeX = Math.min(Math.max(rawX, 8), Math.max(8, w - b.el.offsetWidth - 8));
-        b.homeY = Math.min(Math.max(rawY, 8), Math.max(8, h - b.el.offsetHeight - 8));
+      const padX = fw < 520 ? 12 : 24;
+      const padY = 20;
+      const usableW = Math.max(120, fw - padX * 2);
+      const usableH = Math.max(180, fh - padY * 2);
+
+      for (const b of bodies) {
+        b.w = b.el.offsetWidth || 96;
+        b.h = b.el.offsetHeight || 42;
+      }
+
+      const rowSizes = fw < 520 ? [2, 3, 2, 2, 2] : fw < 780 ? [3, 3, 3, 2] : [4, 4, 3];
+      const totalRows = rowSizes.length;
+      let cursor = 0;
+
+      rowSizes.forEach((count, r) => {
+        const slice = bodies.slice(cursor, cursor + count);
+        cursor += count;
+        if (!slice.length) return;
+
+        const sumW = slice.reduce((acc, b) => acc + b.w, 0);
+        const freeW = Math.max(16, usableW - sumW);
+        // Slightly inset 3-item bottom row horizontally so it feels organically centered like sbwebdesign.ch
+        const sideWeight = count === 3 && fw >= 780 ? 0.65 : 0.35;
+        const slots = Math.max(1, count - 1) + sideWeight * 2;
+        const unitGap = freeW / slots;
+        const rowShift = fw >= 780 ? (r === 1 ? 18 : r === 2 ? -6 : 0) : 0;
+
+        let curX = padX + unitGap * sideWeight + rowShift;
+        slice.forEach((b, c) => {
+          const jitterY = fw >= 780 ? (ROW_STAGGER_Y[r]?.[c] ?? 0) : (c % 2 === 0 ? -6 : 6);
+          const baseY = padY + ((r + 0.5) / totalRows) * usableH - b.h * 0.5 + jitterY;
+          b.homeX = Math.min(Math.max(curX, padX), Math.max(padX, fw - b.w - padX));
+          b.homeY = Math.min(Math.max(baseY, padY), Math.max(padY, fh - b.h - padY));
+          curX += b.w + unitGap;
+        });
       });
+
+      // 48-iteration deterministic AABB relaxation solver -> guarantees ZERO overlap at rest
+      const gapX = fw < 520 ? 14 : 30;
+      const gapY = fw < 520 ? 14 : 24;
+      for (let iter = 0; iter < 48; iter++) {
+        let moved = false;
+        for (let i = 0; i < bodies.length; i++) {
+          for (let j = i + 1; j < bodies.length; j++) {
+            const a = bodies[i];
+            const b = bodies[j];
+            const dx = b.homeX + b.w * 0.5 - (a.homeX + a.w * 0.5);
+            const dy = b.homeY + b.h * 0.5 - (a.homeY + a.h * 0.5);
+            const overlapX = (a.w + b.w) * 0.5 + gapX - Math.abs(dx);
+            const overlapY = (a.h + b.h) * 0.5 + gapY - Math.abs(dy);
+            if (overlapX > 0 && overlapY > 0) {
+              moved = true;
+              if (overlapX < overlapY) {
+                const dir = dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx);
+                const push = overlapX * 0.52;
+                a.homeX -= dir * push;
+                b.homeX += dir * push;
+              } else {
+                const dir = dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy);
+                const push = overlapY * 0.52;
+                a.homeY -= dir * push;
+                b.homeY += dir * push;
+              }
+            }
+          }
+        }
+        for (const b of bodies) {
+          b.homeX = Math.min(Math.max(b.homeX, padX), Math.max(padX, fw - b.w - padX));
+          b.homeY = Math.min(Math.max(b.homeY, padY), Math.max(padY, fh - b.h - padY));
+        }
+        if (!moved) break;
+      }
     };
 
     computeHomes();
     bodies.forEach((b) => {
       b.x = b.homeX;
-      b.y = reduced ? b.homeY : -200 - Math.random() * 300;
-      b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px)`;
+      b.y = reduced ? b.homeY : b.homeY - 70 - Math.random() * 80;
+      b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+    });
+
+    const rafInit = requestAnimationFrame(() => {
+      computeHomes();
+      if (reduced) {
+        bodies.forEach((b) => {
+          b.x = b.homeX;
+          b.y = b.homeY;
+          b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+        });
+      }
     });
 
     const ro = new ResizeObserver(computeHomes);
@@ -509,27 +649,65 @@ export function SpringPhysicalToolbox() {
       if (!inView) return;
       const dt = Math.min(deltaMs / 1000, 0.033) * 60;
       ptrEnergy *= Math.pow(0.9, dt);
+
+      const fw = field.clientWidth;
+      const fh = field.clientHeight;
+      const padX = fw < 520 ? 10 : 18;
+      const padY = 14;
+
+      // 1. Home spring + pointer repulsion
       for (const b of bodies) {
-        let fx = (b.homeX - b.x) * 0.065;
-        let fy = (b.homeY - b.y) * 0.065;
+        let fx = (b.homeX - b.x) * 0.075;
+        let fy = (b.homeY - b.y) * 0.075;
         if (ptr && !reduced && ptrEnergy > 0.04) {
-          const cx = b.x + b.el.offsetWidth * 0.5;
-          const cy = b.y + b.el.offsetHeight * 0.5;
+          const cx = b.x + b.w * 0.5;
+          const cy = b.y + b.h * 0.5;
           const dx = cx - ptr.x;
           const dy = cy - ptr.y;
           const dist = Math.hypot(dx, dy) || 1;
-          const radius = 165;
+          const radius = 155;
           if (dist < radius) {
-            const push = Math.pow(1 - dist / radius, 2) * 8.2 * Math.min(1, ptrEnergy);
+            const push = Math.pow(1 - dist / radius, 2) * 7.6 * Math.min(1, ptrEnergy);
             fx += (dx / dist) * push;
             fy += (dy / dist) * push;
           }
         }
-        b.vx = (b.vx + fx * dt) * 0.82;
-        b.vy = (b.vy + fy * dt) * 0.82;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${(b.vx * 0.8).toFixed(1)}deg)`;
+        b.vx = (b.vx + fx * dt) * 0.81;
+        b.vy = (b.vy + fy * dt) * 0.81;
+      }
+
+      // 2. Real-time pill-to-pill separation so moving pills push each other instead of overlapping
+      const liveGap = 14;
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i];
+          const b = bodies[j];
+          const dx = b.x + b.w * 0.5 - (a.x + a.w * 0.5);
+          const dy = b.y + b.h * 0.5 - (a.y + a.h * 0.5);
+          const ox = (a.w + b.w) * 0.5 + liveGap - Math.abs(dx);
+          const oy = (a.h + b.h) * 0.5 + liveGap - Math.abs(dy);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) {
+              const dir = dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx);
+              const f = ox * 0.16 * dt;
+              a.vx -= dir * f;
+              b.vx += dir * f;
+            } else {
+              const dir = dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy);
+              const f = oy * 0.16 * dt;
+              a.vy -= dir * f;
+              b.vy += dir * f;
+            }
+          }
+        }
+      }
+
+      // 3. Integrate & clamp strictly inside field bounds
+      for (const b of bodies) {
+        b.x = Math.min(Math.max(b.x + b.vx * dt, padX), Math.max(padX, fw - b.w - padX));
+        b.y = Math.min(Math.max(b.y + b.vy * dt, padY), Math.max(padY, fh - b.h - padY));
+        const rot = Math.max(-10, Math.min(10, b.vx * 0.65));
+        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
       }
     };
     gsap.ticker.add(tick);
@@ -542,7 +720,7 @@ export function SpringPhysicalToolbox() {
           once: true,
           onEnter: () => {
             window.__miaGhosts?.follow(1, field, 0.58, 0.4);
-            window.__miaGhosts?.say(1, lang === 'zh' ? '鼠标滑过去试试' : 'Sweep your mouse over', 2400);
+            window.__miaGhosts?.say(1, lang === 'zh' ? '鼠标滑过去拨一拨' : 'Sweep your mouse over', 2400);
             gsap.delayedCall(2.6, () => window.__miaGhosts?.idle(1));
           },
         });
@@ -550,6 +728,7 @@ export function SpringPhysicalToolbox() {
     }, secRef);
 
     return () => {
+      cancelAnimationFrame(rafInit);
       ctx.revert();
       ro.disconnect();
       io.disconnect();
@@ -565,80 +744,73 @@ export function SpringPhysicalToolbox() {
       className="relative mt-16 overflow-hidden border-t border-[#E4E0D8] py-20 sm:py-28"
     >
       <ScrollRibbon
-        d="M-100 300 C200 150 400 650 720 500 C1040 350 1200 700 1540 600"
-        stroke="#0038FF"
-        strokeWidth={42}
-        opacity={0.78}
+        d="M-40 240 C260 440 520 560 760 430 C980 310 1200 540 1500 470"
+        stroke="#3A1FFF"
+        strokeWidth={32}
+        opacity={0.92}
       />
 
-      <header className="relative z-10">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#52504A]">
-          <span className="text-[#0038FF]">// </span>
-          {lang === 'zh' ? '工具箱' : 'TOOLBOX'}
+      <header className="relative z-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#52504A]">
+            <span className="text-[#3A1FFF]">// </span>
+            {lang === 'zh' ? '屏幕之外的我' : 'OFF THE CLOCK'}
+          </p>
+          <h2 className="mt-2 font-display text-5xl leading-[0.88] font-extrabold tracking-[-0.055em] text-[#141413] sm:text-8xl">
+            {lang === 'zh' ? '画布之外的日常。' : 'Life outside Figma.'}
+          </h2>
+        </div>
+        <p className="font-mono text-xs text-[#6E6C65]">
+          {lang === 'zh' ? '划过拨开 · 点击看注脚' : 'Sweep to scatter · Click for a note'}
         </p>
-        <h2 className="mt-2 font-display text-5xl leading-[0.88] font-extrabold tracking-[-0.055em] text-[#141413] sm:text-8xl">
-          {lang === 'zh' ? '我用什么创造。' : 'What I build with.'}
-        </h2>
       </header>
 
-      {/* Open, borderless 1:1 sbwebdesign .tools__field */}
       <div
         ref={fieldRef}
-        className="relative z-10 mt-10 h-[min(60svh,520px)] w-full overflow-hidden"
+        className="relative z-10 mt-8 h-[440px] w-full overflow-hidden sm:h-[460px]"
       >
-        {CURATED_TOOLS.map((tool, idx) => {
-          const styleKey = SB_STYLE_CYCLE[idx % SB_STYLE_CYCLE.length];
+        {PERSONAL_INTERESTS.map((item) => {
+          const isPicked = picked?.id === item.id;
+          const activeClass =
+            item.style === 'plain'
+              ? isPicked
+                ? 'text-[#3A1FFF] underline decoration-[#3A1FFF] decoration-2 underline-offset-8'
+                : 'hover:text-[#3A1FFF]'
+              : isPicked
+                ? 'shadow-lg brightness-105'
+                : 'hover:brightness-105';
           return (
             <button
-              key={tool.label}
+              key={item.id}
               type="button"
               data-phys-tool
               onPointerDown={() => {
-                setPicked(tool);
-                const lower = tool.label.toLowerCase();
-                if (/blender|rhino|fusion|unity/.test(lower)) {
-                  window.dispatchEvent(
-                    new CustomEvent('mia:buddy-react', { detail: { mood: '3d', msg: '3D & Craft' } })
-                  );
-                } else if (/think-aloud|co-design|sus/.test(lower)) {
-                  window.dispatchEvent(
-                    new CustomEvent('mia:buddy-react', { detail: { mood: 'research', msg: 'UX Insight' } })
-                  );
-                } else {
-                  window.dispatchEvent(
-                    new CustomEvent('mia:buddy-react', { detail: { mood: 'happy', msg: tool.label } })
-                  );
-                }
+                setPicked(item);
+                window.dispatchEvent(
+                  new CustomEvent('mia:buddy-react', {
+                    detail: { expr: item.buddyExpr, msg: lang === 'zh' ? item.zh : item.en },
+                  })
+                );
               }}
-              onClick={() => setPicked(tool)}
-              className={`absolute top-0 left-0 cursor-pointer rounded-full px-[0.7em] py-[0.24em] font-display text-[clamp(22px,2.8vw,44px)] tracking-[-0.03em] whitespace-nowrap will-change-transform select-none ${TOOL_CLASS[styleKey]}`}
+              onClick={() => setPicked(item)}
+              className={`absolute top-0 left-0 cursor-pointer rounded-full font-display text-[clamp(18px,2.05vw,29px)] leading-tight tracking-[-0.025em] whitespace-nowrap will-change-transform select-none transition-colors ${TOOL_CLASS[item.style]} ${activeClass}`}
             >
-              {tool.label}
+              {lang === 'zh' ? item.zh : item.en}
             </button>
           );
         })}
       </div>
 
-      {/* Subtle inline project link only when a tool is clicked (keeps sbwebdesign layout clean by default) */}
       {picked && (
-        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 font-mono text-xs text-[#52504A]">
-          <span className="font-bold text-[#141413]">{picked.label}:</span>
-          {picked.projects && picked.projects.length > 0 ? (
-            picked.projects.map((p) => (
-              <a
-                key={p.slug}
-                href={`/projects/${p.slug}`}
-                data-project-link={p.slug}
-                className="rounded-full bg-[#0038FF] px-3 py-0.5 text-[11px] font-semibold text-white hover:bg-[#141413]"
-              >
-                {p.title} →
-              </a>
-            ))
-          ) : (
-            <span>{lang === 'zh' ? '贯穿全站与课程项目' : 'Used across portfolio & studio sprints'}</span>
-          )}
+        <div className="relative z-10 mt-2 flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E4E0D8] bg-white/90 px-4 py-3 text-sm text-[#3E3D39] shadow-xs backdrop-blur-xs">
+          <span className="rounded-full bg-[#3A1FFF] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
+            {lang === 'zh' ? picked.zh : picked.en}
+          </span>
+          <span>{lang === 'zh' ? picked.noteZh : picked.noteEn}</span>
         </div>
       )}
     </section>
   );
 }
+
+export { OffTheClockCloud as SpringPhysicalToolbox };

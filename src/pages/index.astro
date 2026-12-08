@@ -2,39 +2,43 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PROJECTS } from '../data/projects';
 import { SbFigmaHero } from '../components/interactive/SbFigmaHero';
-import { HeroOpeningStage } from '../components/interactive/HeroOpeningStage';
+import { KineticManifestoStage } from '../components/interactive/KineticManifestoStage';
 import { LeafthroughBook } from '../components/interactive/LeafthroughBook';
+import { CapabilitiesListSection } from '../components/interactive/CapabilitiesListSection';
 import { WhatIMakeSection } from '../components/interactive/WhatIMakeSection';
 import { SbDecideSection } from '../components/interactive/SbDecideSection';
 import { SbCollisionAndProcess } from '../components/interactive/SbCollisionAndProcess';
 ---
 
 <BaseLayout
-  title="Mengjiao (Mia) Wang — Interaction & Product Design Portfolio"
+  title="Mia Wang — Interaction Design Portfolio"
   description="Bilingual interaction design portfolio of Mengjiao (Mia) Wang (University of Sydney): UX systems, live data tools, 3D fabrication, physical prototypes, and Unity VR."
   activeNav="home"
 >
   <div class="relative">
-    <!-- Screen 1: Faithful sbwebdesign Opening Hero — "Mia Wang" Fluid Ink + Intro Choreography -->
+    <!-- Screen 1: Light-Canvas Faithful sbwebdesign Opening Hero (Pure GPU, Zero-Lag) -->
     <SbFigmaHero client:load />
 
-    <!-- Screen 2: Preserved Editorial Manifesto Band — FIELD RESEARCH THAT FEELS CALM + Stickers -->
-    <HeroOpeningStage client:load />
+    <!-- Screen 2: Light-Mode Blueprint 3-Beat Kinetic Manifesto -->
+    <KineticManifestoStage client:visible={{ rootMargin: '350px' }} />
 
-    <!-- Screen 3: Direct-to-Project 3D Page-Turning Monograph + Switchable sbwebdesign Hover Index -->
+    <!-- Screen 3: Direct-to-Project 3D Page-Turning Monograph + Switchable Hover Index -->
     <section id="monograph" class="mx-auto max-w-6xl scroll-mt-20 overflow-x-clip px-5 py-10 sm:px-8 sm:py-14">
-      <LeafthroughBook client:load projects={PROJECTS} />
+      <LeafthroughBook client:visible={{ rootMargin: '350px' }} projects={PROJECTS} />
     </section>
 
-    <!-- Screen 4: Preserved WHAT I MAKE + Fused IN THE REAL WORLD Scroll-Spreading Polaroid Desk (All Stickers Preserved) -->
-    <section class="w-full overflow-x-clip bg-[#F7F6F2] pt-10 pb-0">
-      <WhatIMakeSection client:load />
+    <!-- Screen 4A: Light-Mode 01-05 Interactive Capabilities with Rolling Type & Image Trail -->
+    <CapabilitiesListSection client:visible={{ rootMargin: '350px' }} />
+
+    <!-- Screen 4B: Preserved IN THE REAL WORLD Scroll-Spreading Polaroid Desk (Zero-yank CSS sticky) -->
+    <section class="w-full bg-[#EFECE6]">
+      <WhatIMakeSection client:visible={{ rootMargin: '350px' }} />
     </section>
 
-    <!-- Screen 5: Light-Mode Figma 5-Step Pinned Typography Evolution ("How I Think") -->
-    <SbDecideSection client:load />
+    <!-- Screen 5: Iconic Dark Dotted Figma Workbench 5-Step Typography Evolution ("How I Think") -->
+    <SbDecideSection client:visible={{ rootMargin: '350px' }} />
 
     <!-- Screen 6–8: Research × Craft Collision -> Cobalt Process Winding SVG Route -> Outro Marquee CTA -->
-    <SbCollisionAndProcess client:load />
+    <SbCollisionAndProcess client:visible={{ rootMargin: '350px' }} />
   </div>
 </BaseLayout>

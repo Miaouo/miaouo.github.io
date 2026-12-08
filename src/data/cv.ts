@@ -196,7 +196,7 @@ export const CV_DATA = {
     {
       title: {
         en: 'EmberEscape VR — Dual-Mode Educational Emergency Rescue Sim',
-        zh: '校园火场自救指南 — 双模式教育向 VR 逃生实训',
+        zh: 'EmberEscape VR — 双模式校园火场自救 VR 实训',
       },
       role: {
         en: 'Individual VR Designer & Unity Developer',
