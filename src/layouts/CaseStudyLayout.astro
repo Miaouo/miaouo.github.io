@@ -397,7 +397,18 @@ const actionButtons = [
 
               <div class="mt-6 flex flex-wrap gap-3">
                 {actionButtons.map((btn) => (
-                  <a href={btn.href} target="_blank" rel="noopener noreferrer" data-sweep class="mia-btn-sweep inline-flex items-center rounded-full bg-[#4F4F71] px-5 py-2.5 text-sm font-semibold text-[#F5F5FA] shadow-sm" style="--sweep-bg: #1A1A1A; --sweep-fg: #F5F5FA;">
+                  <a
+                    href={btn.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-sweep
+                    class={
+                      btn.solid
+                        ? 'mia-btn-sweep inline-flex items-center rounded-full bg-[#4F4F71] px-5 py-2.5 text-sm font-semibold text-[#F5F5FA] shadow-sm'
+                        : 'mia-btn-sweep inline-flex items-center rounded-full border border-[#4F4F71] bg-white/90 px-5 py-2.5 text-sm font-semibold text-[#4F4F71] shadow-xs'
+                    }
+                    style={btn.solid ? '--sweep-bg: #1A1A1A; --sweep-fg: #F5F5FA;' : '--sweep-bg: #4F4F71; --sweep-fg: #F5F5FA;'}
+                  >
                     <Bi en={btn.en} zh={btn.zh} />
                   </a>
                 ))}
@@ -424,7 +435,7 @@ const actionButtons = [
         </header>
 
         <section class="w-full">
-          <FitRealmStage client:idle />
+          <FitRealmStage client:idle figmaUrl={project.figmaUrl} />
         </section>
 
         {/* Fashion Magazine 2-Column Vertical-Rule Editorial */}

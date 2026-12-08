@@ -1251,7 +1251,7 @@ const FITREALM_CHAPTERS = [
   { id: 2, code: '03', en: 'SLATE VIOLET', zh: '紫灰收束', fig: 'FIG. 04.3', capEn: 'COLLAPSING TO SIGNATURE VIOLET', capZh: '色带渐次收束至主紫灰' },
 ];
 
-export function FitRealmStage() {
+export function FitRealmStage({ figmaUrl }: { figmaUrl?: string }) {
   const lang = useLang();
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const stickyRef = useRef<HTMLDivElement | null>(null);
@@ -1492,15 +1492,17 @@ export function FitRealmStage() {
             </span>
           </div>
 
-          {/* Top-Right Live HTML Prototype Link */}
-          <a
-            href="/demos/fitrealm/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute top-20 right-5 z-20 rounded-full bg-white px-4 py-1.5 font-mono text-[11px] font-semibold text-[#4F4F71] shadow-md transition-transform hover:-translate-y-0.5 sm:right-8"
-          >
-            {lang === 'zh' ? '新窗口打开 HTML 原型 ↗' : 'Open HTML Prototype ↗'}
-          </a>
+          {/* Top-Right Live Figma Prototype Link */}
+          {figmaUrl && (
+            <a
+              href={figmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-20 right-5 z-20 rounded-full bg-white px-4 py-1.5 font-mono text-[11px] font-semibold text-[#4F4F71] shadow-md transition-transform hover:-translate-y-0.5 sm:right-8"
+            >
+              {lang === 'zh' ? '新窗口体验 Figma 原型 ↗' : 'Play Figma Prototype ↗'}
+            </a>
+          )}
 
           {/* Top-Center Horizontal Chapter Selector (Aligned with top pills, zero overlap with any column text) */}
           <div className="absolute top-20 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-[#4F4F71]/92 p-1 font-mono text-[10px] text-white/75 shadow-lg backdrop-blur-md lg:inline-flex">
@@ -1548,19 +1550,31 @@ export function FitRealmStage() {
                 {lang === 'zh' ? '首页衣橱、前置隐私拍照引导与 AR 虚拟试衣间' : 'Storefront, Upfront Privacy & AR Fitting Studio'}
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowProtoEmbed((v) => !v)}
-              className="rounded-full border border-[#4F4F71] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#4F4F71] transition-colors hover:bg-[#4F4F71] hover:text-white"
-            >
-              {showProtoEmbed
-                ? lang === 'zh'
-                  ? '收起内嵌 HTML 试衣原型'
-                  : 'Hide Interactive Prototype'
-                : lang === 'zh'
-                  ? '▶ 在此直接试玩 8 屏 HTML 原型'
-                  : '▶ Play 8-Flow HTML Prototype Inline'}
-            </button>
+            {figmaUrl && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowProtoEmbed((v) => !v)}
+                  className="rounded-full border border-[#4F4F71] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#4F4F71] transition-colors hover:bg-[#4F4F71] hover:text-white"
+                >
+                  {showProtoEmbed
+                    ? lang === 'zh'
+                      ? '收起内嵌 Figma 原型'
+                      : 'Hide Embedded Prototype'
+                    : lang === 'zh'
+                      ? '▶ 在此直接试玩 Figma 原型'
+                      : '▶ Play Figma Prototype Inline'}
+                </button>
+                <a
+                  href={figmaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-[#4F4F71] px-4 py-2 font-mono text-xs font-semibold text-[#F5F5FA] transition-colors hover:bg-[#1A1A1A]"
+                >
+                  {lang === 'zh' ? '新窗口打开 Figma ↗' : 'Open in Figma ↗'}
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -1672,11 +1686,12 @@ export function FitRealmStage() {
             </div>
           </div>
 
-          {showProtoEmbed && (
+          {showProtoEmbed && figmaUrl && (
             <div className="mt-6 overflow-hidden rounded-3xl border border-[#D7DCF0] bg-white p-3 shadow-md">
               <iframe
-                src="/demos/fitrealm/index.html"
-                title="FitRealm Interactive HTML Prototype"
+                src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(figmaUrl)}`}
+                title="FitRealm Interactive Figma Prototype"
+                allowFullScreen
                 className="h-[820px] w-full rounded-2xl border-0"
               />
             </div>
