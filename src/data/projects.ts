@@ -553,7 +553,7 @@ export const PROJECTS: CaseStudy[] = [
       { value: 'Privacy-First', label: { en: 'Upfront Consent & Guided Body Capture', zh: '前置隐私授权与拍照引导' } },
     ],
     figmaUrl:
-      'https://www.figma.com/proto/gAn5kZ4JSWAguKL7huuwox/FitRealm-%E2%80%94-Mobile-AR-Try-On--Final-?node-id=53-933&t=OfJGGbDdLupApLx0-1&scaling=scale-down&content-scaling=fixed&page-id=53%3A767',
+      'https://www.figma.com/proto/gAn5kZ4JSWAguKL7huuwox/FitRealm-%E2%80%94-Mobile-AR-Try-On--Final-?node-id=53-827&t=OfJGGbDdLupApLx0-1&scaling=scale-down&content-scaling=fixed&page-id=53%3A767&starting-point-node-id=53%3A827',
     figmaLabel: { en: 'Play Figma Prototype', zh: '体验 Figma 交互原型' },
     processIntro: {
       en: 'From lo-fi wireframes and Heuristic Evaluation (H1/H3/H5) to n=4 Think-Aloud testing (SUS 71.9), multi-round UI fixes, and WCAG AAA verification.',
@@ -1030,7 +1030,7 @@ export const PROJECTS: CaseStudy[] = [
       zh: '3D 建模与实体造物',
     },
     year: '2024',
-    heroImage: '/images/projects/balenciaga-cacao/cover-cacao.webp',
+    heroImage: '/images/projects/balenciaga-cacao/poster-final.webp',
     cardImage: '/images/projects/balenciaga-cacao/cover-cacao.webp',
     secondaryPreview: '/images/projects/balenciaga-cacao/physical-wood.webp',
     heroOrientation: 'landscape',
