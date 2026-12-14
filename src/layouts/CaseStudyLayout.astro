@@ -72,6 +72,7 @@ const actionButtons = [
   title={`${project.shortTitle} — Mengjiao (Mia) Wang`}
   description={project.tagline.en}
   activeNav="projects"
+  ogImage={project.cardImage}
 >
   <article
     data-project-theme={slug}
@@ -173,7 +174,7 @@ const actionButtons = [
               <div data-hero-stage class="flex justify-center lg:justify-end">
                 <figure data-zoom class="w-full max-w-[335px] overflow-hidden rounded-3xl border bg-white p-2.5 shadow-md" style="border-color: var(--p-border);">
                   <div class="aspect-[1800/2549] w-full overflow-hidden rounded-2xl bg-[#F8FCFF]">
-                    <img src={project.heroImage} alt={project.heroAlt} class="h-full w-full object-cover" />
+                    <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="h-full w-full object-cover" />
                   </div>
                 </figure>
               </div>
@@ -220,7 +221,7 @@ const actionButtons = [
                 </div>
                 {project.videoUrl && (
                   <div class="overflow-hidden rounded-3xl border bg-black p-2" style="border-color: var(--p-border);">
-                    <video src={project.videoUrl} poster={project.videoPoster} controls playsInline preload="metadata" class="max-h-[520px] w-full rounded-2xl object-contain" />
+                    <video src={project.videoUrl} poster={project.videoPoster} controls playsInline preload="none" class="max-h-[520px] w-full rounded-2xl object-contain" />
                   </div>
                 )}
               </section>
@@ -270,7 +271,7 @@ const actionButtons = [
 
             <div data-hero-stage class="mt-8">
               <figure data-zoom class="overflow-hidden rounded-3xl border bg-white p-3 shadow-sm" style="border-color: var(--p-border);">
-                <img src={project.heroImage} alt={project.heroAlt} class="aspect-[16/9] w-full rounded-2xl object-cover" />
+                <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="aspect-[16/9] w-full rounded-2xl object-cover" />
               </figure>
             </div>
           </div>
@@ -333,7 +334,7 @@ const actionButtons = [
 
             <div data-hero-stage class="mx-auto mt-10 max-w-4xl">
               <figure data-zoom class="overflow-hidden rounded-[2rem] border bg-white/95 p-3 shadow-md" style="border-color: var(--p-border);">
-                <img src={project.heroImage} alt={project.heroAlt} class="aspect-[16/10] w-full rounded-[1.5rem] object-cover" />
+                <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="aspect-[16/10] w-full rounded-[1.5rem] object-cover" />
               </figure>
             </div>
           </div>
@@ -427,7 +428,7 @@ const actionButtons = [
             <div data-hero-stage class="flex justify-center lg:justify-end">
               <figure data-zoom class="w-full max-w-[400px] overflow-hidden rounded-3xl border border-[#D7DCF0] bg-white p-3 shadow-[0_28px_70px_-24px_rgba(79,79,113,0.28)]">
                 <div class="aspect-square w-full overflow-hidden rounded-2xl bg-[#F5F5FA]">
-                  <img src={project.heroImage} alt={project.heroAlt} class="h-full w-full object-cover" />
+                  <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="h-full w-full object-cover" />
                 </div>
               </figure>
             </div>
@@ -486,7 +487,7 @@ const actionButtons = [
 
               <div data-hero-stage>
                 <figure data-zoom class="overflow-hidden rounded-2xl border-2 border-[#22211F] bg-white p-3 shadow-[6px_6px_0px_#22211F]">
-                  <img src={project.heroImage} alt={project.heroAlt} class="aspect-[4/3] w-full rounded-xl object-cover" />
+                  <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="aspect-[4/3] w-full rounded-xl object-cover" />
                 </figure>
               </div>
             </div>
@@ -548,7 +549,7 @@ const actionButtons = [
 
             <div data-hero-stage class="mt-8">
               <figure data-zoom class="overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-3">
-                <img src={project.heroImage} alt={project.heroAlt} class="max-h-[480px] w-full rounded-2xl object-cover" />
+                <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="aspect-[16/10] max-h-[480px] w-full rounded-2xl object-cover" />
               </figure>
             </div>
           </div>
@@ -597,7 +598,7 @@ const actionButtons = [
 
             <div data-hero-stage class="mt-8">
               <figure data-zoom class="overflow-hidden rounded-3xl border border-[#352E29] bg-black p-2">
-                <img src={project.heroImage} alt={project.heroAlt} class="aspect-[16/8.5] w-full rounded-2xl object-cover" />
+                <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="aspect-[16/8.5] w-full rounded-2xl object-cover" />
               </figure>
             </div>
 
@@ -675,7 +676,7 @@ const actionButtons = [
               <div data-hero-stage>
                 <figure data-zoom class="overflow-hidden rounded-3xl border bg-[#111114] p-2.5 shadow-2xl" style="border-color: var(--p-border);">
                   <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#111114]">
-                    <img src={project.heroImage} alt={project.heroAlt} class="h-full w-full object-cover" />
+                    <img src={project.heroImage} alt={project.heroAlt} fetchpriority="high" decoding="async" class="h-full w-full object-cover" />
                   </div>
                 </figure>
               </div>
@@ -707,7 +708,7 @@ const actionButtons = [
     {project.videoUrl && slug !== 'mumate' && (
       <section class="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
         <div class="overflow-hidden rounded-3xl border bg-black p-2" style="border-color: var(--p-border);">
-          <video src={project.videoUrl} poster={project.videoPoster} controls playsInline preload="metadata" class="max-h-[520px] w-full rounded-2xl object-contain" />
+          <video src={project.videoUrl} poster={project.videoPoster} controls playsInline preload="none" class="max-h-[520px] w-full rounded-2xl object-contain" />
         </div>
       </section>
     )}
@@ -774,7 +775,7 @@ const actionButtons = [
                   {next.shortTitle} →
                 </p>
               </div>
-              <img src={next.cardImage} alt={next.shortTitle} class="h-14 w-20 rounded-xl object-cover" />
+              <img src={next.cardImage} alt={next.shortTitle} loading="lazy" decoding="async" class="h-14 w-20 rounded-xl object-cover" />
             </a>
           ))}
         </div>

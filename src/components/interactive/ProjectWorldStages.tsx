@@ -3122,7 +3122,7 @@ export function BalenciagaCacaoStage() {
               controls
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               className="aspect-video w-full rounded-xl bg-black"
             />
             <figcaption className="mt-2 px-1 font-mono text-xs text-white/75">

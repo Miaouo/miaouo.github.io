@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Bi from '../components/Bi.astro';
@@ -12,6 +13,7 @@ interface Props {
   description?: string;
   activeNav?: 'home' | 'projects' | 'about';
   hideChrome?: boolean;
+  ogImage?: string;
 }
 
 const {
@@ -19,7 +21,12 @@ const {
   description = 'Portfolio of Mengjiao (Mia) Wang (Sydney): UX/UI systems, multi-device product design, interactive data visualization, participatory co-design, and VR.',
   activeNav = 'home',
   hideChrome = false,
+  ogImage = '/images/projects/mumate/card-cover.webp',
 } = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://miaouo.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+const resolvedOgImage = new URL(ogImage, siteBase).toString();
 ---
 
 <!doctype html>
@@ -32,10 +39,21 @@ const {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#3A1FFF" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="description" content={description} />
+    <meta property="og:site_name" content="Mia Wang — Portfolio" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <link rel="preload" href="/fonts/bricolage-grotesque-700-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin />
     <ClientRouter />
     <script is:inline>
       (function () {
@@ -50,29 +68,6 @@ const {
         }
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
   </head>
   <body class="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141413]">
     <PageTransitionEngine client:idle transition:persist="mia-transition-engine-v12" />

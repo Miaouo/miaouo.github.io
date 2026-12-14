@@ -116,7 +116,7 @@ export function LeafthroughBook({ projects }: Props) {
     return () => document.removeEventListener('astro:before-swap', onSwap);
   }, []);
 
-  // Only boot the Three.js 3D book & its 18 page textures when the user scrolls near it
+  // Only boot the Three.js 3D book & silently prefetch all 18 light WebP pages (~440KB total) when near viewport
   useEffect(() => {
     const el = stageWrapRef.current;
     if (!el || nearViewport) return;
@@ -127,10 +127,33 @@ export function LeafthroughBook({ projects }: Props) {
           io.disconnect();
         }
       },
-      { rootMargin: '280px 0px' }
+      { rootMargin: '360px 0px' }
     );
     io.observe(el);
     return () => io.disconnect();
+  }, [nearViewport]);
+
+  // Warm browser image cache for all 18 spreads (including Parkio) in background so page turns never flash blank
+  useEffect(() => {
+    if (!nearViewport) return;
+    let cancelled = false;
+    const warm = () => {
+      if (cancelled) return;
+      MONOGRAPH_PAGES.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
+        img.src = src;
+      });
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    const id = ric ? ric(warm, { timeout: 1200 }) : window.setTimeout(warm, 180);
+    return () => {
+      cancelled = true;
+      if (ric && cic) cic(id);
+      else window.clearTimeout(id);
+    };
   }, [nearViewport]);
 
   const current = projects[activeIdx] || projects[0];
@@ -261,11 +284,12 @@ export function LeafthroughBook({ projects }: Props) {
       <div ref={stageWrapRef} data-ksen-book-stage className="relative mx-auto w-full py-2">
         {mounted && nearViewport && !webglError ? (
           <BookErrorBoundary fallback={fallbackView}>
-            <div className="h-[440px] w-full sm:h-[520px] lg:h-[580px]">
+            <div className="h-[440px] w-full rounded-2xl bg-[#F5F2EB] sm:h-[520px] lg:h-[580px]">
               <LeafThrough
                 ref={bookRef}
                 pages={MONOGRAPH_PAGES}
                 startPage={1}
+                preload={18}
                 layout="auto"
                 pageAspect={1.333}
                 bleed={true}
