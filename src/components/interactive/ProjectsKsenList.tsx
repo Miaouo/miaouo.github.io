@@ -51,26 +51,15 @@ export function ProjectsKsenList({ projects }: Props) {
     if (pill && !reduced) {
       const qx = gsap.quickTo(pill, 'x', { duration: 0.36, ease: 'power3' });
       const qy = gsap.quickTo(pill, 'y', { duration: 0.36, ease: 'power3' });
-      gsap.set(pill, { xPercent: -50, yPercent: -50, scale: 0, autoAlpha: 0 });
+      gsap.set(pill, { xPercent: -50, yPercent: -50, scale: 0 });
       let shown = false;
       let ptr: { x: number; y: number } | null = null;
 
-      const hidePill = () => {
-        shown = false;
-        gsap.to(pill, { scale: 0, autoAlpha: 0, duration: 0.18, overwrite: 'auto' });
-      };
-
       const checkHit = () => {
-        const el = ptr ? document.elementFromPoint(ptr.x, ptr.y) : null;
-        const hit = !!el && !!el.closest('[data-gallery-media]');
+        const hit = !!ptr && !!document.elementFromPoint(ptr.x, ptr.y)?.closest('[data-gallery-media]');
         if (hit !== shown) {
           shown = hit;
-          gsap.to(
-            pill,
-            hit
-              ? { scale: 1, autoAlpha: 1, duration: 0.32, ease: 'back.out(2)', overwrite: 'auto' }
-              : { scale: 0, autoAlpha: 0, duration: 0.18, overwrite: 'auto' }
-          );
+          gsap.to(pill, hit ? { scale: 1, duration: 0.34, ease: 'back.out(2)' } : { scale: 0, duration: 0.2 });
         }
       };
       const onMove = (e: PointerEvent) => {
@@ -82,20 +71,15 @@ export function ProjectsKsenList({ projects }: Props) {
       };
       const onLeave = () => {
         ptr = null;
-        hidePill();
+        checkHit();
       };
       window.addEventListener('pointermove', onMove);
       document.documentElement.addEventListener('pointerleave', onLeave);
-      window.addEventListener('blur', onLeave);
       window.addEventListener('scroll', checkHit, { passive: true });
-      document.addEventListener('astro:before-swap', onLeave);
       cleanups.push(() => {
-        hidePill();
         window.removeEventListener('pointermove', onMove);
         document.documentElement.removeEventListener('pointerleave', onLeave);
-        window.removeEventListener('blur', onLeave);
         window.removeEventListener('scroll', checkHit);
-        document.removeEventListener('astro:before-swap', onLeave);
       });
     }
 
@@ -169,7 +153,7 @@ export function ProjectsKsenList({ projects }: Props) {
       <div
         ref={pillRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-40 hidden scale-0 rounded-full bg-[#0038FF] px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-white opacity-0 shadow-xl md:block"
+        className="pointer-events-none fixed top-0 left-0 z-40 hidden rounded-full bg-[#0038FF] px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-white shadow-xl md:block"
       >
         {lang === 'zh' ? '进入案例 ↗' : 'VIEW CASE ↗'}
       </div>
@@ -328,8 +312,7 @@ export function ProjectsKsenList({ projects }: Props) {
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EFECE6]">
                       <img
-                        {...(idx === 0 ? { 'data-ksen-preview-img': '', fetchPriority: 'high' } : { loading: 'lazy' })}
-                        decoding="async"
+                        {...(idx === 0 ? { 'data-ksen-preview-img': '' } : {})}
                         src={p.cardImage}
                         alt={p.heroAlt}
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
