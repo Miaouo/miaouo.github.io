@@ -116,7 +116,7 @@ export function LeafthroughBook({ projects }: Props) {
     return () => document.removeEventListener('astro:before-swap', onSwap);
   }, []);
 
-  // Only boot the Three.js 3D book & silently prefetch all 18 light WebP pages (~440KB total) when near viewport
+  // Only boot the Three.js 3D book when the user scrolls near it (LeafThrough itself throttles texture loads to 4 concurrent)
   useEffect(() => {
     const el = stageWrapRef.current;
     if (!el || nearViewport) return;
@@ -127,33 +127,10 @@ export function LeafthroughBook({ projects }: Props) {
           io.disconnect();
         }
       },
-      { rootMargin: '360px 0px' }
+      { rootMargin: '420px 0px' }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [nearViewport]);
-
-  // Warm browser image cache for all 18 spreads (including Parkio) in background so page turns never flash blank
-  useEffect(() => {
-    if (!nearViewport) return;
-    let cancelled = false;
-    const warm = () => {
-      if (cancelled) return;
-      MONOGRAPH_PAGES.forEach((src) => {
-        const img = new Image();
-        img.decoding = 'async';
-        (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
-        img.src = src;
-      });
-    };
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-    const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-    const id = ric ? ric(warm, { timeout: 1200 }) : window.setTimeout(warm, 180);
-    return () => {
-      cancelled = true;
-      if (ric && cic) cic(id);
-      else window.clearTimeout(id);
-    };
   }, [nearViewport]);
 
   const current = projects[activeIdx] || projects[0];
@@ -317,8 +294,14 @@ export function LeafthroughBook({ projects }: Props) {
               />
             </div>
           </BookErrorBoundary>
-        ) : (
+        ) : webglError ? (
           fallbackView
+        ) : (
+          <div className="flex h-[440px] w-full items-center justify-center rounded-2xl border border-[#DDD6C7]/70 bg-[#F5F2EB] sm:h-[520px] lg:h-[580px]">
+            <span className="font-mono text-xs tracking-widest text-[#6E6C65]">
+              {lang === 'zh' ? '正在打开 3D 作品画册…' : 'OPENING 3D MONOGRAPH…'}
+            </span>
+          </div>
         )}
       </div>
 

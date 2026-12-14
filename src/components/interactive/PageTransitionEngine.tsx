@@ -414,6 +414,7 @@ export function PageTransitionEngine() {
     const runSpiralWipe = (href: string, color = '#0038FF') => {
       cancelActive();
       const runId = activeRunId.current;
+      document.documentElement.dataset.customTransition = 'active';
       setSpiralColor(color);
       setMode('spiral');
 
@@ -421,6 +422,7 @@ export function PageTransitionEngine() {
         if (activeRunId.current !== runId) return;
         const path = spiralPathRef.current;
         if (!path) {
+          delete document.documentElement.dataset.customTransition;
           navigate(href);
           setMode('idle');
           return;
@@ -428,24 +430,53 @@ export function PageTransitionEngine() {
         const len = path.getTotalLength();
         gsap.set(path, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len, strokeWidth: 90 });
 
-        const tl = gsap.timeline({
-          onComplete: () => {
-            if (activeRunId.current === runId) setMode('idle');
-          },
-        });
-        tlRef.current = tl;
-        tl.to(path, { strokeDashoffset: 0, strokeWidth: 420, duration: 0.44, ease: 'power2.inOut' })
-          .add(() => {
-            if (activeRunId.current !== runId) return;
-            navigate(href);
-            requestAnimationFrame(() => {
-              const mainEl = document.querySelector('main');
-              if (mainEl) {
-                gsap.fromTo(mainEl, { y: 36 }, { y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' });
+        let swapDone = false;
+        let fallbackTimer = 0;
+        let onSwap: (() => void) | null = null;
+
+        const finishWipe = () => {
+          if (swapDone || activeRunId.current !== runId) return;
+          swapDone = true;
+          window.clearTimeout(fallbackTimer);
+          if (onSwap) {
+            document.removeEventListener('astro:after-swap', onSwap);
+            onSwap = null;
+          }
+          requestAnimationFrame(() => {
+            const mainEl = document.querySelector('main');
+            if (mainEl) {
+              gsap.fromTo(mainEl, { y: 28 }, { y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' });
+            }
+          });
+          const outTl = gsap.timeline({
+            onComplete: () => {
+              if (activeRunId.current === runId) {
+                delete document.documentElement.dataset.customTransition;
+                setMode('idle');
               }
-            });
-          })
-          .to(path, { strokeDashoffset: -len, strokeWidth: 60, duration: 0.48, ease: 'power2.inOut' });
+            },
+          });
+          tlRef.current = outTl;
+          outTl.to(path, { strokeDashoffset: -len, strokeWidth: 60, duration: 0.42, ease: 'power2.inOut' });
+        };
+
+        cleanupRef.current = () => {
+          window.clearTimeout(fallbackTimer);
+          if (onSwap) {
+            document.removeEventListener('astro:after-swap', onSwap);
+            onSwap = null;
+          }
+        };
+
+        const tl = gsap.timeline();
+        tlRef.current = tl;
+        tl.to(path, { strokeDashoffset: 0, strokeWidth: 420, duration: 0.38, ease: 'power2.inOut' }).add(() => {
+          if (activeRunId.current !== runId) return;
+          onSwap = () => finishWipe();
+          document.addEventListener('astro:after-swap', onSwap);
+          fallbackTimer = window.setTimeout(finishWipe, 2500);
+          navigate(href);
+        });
       });
     };
 

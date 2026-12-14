@@ -108,6 +108,7 @@ const resolvedOgImage = new URL(ogImage, siteBase).toString();
               <i data-sb-blob class="sb-bar__blob" aria-hidden="true"></i>
               <a
                 href="/"
+                data-astro-prefetch
                 aria-current={activeNav === 'home' ? 'page' : undefined}
                 class="rounded-full px-3.5 py-1.5"
               >
@@ -115,6 +116,7 @@ const resolvedOgImage = new URL(ogImage, siteBase).toString();
               </a>
               <a
                 href="/projects"
+                data-astro-prefetch
                 aria-current={activeNav === 'projects' ? 'page' : undefined}
                 class="rounded-full px-3.5 py-1.5"
               >
@@ -122,6 +124,7 @@ const resolvedOgImage = new URL(ogImage, siteBase).toString();
               </a>
               <a
                 href="/about"
+                data-astro-prefetch
                 aria-current={activeNav === 'about' ? 'page' : undefined}
                 class="rounded-full px-3.5 py-1.5"
               >

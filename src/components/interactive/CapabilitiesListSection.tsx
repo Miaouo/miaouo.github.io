@@ -183,6 +183,36 @@ export function CapabilitiesListSection() {
     return () => ctx.revert();
   }, []);
 
+  // Quietly warm trail images when the capabilities section approaches viewport so hover cards never flash blank white
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    let warmed = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || warmed) return;
+        warmed = true;
+        io.disconnect();
+        const urls = CAPABILITIES.flatMap((c) => c.trailImgs);
+        let i = 0;
+        const next = () => {
+          if (i >= urls.length) return;
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = img.onerror = () => {
+            i += 1;
+            window.setTimeout(next, 40);
+          };
+          img.src = urls[i];
+        };
+        next();
+      },
+      { rootMargin: '400px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const clearTrailCards = () => {
     liveCardsRef.current.splice(0).forEach((card) => {
       gsap.killTweensOf(card);
@@ -222,7 +252,8 @@ export function CapabilitiesListSection() {
     const img = document.createElement('img');
     img.src = imgs[imgIdx];
     img.alt = '';
-    img.className = 'h-full w-full rounded-lg object-cover';
+    img.decoding = 'async';
+    img.className = 'h-full w-full rounded-lg bg-[#EFECE6] object-cover';
     card.appendChild(img);
     layer.appendChild(card);
     liveCardsRef.current.push(card);
