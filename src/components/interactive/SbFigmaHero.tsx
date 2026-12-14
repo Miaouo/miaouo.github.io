@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import type * as ThreeNS from 'three';
+import * as THREE from 'three';
 import gsap from 'gsap';
 import { useLang } from '../../lib/useLang';
 
@@ -215,54 +215,23 @@ export function SbFigmaHero() {
 
     fitWordAndMeasure();
 
-    // --- Zero-Lag Three.js HeroLiquid WebGL Pipeline (Dynamically imported after first paint!) ---
-    let disposed = false;
-    let renderer: ThreeNS.WebGLRenderer | null = null;
+    // --- Zero-Lag Three.js HeroLiquid WebGL Pipeline (Synchronous init for seamless first-frame intro) ---
+    let renderer: THREE.WebGLRenderer | null = null;
     let textCanvas: HTMLCanvasElement | null = null;
-    let textTex: ThreeNS.CanvasTexture | null = null;
-    let rtA: ThreeNS.WebGLRenderTarget | null = null;
-    let rtB: ThreeNS.WebGLRenderTarget | null = null;
-    let fluidMat: ThreeNS.ShaderMaterial | null = null;
-    let displayMat: ThreeNS.ShaderMaterial | null = null;
-    let fluidScene: ThreeNS.Scene | null = null;
-    let displayScene: ThreeNS.Scene | null = null;
-    let orthoCam: ThreeNS.OrthographicCamera | null = null;
-    let quadGeo: ThreeNS.PlaneGeometry | null = null;
+    let textTex: THREE.CanvasTexture | null = null;
+    let rtA: THREE.WebGLRenderTarget | null = null;
+    let rtB: THREE.WebGLRenderTarget | null = null;
+    let fluidMat: THREE.ShaderMaterial | null = null;
+    let displayMat: THREE.ShaderMaterial | null = null;
+    let fluidScene: THREE.Scene | null = null;
+    let displayScene: THREE.Scene | null = null;
+    let orthoCam: THREE.OrthographicCamera | null = null;
+    let quadGeo: THREE.PlaneGeometry | null = null;
 
     const inkState = { tint: reduced ? 1 : 0, leave: 0, scale: reduced ? 1 : 0.42 };
-    let ptrUv: { x: number; y: number; set: (x: number, y: number) => void } = {
-      x: -10,
-      y: -10,
-      set(x: number, y: number) {
-        this.x = x;
-        this.y = y;
-      },
-    };
-    let ptrDelta: {
-      x: number;
-      y: number;
-      set: (x: number, y: number) => void;
-      multiplyScalar: (s: number) => void;
-    } = {
-      x: 0,
-      y: 0,
-      set(x: number, y: number) {
-        this.x = x;
-        this.y = y;
-      },
-      multiplyScalar(s: number) {
-        this.x *= s;
-        this.y *= s;
-      },
-    };
-    let textCenterUv: { x: number; y: number; set: (x: number, y: number) => void } = {
-      x: 0.5,
-      y: 0.5,
-      set(x: number, y: number) {
-        this.x = x;
-        this.y = y;
-      },
-    };
+    const ptrUv = new THREE.Vector2(-10, -10);
+    const ptrDelta = new THREE.Vector2(0, 0);
+    const textCenterUv = new THREE.Vector2(0.5, 0.5);
     let lastClient = { x: 0, y: 0, active: false };
     let pointerTime = -Infinity;
     let autoSweepTime = -Infinity;
@@ -313,102 +282,86 @@ export function SbFigmaHero() {
 
       word.style.transform = prevTransform;
       textCenterUv.set(baseWordBox.cx / Math.max(1, secW), 1 - baseWordBox.cy / Math.max(1, secH));
-      if (displayMat) displayMat.uniforms.uCenter.value.set(textCenterUv.x, textCenterUv.y);
+      if (displayMat) displayMat.uniforms.uCenter.value.copy(textCenterUv);
       textTex.needsUpdate = true;
       wakeWebGL(4);
     };
 
     if (!reduced) {
-      import('three')
-        .then((THREE) => {
-          if (disposed) return;
-          try {
-            renderer = new THREE.WebGLRenderer({
-              canvas,
-              alpha: true,
-              antialias: false,
-              powerPreference: 'high-performance',
-            });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-            renderer.setSize(secW, secH, false);
-
-            const hasHalfFloat = renderer.capabilities.isWebGL2 || renderer.extensions.has('OES_texture_half_float');
-            const rtOpts: ThreeNS.RenderTargetOptions = {
-              minFilter: THREE.LinearFilter,
-              magFilter: THREE.LinearFilter,
-              format: THREE.RGBAFormat,
-              type: hasHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType,
-              depthBuffer: false,
-              stencilBuffer: false,
-            };
-            rtA = new THREE.WebGLRenderTarget(256, 144, rtOpts);
-            rtB = new THREE.WebGLRenderTarget(256, 144, rtOpts);
-
-            textCanvas = document.createElement('canvas');
-            textTex = new THREE.CanvasTexture(textCanvas);
-            textTex.minFilter = THREE.LinearFilter;
-            textTex.magFilter = THREE.LinearFilter;
-
-            orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-            quadGeo = new THREE.PlaneGeometry(2, 2);
-
-            const vPtr = new THREE.Vector2(ptrUv.x, ptrUv.y);
-            const vDelta = new THREE.Vector2(ptrDelta.x, ptrDelta.y);
-            const vCenter = new THREE.Vector2(textCenterUv.x, textCenterUv.y);
-            ptrUv = vPtr;
-            ptrDelta = vDelta;
-            textCenterUv = vCenter;
-
-            fluidMat = new THREE.ShaderMaterial({
-              vertexShader: VERT,
-              fragmentShader: FLUID_FRAG,
-              uniforms: {
-                uPrev: { value: rtA.texture },
-                uPointer: { value: vPtr },
-                uDelta: { value: vDelta },
-                uAspect: { value: secW / Math.max(1, secH) },
-                uRadius: { value: 0.085 },
-                uDecay: { value: 0.935 },
-              },
-              depthTest: false,
-              depthWrite: false,
-            });
-
-            displayMat = new THREE.ShaderMaterial({
-              vertexShader: VERT,
-              fragmentShader: DISPLAY_FRAG,
-              transparent: true,
-              uniforms: {
-                uText: { value: textTex },
-                uVel: { value: rtB.texture },
-                uTint: { value: inkState.tint },
-                uLeave: { value: inkState.leave },
-                uScale: { value: inkState.scale },
-                uCenter: { value: vCenter.clone() },
-              },
-              depthTest: false,
-              depthWrite: false,
-            });
-
-            fluidScene = new THREE.Scene();
-            fluidScene.add(new THREE.Mesh(quadGeo, fluidMat));
-
-            displayScene = new THREE.Scene();
-            displayScene.add(new THREE.Mesh(quadGeo, displayMat));
-
-            webglReady = true;
-            word.style.transform = '';
-            word.style.color = 'transparent';
-            redrawBaseTextTexture();
-            wakeWebGL(12);
-          } catch {
-            webglReady = false;
-            word.style.color = inkState.tint > 0.5 ? '#3A1FFF' : '#141413';
-          }
-        })
-        .catch(() => {
-          webglReady = false;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: false,
+          powerPreference: 'high-performance',
         });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(secW, secH, false);
+
+        const hasHalfFloat = renderer.capabilities.isWebGL2 || renderer.extensions.has('OES_texture_half_float');
+        const rtOpts: THREE.RenderTargetOptions = {
+          minFilter: THREE.LinearFilter,
+          magFilter: THREE.LinearFilter,
+          format: THREE.RGBAFormat,
+          type: hasHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType,
+          depthBuffer: false,
+          stencilBuffer: false,
+        };
+        rtA = new THREE.WebGLRenderTarget(256, 144, rtOpts);
+        rtB = new THREE.WebGLRenderTarget(256, 144, rtOpts);
+
+        textCanvas = document.createElement('canvas');
+        textTex = new THREE.CanvasTexture(textCanvas);
+        textTex.minFilter = THREE.LinearFilter;
+        textTex.magFilter = THREE.LinearFilter;
+
+        orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        quadGeo = new THREE.PlaneGeometry(2, 2);
+
+        fluidMat = new THREE.ShaderMaterial({
+          vertexShader: VERT,
+          fragmentShader: FLUID_FRAG,
+          uniforms: {
+            uPrev: { value: rtA.texture },
+            uPointer: { value: ptrUv },
+            uDelta: { value: ptrDelta },
+            uAspect: { value: secW / Math.max(1, secH) },
+            uRadius: { value: 0.085 },
+            uDecay: { value: 0.935 },
+          },
+          depthTest: false,
+          depthWrite: false,
+        });
+
+        displayMat = new THREE.ShaderMaterial({
+          vertexShader: VERT,
+          fragmentShader: DISPLAY_FRAG,
+          transparent: true,
+          uniforms: {
+            uText: { value: textTex },
+            uVel: { value: rtB.texture },
+            uTint: { value: inkState.tint },
+            uLeave: { value: 0 },
+            uScale: { value: inkState.scale },
+            uCenter: { value: textCenterUv.clone() },
+          },
+          depthTest: false,
+          depthWrite: false,
+        });
+
+        fluidScene = new THREE.Scene();
+        fluidScene.add(new THREE.Mesh(quadGeo, fluidMat));
+
+        displayScene = new THREE.Scene();
+        displayScene.add(new THREE.Mesh(quadGeo, displayMat));
+
+        webglReady = true;
+        word.style.color = 'transparent';
+        redrawBaseTextTexture();
+      } catch {
+        webglReady = false;
+        word.style.color = '#3A1FFF';
+      }
     }
 
     // Pure GPU scale updater (0 CPU canvas redraws, 0 getBoundingClientRect!)
@@ -796,7 +749,6 @@ export function SbFigmaHero() {
     }
 
     return () => {
-      disposed = true;
       introTl?.kill();
       sweepTween?.kill();
       window.clearTimeout(resizeTimer);

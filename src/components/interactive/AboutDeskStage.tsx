@@ -276,120 +276,98 @@ export function AboutDeskStage() {
   );
 }
 
-const TOOL_PROJECT_MAP: Record<string, { slug: string; title: string }[]> = {
-  Figma: [
-    { slug: 'mumate', title: '01 MuMate' },
-    { slug: 'fitrealm', title: '04 FitRealm' },
-    { slug: 'parkio', title: '06 PARKIO' },
-    { slug: 'moonphase', title: '03 MoonPhase' },
-  ],
-  'D3.js': [{ slug: 'cleanzone-insight', title: '02 CleanZone' }],
-  'Chart.js': [{ slug: 'cleanzone-insight', title: '02 CleanZone' }],
-  'p5.js': [{ slug: 'cleanzone-insight', title: '02 CleanZone' }],
-  Astro: [{ slug: 'mumate', title: 'Portfolio Architecture' }],
-  Blender: [{ slug: 'balenciaga-cacao', title: '08 Balenciaga Cacao' }],
-  'Fusion 360': [{ slug: 'balenciaga-cacao', title: '08 Balenciaga Cacao' }],
-  'Rhino 3D': [{ slug: 'bus-station', title: '05 First Aid Kit' }],
-  'Laser Cutting': [{ slug: 'balenciaga-cacao', title: '08 Balenciaga Cacao' }],
-  'DMaF Timber & Metal Lab': [{ slug: 'bus-station', title: '05 Physical Craft' }],
-  'Unity / SteamVR (Basic)': [{ slug: 'campus-fire-vr', title: '07 EmberEscape VR' }],
-  SUS: [
-    { slug: 'bus-station', title: '05 First Aid Kit (81.25)' },
-    { slug: 'parkio', title: '06 PARKIO (70.25%)' },
-  ],
-  'Think-Aloud Protocol': [
-    { slug: 'mumate', title: '01 MuMate' },
-    { slug: 'cleanzone-insight', title: '02 CleanZone' },
-  ],
-  'Co-Design Workshops': [{ slug: 'moonphase', title: '03 MoonPhase' }],
-};
+export interface BilingualSkill {
+  en: string;
+  zh: string;
+}
 
-export interface ToolkitGroup {
+export interface WorkflowStageGroup {
   num: string;
   titleEn: string;
   titleZh: string;
-  items: string[];
+  summaryEn: string;
+  summaryZh: string;
+  items: BilingualSkill[];
 }
 
-export function InteractiveToolkitLedger({ groups }: { groups: ToolkitGroup[] }) {
+export interface LanguageItem {
+  nameEn: string;
+  nameZh: string;
+  levelEn: string;
+  levelZh: string;
+}
+
+export function InteractiveToolkitLedger({
+  groups,
+  languages,
+}: {
+  groups: WorkflowStageGroup[];
+  languages: LanguageItem[];
+}) {
   const lang = useLang();
-  const [selectedTool, setSelectedTool] = useState<string>('Figma');
-  const linked = TOOL_PROJECT_MAP[selectedTool] || [];
 
   return (
     <div className="mt-12 rounded-3xl border border-[#E4E0D8] bg-white p-6 sm:p-10">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0038FF]">
-            {lang === 'zh' ? '工具清单 · 点击关联对应项目' : 'BEYOND THE DOCK · PROJECT-LINKED TOOLKIT'}
+            {lang === 'zh' ? '从调研到落地 · 四阶段能力图谱' : 'END-TO-END WORKFLOW · CORE CAPABILITIES'}
           </p>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-[#141413] sm:text-3xl">
-            {lang === 'zh' ? '软件栈、研究方法与语言能力' : 'Tools, Methods & Languages'}
+            {lang === 'zh' ? '我如何把想法做成真实作品' : 'How I Take Ideas from Research to Reality'}
           </h2>
         </div>
-        <span className="font-mono text-xs text-[#6E6C65]">05 CATEGORIES</span>
+        <span className="font-mono text-xs text-[#6E6C65]">
+          {lang === 'zh' ? '04 阶段闭环' : '04 STAGES'}
+        </span>
       </div>
 
-      {/* Active Tool -> Project Jump Bar */}
-      <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-[#E4E0D8] bg-[#F7F6F2] px-4 py-3">
-        <span className="font-mono text-[11px] font-bold text-[#141413]">{selectedTool}:</span>
-        {linked.length > 0 ? (
-          linked.map((p) => (
-            <a
-              key={p.slug + p.title}
-              href={`/projects/${p.slug}`}
-              data-project-link={p.slug}
-              className="rounded-full bg-[#0038FF] px-3 py-1 font-mono text-[11px] font-semibold text-white transition-transform hover:-translate-y-0.5"
-            >
-              {p.title} →
-            </a>
-          ))
-        ) : (
-          <span className="font-mono text-[11px] text-[#6E6C65]">
-            {lang === 'zh' ? '通用于多个研究与课程冲刺项目' : 'Applied across multiple research & studio sprints'}
-          </span>
-        )}
-      </div>
-
-      <div className="divide-y divide-[#E4E0D8]">
+      {/* 2x2 Clean Bilingual Workflow Cards */}
+      <div className="grid gap-5 md:grid-cols-2">
         {groups.map((grp) => (
-          <div key={grp.num} className="grid gap-4 py-5 md:grid-cols-[240px_1fr] md:items-start">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-bold text-[#0038FF]">{grp.num}</span>
-              <h3 className="font-display text-base font-bold text-[#141413]">
-                {lang === 'zh' ? grp.titleZh : grp.titleEn}
-              </h3>
+          <div
+            key={grp.num}
+            className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-[#FAF9F5] p-5 transition-colors hover:border-[#0038FF]/40 sm:p-6"
+          >
+            <div>
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-mono text-xs font-bold text-[#0038FF]">{grp.num}</span>
+                <h3 className="font-display text-lg font-bold text-[#141413]">
+                  {lang === 'zh' ? grp.titleZh : grp.titleEn}
+                </h3>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-[#52504A]">
+                {lang === 'zh' ? grp.summaryZh : grp.summaryEn}
+              </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {grp.items.map((item) => {
-                const hasLinks = Boolean(TOOL_PROJECT_MAP[item]);
-                const active = selectedTool === item;
-                return (
-                  <motion.button
-                    key={item}
-                    type="button"
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setSelectedTool(item)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
-                      active
-                        ? 'border-[#0038FF] bg-[#0038FF] text-white'
-                        : 'border-[#E4E0D8] bg-[#F7F6F2] text-[#141413] hover:border-[#0038FF]'
-                    }`}
-                  >
-                    {hasLinks && (
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          active ? 'bg-[#FFB400]' : 'bg-[#0038FF]'
-                        }`}
-                      />
-                    )}
-                    <span>{item}</span>
-                  </motion.button>
-                );
-              })}
+
+            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#E4E0D8]/80 pt-4">
+              {grp.items.map((item) => (
+                <span
+                  key={item.en}
+                  className="rounded-full border border-[#E4E0D8] bg-white px-3 py-1 text-xs font-medium text-[#141413]"
+                >
+                  {lang === 'zh' ? item.zh : item.en}
+                </span>
+              ))}
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Compact Bilingual Languages Strip */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E0D8] bg-[#F7F6F2] px-5 py-3.5">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#6E6C65]">
+          {lang === 'zh' ? '语言能力' : 'LANGUAGES'}
+        </span>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#141413]">
+          {languages.map((l) => (
+            <span key={l.nameEn} className="inline-flex items-baseline gap-1.5">
+              <strong className="font-semibold">{lang === 'zh' ? l.nameZh : l.nameEn}</strong>
+              <span className="text-[#6E6C65]">· {lang === 'zh' ? l.levelZh : l.levelEn}</span>
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );

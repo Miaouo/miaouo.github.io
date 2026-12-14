@@ -44,7 +44,7 @@ const CAPABILITIES: CapabilityRow[] = [
     titleZh: '实时数据可视化与前端',
     descEn: 'Live environmental sensor dashboards, scrollytelling sites, and interactive web builds shipped in real code.',
     descZh: '将环境传感器数据、动态图表与交互叙事直接用前端代码落地运行。',
-    tags: 'D3.js · Chart.js · Astro · GSAP',
+    tags: 'HTML / CSS / JS · VS Code · Cursor · Astro',
     ctaEn: 'See CleanZone',
     ctaZh: '查看 CleanZone',
     trailImgs: [

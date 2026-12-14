@@ -5,7 +5,7 @@ import { useLang } from '../../lib/useLang';
 interface ToolItem {
   id: string;
   name: string;
-  projects: { slug: string; title: string; color: string }[];
+  projects: { slug?: string; href?: string; title: string; titleZh?: string; color: string }[];
   icon: React.ReactNode;
 }
 
@@ -43,33 +43,40 @@ const TOOLS: ToolItem[] = [
     ),
   },
   {
-    id: 'd3',
-    name: 'D3.js',
-    projects: [{ slug: 'cleanzone-insight', title: '02 CleanZone', color: '#4F46E5' }],
+    id: 'vscode',
+    name: 'VS Code',
+    projects: [
+      { slug: 'cleanzone-insight', title: '02 CleanZone', color: '#007ACC' },
+      { href: '/', title: 'This Portfolio Site', titleZh: '本作品集网站', color: '#0038FF' },
+    ],
     icon: (
       <svg viewBox="0 0 48 48" className="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-sm">
-        <path d="M4 9h13c8.5 0 15.5 6.7 15.5 15S25.5 39 17 39H4v-8.5h13a6.5 6.5 0 0 0 0-13H4V9z" fill="#F9A03C" />
-        <path d="M23 9h9c5.8 0 10.5 4.4 10.5 9.8 0 3.2-1.6 6-4.1 7.7 2.8 1.8 4.6 4.8 4.6 8.3 0 5.6-4.7 10.2-10.5 10.2h-9.5v-8h9a3.2 3.2 0 0 0 0-6.4h-5.5v-6h5.5a3.2 3.2 0 0 0 0-6.4H23V9z" fill="#F26D5B" />
+        <path d="M35.2 5.4L19.4 20.1 10.2 13.1 6 15.2v17.6l4.2 2.1 9.2-7 15.8 14.7 6.8-3.2V8.6l-6.8-3.2z" fill="#007ACC" />
+        <path d="M35.2 5.4L19.4 20.1 35.2 34.4V5.4z" fill="#1F9CF0" opacity="0.9" />
+        <path d="M35.2 14.8L24.5 24l10.7 9.2V14.8z" fill="#FFFFFF" opacity="0.22" />
       </svg>
     ),
   },
   {
-    id: 'p5',
-    name: 'p5.js',
-    projects: [{ slug: 'cleanzone-insight', title: '02 CleanZone', color: '#4F46E5' }],
+    id: 'cursor',
+    name: 'Cursor',
+    projects: [
+      { slug: 'cleanzone-insight', title: '02 CleanZone', color: '#141413' },
+      { href: '/', title: 'This Portfolio Site', titleZh: '本作品集网站', color: '#0038FF' },
+    ],
     icon: (
       <svg viewBox="0 0 48 48" className="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-sm">
-        <path
-          d="M24 6v14l13-5 3 8-13 5 9 11-7 5-9-11-9 11-7-5 9-11-13-5 3-8 13 5V6h8z"
-          fill="#ED225D"
-        />
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="#141413" />
+        <polygon points="24,10 37,17.5 24,25 11,17.5" fill="#FFFFFF" />
+        <polygon points="11,17.5 24,25 24,38 11,30.5" fill="#A1A1AA" />
+        <polygon points="37,17.5 24,25 24,38 37,30.5" fill="#52525B" />
       </svg>
     ),
   },
   {
     id: 'astro',
     name: 'Astro',
-    projects: [{ slug: 'cleanzone-insight', title: '02 CleanZone', color: '#4F46E5' }],
+    projects: [{ href: '/', title: 'This Portfolio Site', titleZh: '本作品集网站', color: '#FF5D01' }],
     icon: (
       <svg viewBox="0 0 48 48" className="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-sm">
         <path d="M16.5 5h15l10 30-8.8-3.6L24 12.2 15.3 31.4 6.5 35l10-30z" fill="#141413" />
@@ -235,17 +242,21 @@ export function ToolboxWaveDock() {
         <span className="font-mono text-[11px] text-[#6E6C65]">
           {lang === 'zh' ? `${activeTool.name} 应用于：` : `${activeTool.name} used in:`}
         </span>
-        {activeTool.projects.map((p) => (
-          <a
-            key={p.slug}
-            href={`/projects/${p.slug}`}
-            data-project-link={p.slug}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E0D8] bg-[#F7F6F2] px-3.5 py-1 font-mono text-xs font-medium text-[#141413] transition-colors hover:border-[#141413]"
-          >
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />
-            <span>{p.title} →</span>
-          </a>
-        ))}
+        {activeTool.projects.map((p) => {
+          const dest = p.href || `/projects/${p.slug}`;
+          const label = lang === 'zh' && p.titleZh ? p.titleZh : p.title;
+          return (
+            <a
+              key={dest + p.title}
+              href={dest}
+              {...(p.slug ? { 'data-project-link': p.slug } : {})}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E0D8] bg-[#F7F6F2] px-3.5 py-1 font-mono text-xs font-medium text-[#141413] transition-colors hover:border-[#141413]"
+            >
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />
+              <span>{label} →</span>
+            </a>
+          );
+        })}
       </div>
     </div>
   );

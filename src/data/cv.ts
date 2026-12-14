@@ -83,8 +83,8 @@ export const CV_DATA = {
       period: 'Mar – Jun 2025',
       bullets: [
         {
-          en: 'Aggregated 1 month of 5-minute CO₂, SPL, and Lux sensor logs across 4 office zones into a live D3.js & Chart.js scheduling web application.',
-          zh: '处理 4 个办公区整月 5 分钟级 CO₂、声音与光照日志，独立使用 D3.js 与 Chart.js 开发浏览器端交互排班看板。',
+          en: 'Aggregated 1 month of 5-minute CO₂, SPL, and Lux sensor logs across 4 office zones into a live browser-based scheduling web application.',
+          zh: '处理 4 个办公区整月 5 分钟级 CO₂、声音与光照日志，独立开发浏览器端交互排班看板。',
         },
         {
           en: 'Tested with 10 role-play peers (8 cleaner, 2 manager roles), removing misleading complaint pie charts, pairing a manager landing page with the dashboard, and reviewing 11 AI-assisted dev steps.',
@@ -243,8 +243,8 @@ export const CV_DATA = {
     {
       group: { en: 'Front-End, VR & AI Workflows', zh: '前端开发、VR 与 AI 工具流' },
       items: {
-        en: 'HTML5, CSS3, JavaScript, Astro, Tailwind CSS, D3.js, Chart.js, Plotly, Unity / SteamVR, Prompt Architecture & Human-in-the-Loop AI Auditing',
-        zh: 'HTML5 / CSS3 / JS、Astro、Tailwind CSS、D3.js、Chart.js、Plotly、Unity & SteamVR 开发、AI 提示词构建与生成代码人工审计',
+        en: 'HTML5, CSS3, JavaScript, VS Code, Cursor, Astro, Tailwind CSS, Unity / SteamVR, Prompt Architecture & Human-in-the-Loop AI Auditing',
+        zh: 'HTML5 / CSS3 / JS、VS Code、Cursor、Astro、Tailwind CSS、Unity & SteamVR 开发、AI 提示词构建与生成代码人工审计',
       },
     },
     {

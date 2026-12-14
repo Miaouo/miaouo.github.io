@@ -8,6 +8,17 @@ interface Props {
   projects: CaseStudy[];
 }
 
+const MONOGRAPH_ZH_SUMMARY: Record<string, string> = {
+  mumate: '为单亲母亲设计的温和理财 App · 2025 悉尼大学毕业展作品',
+  'cleanzone-insight': '监测办公区空气与噪音的智能清洁排班工具',
+  moonphase: '面向年轻人的情绪记录产品与校园共创装置',
+  fitrealm: '移动端 AR 虚拟试穿体验设计',
+  'bus-station': '面向通勤者的公交站台情绪舒缓实体装置',
+  parkio: '覆盖手机、横屏 iPad 与 CarPlay 的智能停车系统',
+  'campus-fire-vr': '校园火灾逃生 Unity VR 实训体验',
+  'balenciaga-cacao': '无胶榫卯结构巧克力礼盒 3D 建模与实体打样',
+};
+
 const MONOGRAPH_PAGES = Array.from({ length: 18 }, (_, i) => {
   const num = String(i + 1).padStart(2, '0');
   return `/images/monograph/page-${num}.webp`;
@@ -305,24 +316,31 @@ export function LeafthroughBook({ projects }: Props) {
         )}
       </div>
 
-      {/* Clean Minimal Active Work Bar (No course/date clutter) */}
+      {/* Clean Active Work Bar with Chinese One-Line Guide */}
       <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#DDD6C7] bg-white/90 px-5 py-4 backdrop-blur-xs sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3">
+        <div className="flex items-start gap-3">
           <span
-            className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/15"
+            className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border border-black/15"
             style={{ backgroundColor: current.theme.primary }}
           />
-          <a
-            href={`/projects/${current.slug}`}
-            data-project-link={current.slug}
-            data-particle-colors={current.theme.particleColors.join(',')}
-            className="font-display text-lg font-bold text-[#141413] hover:underline"
-          >
-            {current.shortTitle}
-            <span className="ml-2 font-sans text-xs font-normal text-[#6E6C65]">
-              — {lang === 'zh' ? current.category.zh : current.category.en}
-            </span>
-          </a>
+          <div>
+            <a
+              href={`/projects/${current.slug}`}
+              data-project-link={current.slug}
+              data-particle-colors={current.theme.particleColors.join(',')}
+              className="font-display text-lg font-bold text-[#141413] hover:underline"
+            >
+              {current.shortTitle}
+              <span className="ml-2 font-mono text-[11px] font-medium text-[#6E6C65]">
+                {current.order} / 0{projects.length}
+              </span>
+            </a>
+            <p className="mt-0.5 text-xs leading-relaxed text-[#52504A] sm:text-sm">
+              {lang === 'zh'
+                ? MONOGRAPH_ZH_SUMMARY[current.slug] || current.tagline.zh
+                : current.tagline.en}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

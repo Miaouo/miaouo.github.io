@@ -34,75 +34,73 @@ const highlights: TimelineEntry[] = [
   },
 ];
 
-const toolkitGroups = [
+const workflowStages = [
   {
     num: '01',
-    titleEn: 'Research & Evaluation',
-    titleZh: '用户研究与可用性评估',
+    titleEn: 'Research & Validation',
+    titleZh: '调研与验证',
+    summaryEn: 'Uncovering real user needs through interviews, workshops, and iterative usability testing.',
+    summaryZh: '通过深度访谈、共创工作坊和反复可用性测试，先搞清真实需求再动手。',
     items: [
-      'Usability & Learnability Testing',
-      'Think-Aloud Protocol',
-      'SUS',
-      'A/B Testing',
-      'Heuristic Evaluation',
-      'Multi-Source Triangulation',
-      'Co-Design Workshops',
-      'Reflexive Thematic Analysis',
-      'Decision Matrix',
+      { en: 'Usability Testing', zh: '可用性测试' },
+      { en: 'Think-Aloud Protocol', zh: '出声思考法' },
+      { en: 'SUS Evaluation', zh: 'SUS 系统评估' },
+      { en: 'A/B Testing', zh: 'A/B 测试' },
+      { en: 'Heuristic Evaluation', zh: '启发式评估' },
+      { en: 'Co-Design Workshops', zh: '共创工作坊' },
+      { en: 'Thematic Analysis', zh: '主题分析' },
     ],
   },
   {
     num: '02',
-    titleEn: 'Interaction, Visual & Media',
-    titleZh: '交互界面与视觉影像',
+    titleEn: 'Interaction & Visual Design',
+    titleZh: '交互与视觉设计',
+    summaryEn: 'Turning insights into clear information architecture, multi-device UI systems, and motion stories.',
+    summaryZh: '把洞察整理成清晰的信息架构、多端产品界面与视觉故事。',
     items: [
-      'Figma',
-      'Adobe Photoshop',
-      'Adobe Illustrator',
-      'Canva',
-      'Adobe Premiere Pro',
-      'CapCut (剪映)',
-      'Information Architecture',
-      'Progressive Disclosure',
-      'Data Visualization Storytelling',
-      'Knowledge Mapping',
-      'Video Editing',
+      { en: 'Figma Systems', zh: 'Figma 产品系统' },
+      { en: 'Information Architecture', zh: '信息架构' },
+      { en: 'Multi-Device UI', zh: '多端协同界面' },
+      { en: 'Photoshop & Illustrator', zh: 'PS / AI 视觉设计' },
+      { en: 'Premiere Pro & CapCut', zh: 'PR / 剪映视频剪辑' },
+      { en: 'Storyboarding', zh: '故事板与动效' },
     ],
   },
   {
     num: '03',
-    titleEn: 'Front-End, VR & AI Tools',
-    titleZh: '前端开发、VR 与 AI 工具',
+    titleEn: 'Front-End & AI Workflow',
+    titleZh: '前端实现与 AI 协同',
+    summaryEn: 'Building interactive web prototypes and VR scenes with modern editors and AI-assisted coding.',
+    summaryZh: '结合代码编辑器与 AI 辅助开发，亲手把网页交互原型与 VR 场景跑起来。',
     items: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'p5.js',
-      'Astro',
-      'D3.js',
-      'Chart.js',
-      'Unity / SteamVR (Basic)',
-      'VS Code',
-      'Replit',
-      'AI-Assisted Development (Cursor, Claude, ChatGPT)',
+      { en: 'VS Code', zh: 'VS Code' },
+      { en: 'Cursor & AI Workflow', zh: 'Cursor 与 AI 协同' },
+      { en: 'HTML / CSS / JavaScript', zh: 'HTML / CSS / JS' },
+      { en: 'Astro (Portfolio)', zh: 'Astro（本作品集）' },
+      { en: 'Unity / SteamVR (Basic)', zh: 'Unity / SteamVR 基础' },
     ],
   },
   {
     num: '04',
     titleEn: '3D & Physical Fabrication',
     titleZh: '三维建模与实体造物',
-    items: ['Blender', 'Fusion 360', 'Rhino 3D', 'DMaF Timber & Metal Lab', '3D Printing & Vacuum Molding', 'Laser Cutting'],
-  },
-  {
-    num: '05',
-    titleEn: 'Languages',
-    titleZh: '语言能力',
+    summaryEn: 'Taking digital CAD models into the workshop to cut, print, mold, and test at 1:1 scale.',
+    summaryZh: '把数字模型带进工坊，通过切割、打印、翻模做出 1:1 可触摸的实体原型。',
     items: [
-      'Chinese (Native)',
-      'English (Fluent, English-taught degree)',
-      'Japanese (Beginner, 97/100 HD)',
+      { en: 'Blender', zh: 'Blender 渲染' },
+      { en: 'Rhino 3D', zh: 'Rhino 3D 建模' },
+      { en: 'Fusion 360', zh: 'Fusion 360 结构' },
+      { en: 'Laser Cutting', zh: '激光切割' },
+      { en: '3D Printing & Molding', zh: '3D 打印与翻模' },
+      { en: 'DMaF Timber & Metal', zh: '悉大 DMaF 木工与金工' },
     ],
   },
+];
+
+const languages = [
+  { nameEn: 'Chinese', nameZh: '中文', levelEn: 'Native', levelZh: '母语' },
+  { nameEn: 'English', nameZh: '英语', levelEn: 'Fluent (English-taught degree)', levelZh: '流利（全英文学位）' },
+  { nameEn: 'Japanese', nameZh: '日语', levelEn: 'Beginner', levelZh: '入门' },
 ];
 ---
 
@@ -137,8 +135,8 @@ const toolkitGroups = [
       <ToolboxWaveDock client:visible />
     </div>
 
-    <!-- Complete 5-Category Tools, Methods & Languages Ledger -->
-    <InteractiveToolkitLedger client:visible groups={toolkitGroups} />
+    <!-- 2x2 Bilingual Workflow Capabilities & Languages -->
+    <InteractiveToolkitLedger client:visible groups={workflowStages} languages={languages} />
 
     <!-- CV & Contact -->
     <div class="mt-12 flex flex-col gap-5 rounded-3xl border border-[#E4E0D8] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">

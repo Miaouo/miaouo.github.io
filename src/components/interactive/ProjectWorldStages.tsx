@@ -732,8 +732,8 @@ export function CleanZoneStage() {
                   ? '收起实机 D3 看板'
                   : 'Hide Live D3 App'
                 : lang === 'zh'
-                  ? '▶ 在此加载真实 D3/Chart.js 看板'
-                  : '▶ Embed Live D3/Chart.js App'}
+                  ? '▶ 在此加载实时交互数据看板'
+                  : '▶ Embed Live Interactive Dashboard'}
             </button>
           </div>
 
@@ -811,12 +811,12 @@ export function CleanZoneStage() {
             {lang === 'zh' ? activeSlot.summaryZh : activeSlot.summaryEn}
           </div>
 
-          {/* Optional Embedded Real Working D3/Chart.js Dashboard */}
+          {/* Optional Embedded Real Working Interactive Dashboard */}
           {showLiveEmbed && (
             <div className="mt-5 overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-inner">
               <iframe
                 src="/demos/cleanzone/index.html"
-                title="CleanZone Insight Live D3/Chart.js Dashboard"
+                title="CleanZone Insight Live Sensor Dashboard"
                 className="h-[620px] w-full border-0"
               />
             </div>

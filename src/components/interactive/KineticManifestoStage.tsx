@@ -583,8 +583,8 @@ export function KineticManifestoStage() {
               </h2>
               <p className="mt-7 max-w-xl text-sm leading-relaxed text-[#52504A] sm:text-base">
                 {lang === 'zh'
-                  ? '我是王梦娇（Mengjiao (Mia) Wang），悉尼大学交互设计毕业生——跨越 UX 系统、实时数据看板、实体打样与 Unity VR。'
-                  : "I'm Mengjiao (Mia) Wang — University of Sydney Interaction Design graduate crafting UX systems, live data tools, physical prototypes & VR."}
+                  ? '嗨，我是王梦娇（Mia），毕业于悉尼大学交互设计专业。平时既做 App 和网页界面，也喜欢进工坊做实体模型和交互原型，我不太想只把设计停留在图纸上。'
+                  : "Hi, I'm Mia Wang — an Interaction Design graduate from the University of Sydney. I design apps and web interfaces, and love building physical models and interactive prototypes rather than leaving ideas on paper."}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

@@ -276,15 +276,15 @@ export const PROJECTS: CaseStudy[] = [
     heroOrientation: 'landscape',
     heroAlt: 'CleanZone Insight web application landing page and sensor scheduling preview',
     role: {
-      en: 'Solo Designer & Front-End Developer (D3.js, Chart.js, Plotly)',
-      zh: '独立交互设计与前端开发（D3.js / Chart.js / Plotly）',
+      en: 'Solo Designer & Front-End Developer (HTML / CSS / JS · VS Code · Cursor)',
+      zh: '独立交互设计与前端开发（HTML / CSS / JS · VS Code · Cursor）',
     },
     timeline: 'Mar – Jun 2025',
     deliverables: {
       en: 'Live Multi-Page Web App, Real-Time Sensor Engine, Dual-Role Views',
       zh: '可运行多页面 Web 应用、实时传感引擎、双角色数据视图',
     },
-    tools: ['HTML / CSS / JS', 'D3.js', 'Chart.js', 'Plotly'],
+    tools: ['HTML / CSS / JS', 'VS Code', 'Cursor', 'Data Visualization'],
     problem: {
       en: 'Fixed cleaning rounds interrupt busy office staff and waste effort in empty rooms, while raw IEQ sensor CSVs are unreadable for frontline cleaning teams.',
       zh: '固定时间清扫常在办公高峰打扰员工，而原始环境传感器 CSV 日志对一线清洁团队而言难以直接阅读。',
@@ -294,8 +294,8 @@ export const PROJECTS: CaseStudy[] = [
       zh: '构建「实时监测 → 规律分析 → 排班优化」三段式数据流水线，聚合四区每 5 分钟级 CO₂、噪声与光照数据，在浏览器中直接运行，同步服务管理层与一线清洁团队。',
     },
     outcome: {
-      en: 'Shipped as a live multi-page browser application powered by D3.js, Chart.js, and Plotly—complete with both strategic manager overview and daily cleaner schedule views.',
-      zh: '以原生 HTML、D3.js、Chart.js 与 Plotly 落地浏览器端实时可运行应用，完整覆盖管理决策与一线清洁双角色视图。',
+      en: 'Shipped as a live multi-page browser application built in HTML, CSS, and JavaScript—complete with both strategic manager overview and daily cleaner schedule views.',
+      zh: '以原生 HTML、CSS 与 JavaScript 落地浏览器端实时可运行应用，完整覆盖管理决策与一线清洁双角色视图。',
     },
     metrics: [
       { value: '4 Zones', label: { en: '1-Month 5-Min CO₂, SPL & Lux Logs', zh: '整月 5 分钟级四区传感日志' } },
